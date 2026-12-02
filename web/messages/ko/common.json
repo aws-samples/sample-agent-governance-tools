@@ -1,0 +1,80 @@
+{
+  "appTitle": "Agora — Agent Marketplace",
+  "appDescription": "사내 Agent/Skill/MCP 통합 포탈",
+  "localeSwitcherLabel": "표시 언어",
+  "search": {
+    "placeholder": "Agent · Skill · MCP 통합 검색…",
+    "submit": "검색"
+  },
+  "action": {
+    "save": "저장",
+    "cancel": "취소",
+    "confirm": "확인",
+    "close": "닫기",
+    "retry": "재시도",
+    "delete": "삭제",
+    "edit": "수정",
+    "copy": "복사",
+    "copied": "복사했어요",
+    "refresh": "새로 고침",
+    "back": "뒤로",
+    "next": "다음",
+    "previous": "이전",
+    "submitting": "처리 중",
+    "loading": "불러오는 중",
+    "more": "더 보기",
+    "less": "접기",
+    "select": "선택",
+    "clear": "지우기",
+    "apply": "적용",
+    "download": "내려받기",
+    "upload": "올리기"
+  },
+  "state": {
+    "empty": "아직 아무것도 없어요",
+    "loading": "불러오는 중이에요",
+    "error": "불러오지 못했어요",
+    "unobserved": "실체 미관측",
+    "notApplicable": "해당 없음",
+    "unknown": "미관측",
+    "none": "없음",
+    "yes": "예",
+    "no": "아니요",
+    "enabled": "켜짐",
+    "disabled": "꺼짐",
+    "required": "필수",
+    "optional": "선택"
+  },
+  "count": {
+    "items": "{count}개",
+    "selected": "{count}개 선택"
+  },
+  "time": {
+    "justNow": "방금",
+    "never": "없음"
+  },
+  "toast": {
+    "dismiss": "알림 닫기"
+  },
+  "error": {
+    "loginRequired": "로그인이 필요해요."
+  },
+  "devPoller": {
+    "on": "폴러 ON",
+    "off": "폴러 OFF",
+    "hintRunning": "로컬 폴러가 배포 job 을 전진시켜요. 포털 폴러가 함께 돌면 소유자가 비결정적이에요(RT-02). 눌러서 끌 수 있어요.",
+    "hintStopped": "로컬 폴러가 꺼져 있어 배포 job 이 QUEUED 에 머물러요. 눌러서 켤 수 있어요.",
+    "toggleFailed": "바꾸지 못했어요.",
+    "failed": "실패"
+  },
+  "evaluation": {
+    "domain": "평가",
+    "breadcrumb": "평가",
+    "summary": "등록 자산의 품질을 점수화하고 실행을 관찰해요. AgentCore Evaluations의 평가 파이프라인과 옵저버빌리티(트레이스·메트릭·비용)를 함께 담당해요.",
+    "item": {
+      "quality": "품질 — 온라인 샘플링·배치 평가, Builtin/Custom evaluator (Helpfulness·Correctness·GoalSuccessRate)",
+      "trace": "트레이스 — OTel gen_ai.* span 트리, 토큰·지연 (옵저버빌리티 흡수)",
+      "cost": "비용 — 세션별·전역 토큰/USD 누적, 이상 탐지"
+    }
+  }
+}

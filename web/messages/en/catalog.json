@@ -1,0 +1,316 @@
+{
+  "loading": "Loading…",
+  "noDescription": "No description",
+  "assetType": {
+    "blurb": {
+      "agent": "An agent that calls an LLM and tools. It runs on the runtime and is served through an endpoint.",
+      "mcp": "An MCP server or tool. It runs on the runtime and is called through the Gateway endpoint.",
+      "agentSkills": "A Markdown skill you install locally. Nothing to run: install it and use it right away.",
+      "app": "A plain app with no LLM calls. It is hosted separately and served through an endpoint.",
+      "model": "A reference to a model hosted elsewhere, such as Bedrock. Pick it in the playground.",
+      "custom": "An asset with a custom schema."
+    }
+  },
+  "tool": {
+    "registryStatus": {
+      "DRAFT": "Draft",
+      "PENDING_APPROVAL": "In review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "DEPRECATED": "Deprecated"
+    }
+  },
+  "browse": {
+    "breadcrumb": "Catalog / <current>Browse</current>",
+    "title": "Catalog",
+    "searchTitle": "Search results for \"{query}\"",
+    "subtitle": "Find agents, skills, and MCP tools shared inside the company.",
+    "typeFilterLabel": "Type",
+    "typeFilterAll": "All",
+    "noResults": "No results. Try a different search term.",
+    "sectionCount": "{count, plural, =0 {none} =1 {1 asset} other {# assets}}",
+    "install": "Install",
+    "more": "Show more"
+  },
+  "install": {
+    "modalTitle": "Install in my environment",
+    "showCommand": "Show install command",
+    "copy": "Copy",
+    "copied": "Copied ✓",
+    "close": "Close",
+    "pending": "Waiting for deployment.",
+    "loadFailed": "Could not load the install command.",
+    "loadFailedRetryLater": "Please try again in a moment.",
+    "loadFailedFromDetail": "Please try again from the asset detail page.",
+    "disabledReason": "Available to install after review approval"
+  },
+  "copy": {
+    "failureDetail": "The browser blocked clipboard access. Please select and copy it manually.",
+    "installCommand": {
+      "success": "Install command copied.",
+      "failure": "Could not copy the install command."
+    },
+    "mcpEndpoint": {
+      "success": "MCP endpoint copied.",
+      "failure": "Could not copy the MCP endpoint."
+    },
+    "a2aEndpoint": {
+      "success": "A2A endpoint copied.",
+      "failure": "Could not copy the A2A endpoint."
+    },
+    "recordId": {
+      "success": "Record ID copied.",
+      "failure": "Could not copy the Record ID."
+    }
+  },
+  "detail": {
+    "notFound": "This asset could not be found.",
+    "backToCatalog": "Back to the catalog",
+    "backLink": "← Catalog",
+    "action": {
+      "migrateToCode": "Switch to code",
+      "redeploy": "Redeploy",
+      "edit": "Edit",
+      "purge": "Delete permanently"
+    },
+    "recordIdCopy": "Copy",
+    "recordIdCopied": "Copied",
+    "copyButton": "Copy",
+    "copiedButton": "Copied ✓",
+    "edit": {
+      "title": "Edit curation (name, version, and source cannot change)",
+      "description": "Description",
+      "categoryAndTags": "Category and tags",
+      "recommend": "✨ Fill suggestions",
+      "tags": "Tags (comma separated)",
+      "category": "Category",
+      "changelog": "Changelog (this version, optional)",
+      "changelogPlaceholder": "Leave empty to keep the current changelog",
+      "saving": "Saving…",
+      "save": "Save",
+      "cancel": "Cancel",
+      "savedTitle": "Saved.",
+      "savedDetail": "Updated the description, tags, and category of {name}.",
+      "failed": "Could not save the change.",
+      "failedTitle": "Save failed."
+    },
+    "meta": {
+      "category": "Category",
+      "ownerTeam": "Owning team",
+      "owner": "Owner",
+      "views": "Views",
+      "invocations": "Invocations",
+      "downloads": "Downloads"
+    },
+    "trustSummaryTitle": "Trust summary",
+    "composition": "Composition",
+    "summary": {
+      "mcpTools": "{count, plural, =0 {no tools provided} =1 {1 tool provided} other {# tools provided}}",
+      "agentDependencies": "{count, plural, =0 {no tool dependencies} =1 {1 tool dependency} other {# tool dependencies}}"
+    },
+    "mcpInstall": {
+      "title": "Install",
+      "lead": "Register this MCP in your own tool configuration.",
+      "endpointLabel": "Invocation endpoint"
+    },
+    "agentInvoke": {
+      "title": "Invocation",
+      "endpointLabel": "Invocation endpoint (A2A)"
+    },
+    "contextStrategyLabel": "Context strategy actually generated",
+    "section": {
+      "mcpTools": "Tools provided",
+      "agentSpec": "Agent spec",
+      "skillDefinition": "Skill definition (SKILL.md)",
+      "modelInfo": "Model information",
+      "appInfo": "App information",
+      "descriptors": "Definition (descriptors)"
+    },
+    "versions": {
+      "title": "Version history",
+      "count": "{count, plural, =0 {none} =1 {1 version} other {# versions}}",
+      "empty": "Version information is still loading, or there is none.",
+      "header": {
+        "version": "Version",
+        "status": "Status",
+        "publisher": "Published by",
+        "publishedAt": "Published at",
+        "files": "Files",
+        "changelog": "Changelog",
+        "visibility": "Visibility",
+        "install": "Install"
+      },
+      "fileCount": "{count, plural, =0 {no files} =1 {1 file} other {# files}}",
+      "toggleTitle": "Toggle visibility on the home and search screens",
+      "visible": "Visible",
+      "hidden": "Hidden",
+      "install": "Install",
+      "visibilityFailed": "Could not change the search visibility setting.",
+      "visibilityRolledBack": "The setting for v{version} was rolled back."
+    },
+    "redeployStarted": "Redeployment started. While the build, scan, and deploy run, you can follow the status in <link>My requests</link>. The version on this page moves up once it finishes.",
+    "purge": {
+      "title": "Delete asset permanently",
+      "description": "Permanently deletes every version of <b>{name}</b> and all related data.",
+      "warning": "The source, version history, governance records, and deployed AWS resources are all removed, and this cannot be undone.",
+      "cancel": "Cancel",
+      "deleting": "Deleting…",
+      "confirm": "Delete permanently",
+      "confirmNameLabel": "Type the asset name <code>{name}</code> to confirm",
+      "failedTitle": "Delete failed.",
+      "failed": "Could not delete the asset permanently.",
+      "reportConfirm": "OK",
+      "skipped": "Skipped",
+      "noReason": "The server reported no failed or skipped item, so the reason could not be determined."
+    }
+  },
+  "descriptor": {
+    "sourceInS3": "The source is stored in S3.",
+    "mcp": {
+      "noTools": "No tool definition yet.",
+      "paramHeader": "Parameter",
+      "typeHeader": "Type",
+      "requiredHeader": "Required",
+      "enumHeader": "Allowed values",
+      "required": "Required",
+      "optional": "Optional"
+    },
+    "agent": {
+      "noCard": "No agent-card definition yet.",
+      "approvedOperations": "Approved operations",
+      "sensitivityTargets": "Sensitivity Targets",
+      "skillsTitle": "Skills",
+      "noSkills": "No skills to show.",
+      "capabilitiesTitle": "Protocol capabilities"
+    },
+    "app": {
+      "lead": "A plain app with no LLM calls. It is hosted separately and served through an endpoint.",
+      "runtime": "Runtime",
+      "hosting": "Hosting",
+      "hostingTbd": "To be decided (Phase 2)"
+    },
+    "model": {
+      "lead": "A reference to a model hosted outside Agora, such as Bedrock. Pick it in the playground.",
+      "provider": "Provider",
+      "hosting": "Hosting",
+      "modalities": "Modalities",
+      "modelId": "Model ID"
+    },
+    "skill": {
+      "loadingFromSource": "The SKILL.md body is still loading, or it cannot be read.",
+      "notInline": "The SKILL.md body is not inline."
+    }
+  },
+  "topDownloads": {
+    "title": "Popular assets",
+    "refreshAria": "Refresh the popular asset ranking",
+    "refreshTitle": "Sort again by download count",
+    "refreshing": "Refreshing",
+    "refresh": "Refresh",
+    "computedAt": "As of {time} · by downloads",
+    "topCount": "Top {count}",
+    "empty": "No downloads yet."
+  },
+  "trust": {
+    "scanState": {
+      "notScanned": "Not scanned",
+      "scanning": "Scanning",
+      "failed": "Scan failed",
+      "exempt": "Security scan exempt",
+      "pendingVerdict": "Verdict pending"
+    },
+    "exemptRisk": "Generated by Initializr",
+    "riskUnknown": "No risk information",
+    "verdictFallback": "Verdict: {verdict}",
+    "riskFallback": "Risk: {risk}",
+    "tier": {
+      "minimal": "Minimal",
+      "standard": "Standard",
+      "strong": "Strong"
+    },
+    "risk": {
+      "none": "No risk signal",
+      "low": "Low risk",
+      "medium": "Medium risk",
+      "high": "High risk"
+    },
+    "verdict": {
+      "none": "No automatic verdict",
+      "pending": "Verdict pending",
+      "autoApprove": "Auto approved",
+      "autoReject": "Auto rejected",
+      "approved": "Approved",
+      "approvedOverride": "Approved by exception",
+      "rejected": "Rejected",
+      "deprecated": "Deprecated"
+    },
+    "aria": {
+      "status": "Trust information: {status}",
+      "tier": "Security tier {tier}"
+    },
+    "badge": {
+      "tier": "Security tier · {tier}"
+    },
+    "summary": {
+      "scanTitle": "Security review",
+      "tierTitle": "Security tier",
+      "overlapTitle": "Overlap review",
+      "tierCompact": "Tier {tier}"
+    },
+    "overlap": {
+      "reviewing": "Overlap review running",
+      "none": "No overlap",
+      "candidates": "{count, plural, =1 {1 overlap candidate} other {# overlap candidates}}",
+      "failed": "Overlap review failed",
+      "notReviewed": "Overlap not reviewed",
+      "aria": "Overlap review: {status}"
+    }
+  },
+  "approvalBlock": {
+    "heading": "Auto approval on hold · {title}",
+    "observedAt": "Observed at {at}",
+    "fallbackTitle": "Auto approval on hold",
+    "aria": "Auto approval on hold: {title}",
+    "title": {
+      "responsibilityIncomplete": "Owner contact incomplete",
+      "responsibilityUnobservable": "Owner information could not be read",
+      "gatePending": "Gate verdict pending",
+      "gateRejected": "Required gate not passed",
+      "statusTransitionFailed": "Status update failed",
+      "blockUnobservable": "Block reason unavailable"
+    },
+    "action": {
+      "responsibilityIncomplete": {
+        "owner": "Fill in the owner contact on the asset detail page, then request approval from an administrator.",
+        "admin": "Ask the registrant to fill in the owner contact. If it is urgent, you can leave a reason and approve it yourself."
+      },
+      "responsibilityUnobservable": {
+        "owner": "The owner information could not be read, which does not mean the contacts are empty. Please check again in a moment.",
+        "admin": "Reading the owner information itself failed, which differs from it being incomplete. Check the store state, then rescan."
+      },
+      "gatePending": {
+        "owner": "The security review has not finished yet. It moves to the next step automatically once the result arrives.",
+        "admin": "Retry the incomplete stage, or leave a reason and decide yourself when a warning gate did not pass."
+      },
+      "gateRejected": {
+        "owner": "Please publish a new version that fixes the findings in the threat report.",
+        "admin": "Review the detected threats and keep the rejection, or leave a reason and approve by exception."
+      },
+      "statusTransitionFailed": {
+        "owner": "Something went wrong while applying the review result. It retries automatically in a moment.",
+        "admin": "The verdict was reached but the Registry status transition failed. Decide yourself if a retry does not clear it."
+      },
+      "blockUnobservable": {
+        "owner": "The block reason cannot be read right now. Please check again in a moment.",
+        "admin": "Reading the ledger failed. Check the store state."
+      }
+    }
+  },
+  "deployProgress": {
+    "failed": "Deployment failed",
+    "retry": "Retry",
+    "srFailed": "Deployment failed: {message}",
+    "srProgress": "Step {index} of {total}: {label}."
+  },
+  "deployReadbackRequired": "Execution confirmation required. Retries are paused to prevent duplicate builds. Share the request ID with an administrator."
+}

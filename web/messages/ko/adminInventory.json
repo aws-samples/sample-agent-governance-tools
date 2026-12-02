@@ -1,0 +1,220 @@
+{
+  "assets": {
+    "title": "자산 인벤토리",
+    "subtitle": "소유·상태·중복 관점의 전 자산 현황이에요. 호출·비용·품질은 측정 구현 후 채워져요.",
+    "refresh": "즉시 갱신",
+    "refreshing": "갱신 중…",
+    "loadError": "인벤토리를 불러오지 못했어요.",
+    "kpi": {
+      "total": "총 자산",
+      "noAssets": "자산 없음",
+      "unscanned": "미스캔",
+      "unscannedNote": "보안 스캔을 아직 돌리지 않은 자산",
+      "overlapHigh": "중복 High",
+      "overlapHighNote": "소유자 통합 검토 권장",
+      "gatewayTargetMissing": "Gateway target 없음",
+      "gatewayTargetMissingNote": "등록만 되고 Gateway 연결이 없는 MCP — 호출 불가",
+      "invocations": "총 호출",
+      "invocationsNote": "Evaluation telemetry 구현 후 연결돼요"
+    },
+    "table": {
+      "title": "자산 인벤토리",
+      "hint": "헤더 클릭 정렬 · 행 클릭 시 심사 상세로",
+      "empty": "조건에 맞는 자산이 없어요",
+      "column": {
+        "name": "자산",
+        "assetType": "유형",
+        "ownerTeam": "소유팀",
+        "ownerUser": "담당자",
+        "model": "모델",
+        "version": "버전",
+        "status": "상태",
+        "risk": "위험",
+        "authorizationEnforcement": "인가 강제",
+        "overlap": "중복",
+        "invocations": "호출",
+        "tokens": "토큰",
+        "quality": "품질"
+      },
+      "footer": {
+        "shown": "전체 {total}건 중 {shown}건 표시",
+        "notMeasuredLegend": "= 측정 미구현(값 없음이 아니에요)",
+        "missingOwnerLegend": "= 소유 정보 누락"
+      }
+    },
+    "filter": {
+      "all": "전체",
+      "gap": "갭만"
+    },
+    "cell": {
+      "missing": "비어 있음",
+      "unscanned": "미스캔",
+      "notApplicable": "해당 없음",
+      "authorization": {
+        "enforcing": "강제 중",
+        "logOnly": "LOG ONLY",
+        "unmanaged": "미관리",
+        "unknown": "미관측",
+        "sourceTitle": "관측 출처: {source}"
+      },
+      "gatewayTarget": {
+        "ready": "연결됨",
+        "provisioning": "target 없음",
+        "unmanaged": "미관리",
+        "unknown": "미관측",
+        "provisioningTitle": "등록은 됐지만 Gateway 에 target 이 없어요 — 호출할 수 없는 자산이에요. 등록 실패의 잔해일 수 있어요.",
+        "descriptorTitle": "Registry descriptor 기준: {state}"
+      },
+      "overlap": {
+        "notReviewed": "검토 안 함",
+        "reviewing": "검토 중",
+        "failed": "검토 실패",
+        "none": "중복 없음"
+      },
+      "ownerUnknown": "이름 확인 불가"
+    },
+    "panel": {
+      "overlapCandidates": {
+        "title": "중복 후보",
+        "empty": "중복 후보가 없어요",
+        "detailLink": "상세 →"
+      },
+      "unused": {
+        "title": "90일+ 미사용",
+        "blockedBy": "사용 추적(telemetry) 구현 후 연결돼요"
+      },
+      "ownerChange": {
+        "title": "owner 상태 변경",
+        "hint": "인사시스템 연동",
+        "blockedBy": "사내 인사시스템 연동 후 연결돼요"
+      },
+      "topCost": {
+        "title": "비용 상위 자산",
+        "hint": "Agent별 · 토큰",
+        "blockedBy": "모델 비용 가시성 구현 후 연결돼요"
+      },
+      "anomaly": {
+        "title": "이상 사용 감지",
+        "hint": "baseline 대비 급변",
+        "blockedBy": "호출 telemetry 구현 후 연결돼요"
+      }
+    }
+  },
+  "measurement": {
+    "badge": "측정 미구현",
+    "badgeTitle": "측정이 아직 구현되지 않았어요. 값이 없는 게 아니라 재지 않고 있어요.",
+    "noData": "데이터 없음"
+  },
+  "authorization": {
+    "title": "인가 원장 인벤토리",
+    "subtitle": "Agent 신원, 도구 binding, Cedar 정책과 실 리소스 정합 상태",
+    "refresh": "인가 원장 새로고침",
+    "loading": "인가 원장 불러오는 중",
+    "loadError": "인가 원장 인벤토리를 불러오지 못했습니다.",
+    "approveFailed": "승인 기록에 실패했습니다.",
+    "gate": {
+      "title": "Fail-closed 전환 승인 게이트",
+      "approvedBadge": "현재 관측 승인 기록 있음",
+      "confirm": "이 관측 snapshot을 전환 승인 근거로 기록합니다. 실제 설정 전환은 실행하지 않습니다.",
+      "approve": "관측 결과 승인",
+      "approving": "기록 중",
+      "unqualified": {
+        "label": "도구 0건 · 관측 자격 미달",
+        "detail": "Gateway inventory에서 ACTIVE 도구가 0건입니다. 확인할 호출 대상이 없어 IH-48 독립 관측 자격을 확인할 수 없으므로 이 snapshot은 승인할 수 없습니다."
+      },
+      "registryIncomplete": {
+        "label": "배포 Agent 평가 미완",
+        "detail": "인가가 필요한 APPROVED Runtime Agent를 인가 inventory에서 평가하지 못했습니다. 평가가 완전하지 않아 승인할 수 없습니다."
+      },
+      "unobservable": {
+        "label": "관측 불가",
+        "detail": "현재 상태를 관측하지 못해 게이트를 승인할 수 없습니다."
+      },
+      "notApplicable": {
+        "label": "대상 없음",
+        "detailTargetsEmpty": "현재 인가 원장 행이 필요한 APPROVED Runtime Agent가 없습니다. 대상 0건만으로는 전환을 승인할 수 없습니다.",
+        "detail": "인가 적용 대상인 Agent가 없습니다."
+      },
+      "impact": {
+        "label": "{count, number}건 영향",
+        "detail": "평가 대상 {evaluated, number}건 중 {affected, number}건이 authorization_verdict=unknown이며 fail-closed 전환 시 새로 차단됩니다."
+      }
+    },
+    "approvalHistory": {
+      "unreadableLabel": "승인 근거 판독 불가",
+      "unreadableReasonFallback": "판독 실패 사유 미확인",
+      "observedLabel": "승인 근거 확인됨"
+    },
+    "detailsUnavailable": {
+      "title": "상세 데이터를 관측하지 못했어요.",
+      "reasonFallback": "관측 실패 사유 미확인"
+    },
+    "approvalCurrency": {
+      "current": "현재 관측과 일치",
+      "stale": "만료 · 현재 관측과 다름"
+    },
+    "latestApproval": {
+      "prefix": "최근 승인: {approver}",
+      "affected": "당시 영향 {count, number}건"
+    },
+    "summary": {
+      "title": "집계",
+      "observed": "관측됨",
+      "incomplete": "관측 불완전",
+      "metric": {
+        "missingClientReference": "미존재 client 참조",
+        "orphanClients": "고아 Cognito client",
+        "catalogOrphans": "카탈로그 고아",
+        "evaluated": "전환 평가 대상",
+        "unknownAuthorization": "인가 미관측"
+      }
+    },
+    "observation": {
+      "unknown": "미관측",
+      "noEntries": "항목 없음"
+    },
+    "agents": {
+      "title": "Agent별 3축",
+      "count": "{count, number}건",
+      "empty": "원장 Agent 없음",
+      "verdictColumn": "대조 결과",
+      "noClient": "client 없음",
+      "principal": "principal {value}",
+      "none": "없음",
+      "exists": "실재",
+      "absent": "미존재",
+      "catalogAbsent": "record 없음",
+      "claimPresent": "정합",
+      "claimAbsent": "없음",
+      "cedar": {
+        "unknown": "Cedar 미관측",
+        "inSync": "일치 {count}",
+        "stale": "stale {count}",
+        "drift": "drift {count}",
+        "missing": "missing {count}",
+        "empty": "Cedar policy 없음",
+        "summary": "Cedar {states}"
+      },
+      "verdict": {
+        "coherent": "정합",
+        "diverged": "불일치",
+        "notApplicable": "대상 없음",
+        "unknown": "미관측"
+      }
+    },
+    "cleanup": {
+      "title": "정리 후보",
+      "reportOnly": "보고 전용",
+      "empty": "후보 없음",
+      "group": {
+        "agentArtifact": "Agent 인가 artifact",
+        "orphanClients": "고아 Cognito client",
+        "unmanagedPolicies": "원장 미소유 Cedar policy"
+      },
+      "resourcePolicy": "policy {count, number}건",
+      "resourceFallback": "원장 artifact",
+      "reasonCatalogRecordMissing": "카탈로그 record 없음",
+      "noName": "이름 없음"
+    }
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "nav": {
+    "section": {
+      "identity": "사용자 · 인가",
+      "governance": "거버넌스",
+      "ops": "운영"
+    },
+    "item": {
+      "users": "사용자 관리",
+      "toolAuthorization": "도구 인가 승인",
+      "toolAccess": "도구 호출 주체",
+      "gatewayPolicies": "Gateway 정책",
+      "connectors": "외부 커넥터",
+      "queue": "승인 큐",
+      "dashboard": "대시보드",
+      "inventory": "자산 인벤토리",
+      "tools": "거버넌스 도구",
+      "bundles": "플러그인",
+      "monitoring": "배포 상태",
+      "auditCalls": "호출 감사 로그",
+      "categories": "카테고리",
+      "connection": "저장소 연결",
+      "settings": "설정",
+      "ontology": "Data Tool Ontology",
+      "policyDecisions": "Policy 판정 로그",
+      "pricing": "단가표",
+      "agents": "Agent × Tool",
+      "agentAccess": "Agent 호출 주체",
+      "executionProfiles": "실행 프로필",
+      "mcpTools": "MCP 도구 · 민감도"
+    }
+  },
+  "sidebar": {
+    "title": "관리자 콘솔",
+    "openMenu": "메뉴 열기",
+    "pendingBackend": "백엔드 준비 중",
+    "scanMode": "스캔 모드",
+    "scanner": {
+      "static": "로컬 프로세스 (실 AWS 아님)",
+      "noop": "검사 안 함",
+      "stepfn": "실 AWS 격리 스캔",
+      "fargate": "실 AWS 격리 스캔"
+    },
+    "serverEnvNote": "· 서버 env 기준 · local 개발용",
+    "comingSoon": "준비 중"
+  },
+  "guard": {
+    "checking": "권한 확인 중",
+    "error": "권한을 확인하지 못했습니다.",
+    "deniedTitle": "관리자 권한이 필요합니다",
+    "deniedDescription": "현재 계정은 user 역할로 로그인되어 있습니다.",
+    "goToCatalog": "카탈로그로 이동"
+  },
+  "placeholder": {
+    "badge": "개발 예정",
+    "plannedTitle": "이 화면에서 개발 예정인 기능",
+    "designSource": "화면 설계: 위키",
+    "designTitle": "Agora Governance Admin — UI & 핵심 기능 설계 (v0)"
+  },
+  "home": {
+    "title": "관리자 콘솔",
+    "subtitle": "승인이 필요한 요청과 자산별 게시 현황을 한눈에 확인해요.",
+    "nowSection": "승인 대기",
+    "allScreens": "전체 화면",
+    "pendingBadge": "준비 중",
+    "card": {
+      "pendingReview": {
+        "label": "심사 대기 자산",
+        "value": "{count}건",
+        "valueError": "조회 실패",
+        "hint": "자산을 심사하고 승인 또는 반려해 주세요.",
+        "hintError": "승인 큐를 불러오지 못했어요.",
+        "empty": "심사를 기다리는 자산이 없어요.",
+        "action": "승인 큐 열기"
+      },
+      "ungroupedUsers": {
+        "label": "그룹 미배정 사용자",
+        "value": "준비 중",
+        "hint": "Cognito 사용자 API 가 필요해요 (S6)."
+      },
+      "unsetTools": {
+        "label": "미설정 tool",
+        "value": "Agent 별 확인",
+        "hint": "Agent 를 고르면 그 agent 에 연결된 tool 의 허용 상태가 보여요."
+      },
+      "recentDeny": {
+        "label": "최근 24h DENY",
+        "value": "준비 중",
+        "hint": "감사 조회 GSI 가 필요해요 (S7)."
+      },
+      "toolAuthorization": {
+        "label": "도구 인가 승인 요청",
+        "hint": "도구 사용을 위해 제출한 승인 요청을 검토해 주세요.",
+        "empty": "승인을 기다리는 도구 인가 요청이 없어요.",
+        "action": "인가 승인 요청 열기"
+      }
+    },
+    "loading": "현황을 불러오는 중이에요.",
+    "unavailable": "조회 실패",
+    "catalogError": "자산 현황을 불러오지 못했어요. 다시 시도해 주세요.",
+    "authorizationError": "도구 인가 승인 요청을 불러오지 못했어요. 다시 시도해 주세요.",
+    "refresh": "새로고침",
+    "refreshing": "불러오는 중",
+    "retry": "다시 시도",
+    "refreshLabel": "{section} 새로고침",
+    "retryLabel": "{section} 다시 시도",
+    "observedAt": "조회 기준",
+    "snapshotNote": "현재 자산과 등록 요청의 상태를 보여줘요. 누적 처리 건수가 아니에요.",
+    "assets": {
+      "title": "자산 현황",
+      "description": "MCP · Skill · Agent의 요청 중·게시 완료 현황이에요.",
+      "caption": "자산 유형별 요청 중 및 게시 완료 건수",
+      "type": "자산 유형",
+      "requested": "요청 중",
+      "published": "게시 완료",
+      "empty": "요청 중이거나 게시 완료된 MCP·Skill·Agent가 없어요.",
+      "unresolved": "연결된 배포 작업이 없는 등록 요청 {count}건은 확인이 필요해요. 아래 집계에서 제외했어요."
+    },
+    "comingSoonBadge": "준비 중"
+  },
+  "dashboard": {
+    "title": "대시보드",
+    "loadError": "대시보드를 불러오지 못했어요.",
+    "kpi": {
+      "automationRate": "자동화율"
+    },
+    "sla": {
+      "title": "SLA · 미결",
+      "unscanned": "미스캔(대기)",
+      "total": "전체 자산",
+      "decided": "판정 완료",
+      "queueLink": "→ 승인 큐에서 처리하기"
+    },
+    "unscanned": {
+      "title": "미스캔(대기) 자산",
+      "empty": "미스캔 자산이 없어요",
+      "badge": "미스캔",
+      "rest": "외 {count}건"
+    },
+    "gate": {
+      "title": "게이트 통과율",
+      "emptyScanned": "스캔된 자산이 없어요",
+      "emptyBlocked": "차단된 게이트가 없어요",
+      "groupLabel": "{area} 차단"
+    },
+    "risk": {
+      "title": "위험 분포",
+      "unscanned": "미스캔"
+    },
+    "tier": {
+      "title": "등급 분포"
+    },
+    "status": {
+      "title": "상태 분포"
+    },
+    "blockers": {
+      "title": "도구별 차단 기여",
+      "count": "{count}건 차단"
+    },
+    "groups": {
+      "empty": "자산이 없어요"
+    }
+  },
+  "donut": {
+    "empty": "데이터가 없어요",
+    "ariaLabel": "분포 도넛 차트"
+  },
+  "settings": {
+    "title": "설정",
+    "loadError": "설정을 불러오지 못했어요. API 서버(:9100)가 떠 있는지 확인해 주세요.",
+    "saveError": "저장 중 오류가 발생했어요.",
+    "saving": "저장 중…",
+    "rate": {
+      "daily": "매일",
+      "weekly": "1주 (기본)",
+      "biweekly": "2주",
+      "monthly": "1개월"
+    },
+    "autoScan": {
+      "title": "등록 시 자동 스캔",
+      "description": "기본 OFF — 켜면 자산 등록 직후 백그라운드 스캔이 실행돼요. 끄면 어드민이 승인 큐에서 수동으로 스캔해요.",
+      "confirmTitle": "자동 스캔 켜기",
+      "confirmDescription": "자동 스캔을 켜면 앞으로 자산이 등록될 때마다 백그라운드 스캔이 실행돼요. 켤까요?",
+      "confirmLabel": "켜기"
+    },
+    "autoDetect": {
+      "title": "릴리스 자동감지 주기",
+      "description": "등록된 도구의 upstream 새 버전을 얼마나 자주 확인할지 정해요."
+    },
+    "tierMap": {
+      "title": "에셋 타입별 스캔 등급",
+      "description": "에셋 타입에 따라 적용할 스캔 등급을 정해요. 스캔 실행 시 이 등급이 게이트 파이프라인을 결정해요."
+    },
+    "judgeModel": {
+      "title": "LLM-judge 모델(등급별)",
+      "description": "각 스캔 등급에서 사용할 Bedrock LLM-judge 모델을 지정해요. Haiku → 빠름·저비용, Sonnet 5 → 높은 정확도."
+    },
+    "audit": {
+      "lastChanged": "마지막 변경: <strong>{name}</strong> · {at}",
+      "noHistory": "아직 변경 이력이 없어요.",
+      "readOnly": "읽기 전용 (admin 아님)",
+      "applied": "변경사항 반영됨"
+    },
+    "overlap": {
+      "title": "자동 중복 검토",
+      "description": "새 자산을 등록하면 유사한 기존 자산이 있는지 검토합니다. 중복 검토 자체는 승인 상태를 바꾸지 않습니다.",
+      "confirmTitle": "자동 중복 검토를 켤까요?",
+      "confirmDescription": "이후 등록하는 자산에 대해 중복 검토를 실행합니다.",
+      "confirmLabel": "켜기"
+    },
+    "description": "검토 정책과 자산 카테고리를 한곳에서 관리합니다.",
+    "reviewHeading": "검토 설정",
+    "retry": "다시 확인",
+    "mcpApproval": {
+      "title": "MCP · 도구 등록 자동 승인",
+      "description": "기본 OFF. 새 MCP · 도구 등록 시 필수 담당자 연락처를 확인한 후 자동 승인합니다. 기존 승인 대기 자산은 수동 검토가 필요하며 Initializr Agent는 별도 설정을 따릅니다. 도구 호출 권한은 별도로 부여해야 합니다.",
+      "confirmTitle": "MCP 등록 자동 승인을 켤까요?",
+      "confirmDescription": "이후 새로 등록하는 MCP는 담당자 연락처 확인 후 별도 검토자 없이 승인됩니다. 실패하거나 결과가 미확인인 항목은 수동 검토로 남습니다. 기존 대기 자산과 도구 호출 권한은 변경하지 않습니다.",
+      "confirmLabel": "자동 승인 켜기"
+    },
+    "initializrApproval": {
+      "title": "Initializr 생성 Agent 자동 승인",
+      "description": "기본 ON. Initializr 생성 원본과 일치하는 새 Agent를 배포 검증과 담당자 연락처 확인 후 자동 승인합니다. 수정된 소스, 재배포, 기존 승인 대기 Agent는 수동 검토가 필요합니다. 도구 호출 권한은 별도 승인이 필요합니다.",
+      "confirmTitle": "Initializr Agent 자동 승인을 켤까요?",
+      "confirmDescription": "이후 생성하는 원본 Initializr Agent는 배포 검증을 통과하면 자동 승인됩니다. 도구 호출 권한과 기존 승인 대기 Agent는 변경하지 않습니다.",
+      "confirmLabel": "자동 승인 켜기"
+    }
+  },
+  "categories": {
+    "title": "카테고리",
+    "loadError": "카테고리를 불러오지 못했어요.",
+    "saveError": "저장 중 오류가 발생했어요.",
+    "namePlaceholder": "카테고리 이름",
+    "add": "추가",
+    "empty": "등록된 카테고리가 없어요",
+    "moveUp": "{name} 위로",
+    "moveDown": "{name} 아래로",
+    "remove": "{name} 삭제",
+    "saving": "저장 중...",
+    "save": "저장",
+    "saved": "저장됨",
+    "inUseUnlisted": {
+      "title": "사용 중인 미등록 값",
+      "empty": "미등록 값이 없어요",
+      "addToList": "목록에 추가",
+      "description": "기존 자산에서 사용 중인 값입니다. 선택하면 카테고리 목록에 추가됩니다."
+    },
+    "unsaved": "저장하지 않은 변경사항이 있습니다.",
+    "discard": "변경 취소",
+    "description": "자산 등록 시 선택할 카테고리를 관리합니다. 추가하거나 순서를 바꾼 후 저장해 주세요."
+  },
+  "form": {
+    "save": "저장",
+    "saving": "저장 중…",
+    "cancel": "취소"
+  },
+  "minimal": {
+    "queue": "자산 승인",
+    "review": "수동 승인",
+    "note": "등록된 자산은 관리자가 검토하고 승인합니다.",
+    "inventory": "자산 인벤토리",
+    "monitoring": "배포 상태",
+    "settings": "검토 설정",
+    "overlap": "등록 시 중복 자산 확인",
+    "save": "저장",
+    "saved": "저장했습니다.",
+    "approve": "승인",
+    "reject": "반려",
+    "reason": "판정 사유",
+    "back": "승인 목록",
+    "refresh": "새로고침",
+    "loading": "불러오는 중…",
+    "empty": "자산이 없습니다.",
+    "error": "불러오지 못했습니다. 다시 시도해 주세요.",
+    "decisionError": "판정을 확인하지 못했습니다. 현재 상태를 새로고침하여 확인하세요.",
+    "name": "이름",
+    "type": "유형",
+    "version": "버전",
+    "status": "상태",
+    "owner": "담당자",
+    "phase": "배포 단계",
+    "reconciliation": "도구 구성 대조",
+    "unknown": "미확인",
+    "pending": "승인 대기",
+    "approved": "승인됨",
+    "rejected": "반려됨",
+    "deprecated": "사용 중단",
+    "history": "판정 이력",
+    "truncated": "목록이 일부만 조회되었습니다.",
+    "coherent": "일치",
+    "diverged": "불일치",
+    "observedNote": "저장된 배포 검증 결과입니다. 현재 실행 상태의 실시간 확인은 아닙니다.",
+    "duplicates": "중복 자산 검토"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "title": "모니터링",
+  "subtitle": "Agent 플릿의 배포, 정합, 계기 상태를 확인해요.",
+  "refresh": "모니터링 데이터 갱신",
+  "loadError": "모니터링 데이터를 불러오지 못했어요.",
+  "unobserved": "미관측",
+  "truncated": "모집단 불완전 · {count}건 관측",
+  "tile": {
+    "coherenceAnomalies": "정합 이상",
+    "authorizationDenials": "인가 거부",
+    "divergedSuffix": "불일치",
+    "filterOn": "{label} 필터를 해제하고 전체로 돌아가요",
+    "filterOff": "{label} 인 Agent만 봐요",
+    "filterActive": "필터 켜짐 · 다시 누르면 전체"
+  },
+  "filter": {
+    "all": "전체",
+    "diverged": "정합 이상",
+    "authorization": "인가 거부",
+    "cost": "비용",
+    "errors": "오류",
+    "instrumentation": "계기 없음"
+  },
+  "table": {
+    "heading": "Agent 플릿",
+    "count": "{filter} · {count}건",
+    "resetTitle": "{filter} 필터를 해제하고 전체 Agent를 봐요",
+    "resetLabel": "전체 보기",
+    "column": {
+      "name": "Agent",
+      "registry": "상태",
+      "reconciliation": "정합",
+      "instrumentation": "계기",
+      "invocations": "호출",
+      "tokens": "토큰",
+      "p95_latency": "p95 지연",
+      "error_rate": "오류율"
+    },
+    "sortAsc": "오름차순으로 정렬해요",
+    "sortDesc": "내림차순으로 바꿔요",
+    "sortClear": "정렬을 해제하고 원래 순서로 돌아가요",
+    "emptyUnavailable": "집계가 미관측이라 대상 Agent를 특정할 수 없어요.",
+    "empty": "조건에 맞는 Agent가 없어요."
+  },
+  "row": {
+    "ownerUnobserved": "소유자 미관측",
+    "registryLabel": "Registry",
+    "deploymentLabel": "배포 job",
+    "deploymentUnobserved": "미관측",
+    "scanLabel": "스캔",
+    "declaredLabel": "선언",
+    "observedLabel": "실체",
+    "toolsUnobserved": "미관측",
+    "toolCount": "{count}개",
+    "selfValidationWarning": "자기검증 주의"
+  },
+  "instrumentation": {
+    "enabled": "있음",
+    "not_configured": "없음",
+    "unknown": "미관측",
+    "guidance": "지표를 만들려면 재배포가 필요해요"
+  },
+  "sort": {
+    "asc": "오름차순",
+    "desc": "내림차순",
+    "summary": "{column} {direction} · 미관측 행은 방향과 무관하게 뒤에 있어요"
+  },
+  "reconciliation": {
+    "coherent": "일치",
+    "diverged": "불일치",
+    "unobserved": "미관측",
+    "unobservedWithReason": "미관측 — {reason}",
+    "reason": {
+      "unknown_authorization": "인가 축 미관측",
+      "not_applicable": "도구 없음",
+      "builtin_reachability_unprobed": "내장 도구 도달성 미관측",
+      "verify_missing": "검증 결과 없음",
+      "report_invalid": "검증 보고서 오류",
+      "invalid_tool_identifier": "도구 식별자 오류",
+      "verify_unknown": "검증 사유 미확인",
+      "self_validation": "자기검증",
+      "deployment_version_mismatch": "배포 버전 불일치",
+      "verdict_conflict": "검증 판정 모순",
+      "declaration_unresolvable": "선언 해석 불가"
+    }
+  },
+  "governance": {
+    "unobserved": "미관측",
+    "unobservedWithReason": "미관측 — {reason}",
+    "reason": {
+      "scan_version_mismatch": "스캔 버전 불일치",
+      "scan_version_unknown": "스캔 버전 미확인"
+    }
+  },
+  "metric": {
+    "unobserved": "미관측",
+    "noData": "관측 데이터 없음",
+    "asOfUnobserved": "시각 미관측",
+    "coverageUnknown": "aws/spans 도착 커버리지 미확인",
+    "coverage": "aws/spans 관측 도착 비율 {percent}%",
+    "detailCoverage": "관측 도착 비율 {percent}%",
+    "detailCoverageUnknown": "받은 span 기준 · 전수 여부 미확인",
+    "reason": {
+      "no_instrumentation": "계기 없음",
+      "no_aggregate": "집계 없음",
+      "cost_contract_unavailable": "비용 계약 미정",
+      "population_incomplete": "모집단 불완전",
+      "not_sampled": "샘플링되지 않음",
+      "sampling_unknown": "도착 커버리지 미확인",
+      "pipeline_lag": "적재 지연",
+      "ingest_stalled": "적재 중단",
+      "traffic_unobserved": "호출 유무 미관측",
+      "pipeline_timestamps_unobserved": "적재·span 시각 미관측",
+      "not_applicable": "적용 대상 아님"
+    }
+  },
+  "pipeline": {
+    "unobserved": "미관측",
+    "freshness": "마지막 적재 {ingested} · 최신 span {newestSpan}",
+    "noTraffic": "이 구간에 호출이 없었어요.",
+    "stalled": "적재가 멈췄어요.",
+    "stalledWithTraffic": "적재가 멈췄어요 · 감사 원장에서 호출 {count}건을 확인했어요.",
+    "trafficUnobserved": "호출 유무를 확인하지 못했어요 · 적재 상태를 판정할 수 없어요.",
+    "failureEvidenceUnobserved": "적재 실패 증거를 조회하지 못했어요 · 해소 여부 미확인",
+    "replayPartial": "DLQ 재처리 일부 완료 · {recovered}/{expected}개 복구 · {failed}개 남음",
+    "failedDlqOnly": "적재 실패 · DLQ {count}개 메시지 복구 대기",
+    "failedPendingDlq": "DLQ {count}개 메시지",
+    "failedPendingLedger": "실패 원장 {count}개 span",
+    "failedPending": "적재 실패 · {pending} 재처리 대기",
+    "failedNoEvidence": "적재 실패 · DLQ와 실패 원장이 비어 있어 재처리 증거가 없어요.",
+    "gapIntervalUnknown": "시각 미확인",
+    "gap": "적재 범위 · {interval} 구간의 span 이 비어 있어 이 표의 수치는 전수가 아니에요 · 재처리 증거가 남지 않아 이 각주는 계속 붙어 있어요."
+  }
+}

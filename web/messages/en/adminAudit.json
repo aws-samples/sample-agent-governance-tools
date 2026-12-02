@@ -1,0 +1,227 @@
+{
+  "row": {
+    "nameUnresolved": "Name unresolved",
+    "teamUnregistered": "Team not registered"
+  },
+  "agentKind": {
+    "managed": "Managed",
+    "external": "External",
+    "unrecorded": "Not recorded"
+  },
+  "eventType": {
+    "AGENT_INVOKE": "Agent invoke",
+    "AUDIT_PAYLOAD_VIEWED": "Tool payload viewed",
+    "AUTHORIZATION_DECISION": "Authorization decision",
+    "SECURITY_REJECTION": "Security block",
+    "AGENT_POLICY_DEPLOYMENT": "Policy deployment",
+    "AGENT_TOOL_BINDING_REQUESTED": "Tool requested",
+    "AGENT_TOOL_BINDING_APPROVED": "Tool approved",
+    "AGENT_TOOL_BINDING_REJECTED": "Tool rejected",
+    "AGENT_TOOL_BINDING_REVOKED": "Tool revoked",
+    "WORKLOAD_IDENTITY_REVOKED": "Workload identity revoked",
+    "FAIL_CLOSED_AUTHORIZATION_GATE_APPROVED": "Fail-closed gate approved",
+    "ASSET_CAPABILITY_ASSET_PURGE_DELETED": "Asset purge cleanup (approval deleted)",
+    "ASSET_CAPABILITY_REREGISTRATION_DELETED": "Re-registration cleanup (approval deleted)",
+    "ASSET_CAPABILITY_ASSET_PURGE_CLEANUP_UNKNOWN": "Asset purge cleanup unobserved",
+    "ASSET_CAPABILITY_REREGISTRATION_CLEANUP_UNKNOWN": "Re-registration cleanup unobserved",
+    "unknown": "Unrecognized event type ({eventType})",
+    "unrecorded": "Event type not recorded"
+  },
+  "operation": {
+    "agentInvoke": "Agent invoke",
+    "policyDeploy": "Policy deployment",
+    "auditPayloadView": "Tool payload viewed",
+    "unknown": "Operation unrecognized"
+  },
+  "outcome": {
+    "success": "Run succeeded",
+    "failure": "Run failed",
+    "unrecorded": "Run outcome not recorded"
+  },
+  "toolUsageReason": {
+    "invalid_or_excess_tool_names": "Some tool names the agent reported were dropped because they do not match the MCP shape (`target___operation`) or exceeded the count limit. The list below is therefore a lower bound.",
+    "invocation_failed": "This invocation failed, so which tools it called was not recorded.",
+    "tool_names_not_declared": "Tool names not declared in the registry were dropped.",
+    "agent_usage_not_reported": "The agent did not report usage (an older scaffold needs a redeploy).",
+    "agent_usage_invalid": "The usage the agent reported was not in a valid shape.",
+    "usage_recording_failed": "Recording usage failed.",
+    "tool_usage_throttled": "The usage ledger read was throttled, so this could not be confirmed.",
+    "tool_usage_access_denied": "There is no permission to read the usage ledger, so this could not be confirmed.",
+    "tool_usage_unavailable": "The usage ledger could not be read.",
+    "tool_usage_incomplete": "Part of the usage ledger could not be read.",
+    "invocation_id_missing": "The audit row has no invocation_id, so no match was found.",
+    "unknown": "Unrecognized reason ({reason})",
+    "unrecorded": "No reason was recorded."
+  },
+  "toolCell": {
+    "notApplicable": "Not applicable",
+    "unobserved": "Unobserved",
+    "notRecorded": "No record",
+    "noTools": "No tools used",
+    "detail": {
+      "noSummaryInResponse": "This response carries no tool summary (the server does not send it yet).",
+      "noUsageRecord": "This invocation has no usage record.",
+      "discarded": "{count, plural, =1 {1 dropped name.} other {# dropped names.}}",
+      "noMcpToolsReported": "This invocation reported that it called no MCP tools.",
+      "excludedBuiltin": "{names} are not MCP tools, so they are excluded from this column (built-in tools)."
+    }
+  },
+  "coverage": {
+    "index_backfilling": "The audit index is backfilling, so the event count for this range cannot be settled.",
+    "index_missing": "The audit index is not deployed yet, so the event count for this range cannot be confirmed.",
+    "index_disappeared": "The audit index disappeared mid-query, so the observed range cannot be settled.",
+    "backfill_not_run": "The backfill of past audit events has not run yet, so the event count for this range cannot be settled.",
+    "backfill_in_progress": "Past audit events are being backfilled again, so the event count for this range cannot be settled.",
+    "backfill_failed": "The backfill of past audit events failed, so the event count for this range cannot be settled.",
+    "range_before_backfill": "The selected range is outside the audit backfill's observed window.",
+    "range_partially_backfilled": "Part of the selected range is outside the audit backfill's observed window.",
+    "coverage_access_denied": "There is no permission to check the audit index state, so the observed range cannot be settled.",
+    "coverage_throttled": "The audit index state check was throttled, so the observed range cannot be settled.",
+    "coverage_unavailable": "The audit index state cannot be observed, so the event count for this range cannot be settled.",
+    "query_access_denied": "There is no permission to query audit events, so these results cannot be settled as a complete list.",
+    "query_throttled": "The audit event query was throttled, so these results cannot be settled as a complete list."
+  },
+  "csv": {
+    "observed": "Observed"
+  },
+  "calls": {
+    "title": "Call audit log",
+    "subtitle": "Browse agent invocation and policy deployment audit history in time order.",
+    "loadingAria": "Loading the call audit log",
+    "shownCount": "{count} shown",
+    "loadMore": "Load more",
+    "loadingMore": "Loading",
+    "export": {
+      "button": "Export CSV",
+      "preparing": "Preparing CSV: {pages} pages · {rows} rows",
+      "limit": "Up to {pages} pages · {rows} rows",
+      "done": "Exported {rows} rows to CSV.",
+      "truncated": "The CSV was truncated at {pages} pages · {rows} rows.",
+      "coverageUnknown": "The observed range was not confirmed, so no CSV was exported.",
+      "failed": "The CSV export failed."
+    },
+    "filter": {
+      "from": "From (KST)",
+      "to": "To (KST)",
+      "decision": "Decision",
+      "decisionAll": "All",
+      "agent": "Agent",
+      "principal": "Caller",
+      "submit": "Search",
+      "badDateTime": "That is not a valid KST date and time.",
+      "rangeOrder": "The start time must be earlier than the end time."
+    },
+    "banner": {
+      "notBackfilled": "Audit events before {time} (KST) are not backfilled.",
+      "usersJoinFailed": "User details could not be joined, so rows show the principal sub and 'Name unresolved'.",
+      "agentsJoinFailed": "Agent details could not be joined, so rows show the agent ID and 'Name unresolved'."
+    },
+    "state": {
+      "loadFailed": "The call audit log could not be loaded.",
+      "coverageChecking": "The audit range is being confirmed. Search again once the index state is confirmed.",
+      "empty": "No audit event matches the selected filters.",
+      "continuation": "No event on this page matches the filters. More pages remain.",
+      "nextPageFailed": "The next page could not be loaded. Try again."
+    },
+    "table": {
+      "timestamp": "Time (KST)",
+      "eventType": "Event type",
+      "principal": "Caller",
+      "agent": "Agent",
+      "operation": "Operation",
+      "tools": "Tools (agent self-report)",
+      "decision": "Authorization verdict",
+      "outcome": "Run · reason",
+      "operationKind": {
+        "admin": "Admin action",
+        "agent": "Agent action",
+        "other": "Other action"
+      },
+      "errorCount": "{count, plural, =1 {(1 error)} other {(# errors)}}",
+      "workloadUnrecorded": "This row has no workload_id recorded, so its kind cannot be determined.",
+      "viewToolCalls": "View tool calls",
+      "result": "Result",
+      "reason": "Reason"
+    }
+  },
+  "detail": {
+    "back": "Back to the call audit log",
+    "title": "Tool call detail",
+    "subtitle": "Shows the tool calls this audit row made, from logs Agora observed. Arguments and results are masked by default.",
+    "loadingAria": "Loading tool calls",
+    "missingCoordinates": "Open this page from the list with an event_id — without both coordinates it cannot be queried.",
+    "loadFailed": "The tool calls could not be loaded.",
+    "windowNote": "{note} — other turns of the same session may be mixed in",
+    "sessionChip": "Session {sessionId}",
+    "sessionSourceTitle": "Coordinate source: {source}",
+    "moreAvailable": "The query stopped early — the list may be truncated",
+    "companionSpans": "{count, plural, =1 {Observed 1 tool call span without arguments or result} other {Observed # tool call spans without arguments or result}}",
+    "sessionMismatchSpans": "{count, plural, =1 {1 span excluded for a mismatched session attribute} other {# spans excluded for a mismatched session attribute}}",
+    "reveal": "View raw payload",
+    "backToMasked": "Back to masked",
+    "revealAudited": "Viewing the raw payload is recorded in the audit log.",
+    "revealActive": "You are now viewing the unmasked raw payload.",
+    "noItems": "There is no tool call item to show. Check the status label above.",
+    "card": {
+      "unnamedTool": "(name not recorded)",
+      "kindExecute": "Execute",
+      "kindCall": "Call",
+      "arguments": "Arguments",
+      "result": "Result",
+      "revealed": "Raw payload (not masked)",
+      "nothingMasked": "Nothing masked (this does not mean there is no personal data)",
+      "maskedIndicator": "{count} replacements / {bytes} bytes"
+    },
+    "status": {
+      "observed": {
+        "label": "Tool calls observed",
+        "detail": "These are the tool calls observed in this session and time window. There is no guarantee the list is complete (lower bound)."
+      },
+      "empty": {
+        "label": "No tool call was observed in this window",
+        "detail": "This means no call was observed, not that no tool was used (lower bound)."
+      },
+      "unavailable": {
+        "label": "The tool calls could not be observed"
+      },
+      "noSession": {
+        "labelUnreadable": "The session coordinate could not be read",
+        "labelAbsent": "There is no session coordinate, so logs cannot be joined",
+        "detailFallback": "This audit row has no session coordinate, so logs cannot be joined. It does not mean no tool was used."
+      },
+      "retentionExpired": {
+        "label": "The retention window (30 days) has passed, so the raw logs expired",
+        "detail": "The retention window has passed, so the raw logs expired — it does not mean no tool was used."
+      },
+      "unreadable": {
+        "label": "The audit event could not be read",
+        "detail": "This audit event record is corrupted and could not be read."
+      },
+      "unknown": "Unrecognized status ({status})",
+      "unrecorded": "No status was recorded"
+    },
+    "reason": {
+      "access_denied": "There is no permission to read the logs, so the tool calls could not be observed.",
+      "log_group_missing": "The log group was not found, so the tool calls could not be observed.",
+      "throttled": "The log query was throttled, so the tool calls could not be observed.",
+      "invalid_query": "The log query request was not valid, so the tool calls could not be observed.",
+      "read_failed": "The logs could not be read, so the tool calls could not be observed.",
+      "session_id_missing": "There is no session coordinate, so the tool calls could not be observed.",
+      "audit_timestamp_unparseable": "The audit row's timestamp could not be parsed, so no query window could be set.",
+      "payload_spans_missing": "Tool calls were observed, but the spans carrying arguments and results could not be read — it does not mean no tool was used.",
+      "session_attribute_mismatch": "The session attribute in the logs differs, so these could not be settled as this session's — it does not mean no tool was used.",
+      "no_session_recorded": "No session coordinate was recorded on this audit row (an older row).",
+      "usage_sidecar_unreadable": "The usage row carrying the session coordinate could not be read — it does not mean the coordinate is absent.",
+      "stream_scope_empty": "The log streams to query could not be narrowed, so nothing was read.",
+      "stream_scope_too_wide": "There are too many log streams, so the query could not be narrowed.",
+      "unknown_tool": "The log group convention for this tool is unknown.",
+      "unknown": "Unrecognized reason ({reason})",
+      "unrecorded": "No reason was recorded."
+    },
+    "denial": {
+      "tool_pending_approval": "This tool is still pending approval, so the call was blocked.",
+      "tool_not_approved": "This tool is not approved, so the call was blocked.",
+      "human_grant_missing": "The caller has no grant for this tool."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "appTitle": "Agora — Agent Marketplace",
+  "appDescription": "Internal portal for agents, skills, and MCP servers",
+  "localeSwitcherLabel": "Display language",
+  "search": {
+    "placeholder": "Search agents · skills · MCP servers…",
+    "submit": "Search"
+  },
+  "action": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "retry": "Retry",
+    "delete": "Delete",
+    "edit": "Edit",
+    "copy": "Copy",
+    "copied": "Copied",
+    "refresh": "Refresh",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "submitting": "Working",
+    "loading": "Loading",
+    "more": "Show more",
+    "less": "Show less",
+    "select": "Select",
+    "clear": "Clear",
+    "apply": "Apply",
+    "download": "Download",
+    "upload": "Upload"
+  },
+  "state": {
+    "empty": "Nothing here yet",
+    "loading": "Loading",
+    "error": "Couldn't load this",
+    "unobserved": "Not observed",
+    "notApplicable": "Not applicable",
+    "unknown": "Unknown",
+    "none": "None",
+    "yes": "Yes",
+    "no": "No",
+    "enabled": "On",
+    "disabled": "Off",
+    "required": "Required",
+    "optional": "Optional"
+  },
+  "count": {
+    "items": "{count, plural, =0 {none} =1 {1 item} other {# items}}",
+    "selected": "{count, plural, =0 {none selected} =1 {1 selected} other {# selected}}"
+  },
+  "time": {
+    "justNow": "Just now",
+    "never": "Never"
+  },
+  "toast": {
+    "dismiss": "Dismiss notification"
+  },
+  "error": {
+    "loginRequired": "You need to sign in."
+  },
+  "devPoller": {
+    "on": "Poller on",
+    "off": "Poller off",
+    "hintRunning": "The local poller advances deploy jobs. If the portal poller runs at the same time, ownership is nondeterministic (RT-02). Click to turn it off.",
+    "hintStopped": "The local poller is off, so deploy jobs stay QUEUED. Click to turn it on.",
+    "toggleFailed": "Couldn't change it.",
+    "failed": "Failed"
+  },
+  "evaluation": {
+    "domain": "Evaluation",
+    "breadcrumb": "Evaluation",
+    "summary": "Scores the quality of registered assets and observes their runs. Covers both the AgentCore Evaluations pipeline and observability (traces, metrics, cost).",
+    "item": {
+      "quality": "Quality — online sampling and batch evaluation, builtin/custom evaluators (Helpfulness · Correctness · GoalSuccessRate)",
+      "trace": "Traces — OTel gen_ai.* span tree, tokens and latency (absorbs observability)",
+      "cost": "Cost — per-session and global token/USD totals, anomaly detection"
+    }
+  }
+}

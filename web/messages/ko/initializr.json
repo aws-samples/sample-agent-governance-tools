@@ -1,0 +1,407 @@
+{
+  "action": {
+    "cancel": "취소",
+    "add": "추가",
+    "save": "저장",
+    "close": "닫기",
+    "remove": "제거"
+  },
+  "mcpEmptySelection": "operation을 고르지 않으면 이 MCP는 배포에서 제외돼요.",
+  "models": {
+    "note": {
+      "sonnet-5": "최신 · 균형",
+      "opus-4-8": "최고 성능 · 복잡 추론",
+      "sonnet-4-6": "빠름 · 범용",
+      "haiku-4-5": "초경량 · 저비용"
+    }
+  },
+  "phase": {
+    "QUEUED": "요청 접수",
+    "BUILDING": "코드 빌드",
+    "DEPLOYING": "Runtime 배포",
+    "PROVISIONING": "인가 로직 생성",
+    "VERIFYING": "도구 검증",
+    "READY": "완료"
+  },
+  "verification": {
+    "denialEvidenceUnobserved": "인가 거부 증거 미관측(unknown)",
+    "unapprovedToolAllowed": "미승인 도구 호출 허용됨"
+  },
+  "builtinObservation": {
+    "divergedLabel": "내장 도구 관측 설정 불일치",
+    "divergedDetail": "제어플레인 설정이 배포 선언과 달라요.",
+    "unknownLabel": "내장 도구 span 미관측",
+    "unknownDetail": "리소스 설정 {count}개 확인 · 메트릭은 첫 사용 후 Resource ID로 분리"
+  },
+  "harnessStatus": {
+    "cleanupFailure": "리소스 정리 실패: {message}"
+  },
+  "operation": {
+    "deployAutoApproved": "배포 자동 승인",
+    "deployApprovalRequired": "배포 후 승인 필요",
+    "localDownloadExcluded": "로컬 다운로드에는 안 담겨요"
+  },
+  "memoryValidation": {
+    "retentionRange": "보존 기간은 {min}일에서 {max}일 사이여야 해요.",
+    "strategyRequired": "장기 전략을 하나 이상 선택해 주세요."
+  },
+  "controls": {
+    "infoAria": "{title} 설명 보기"
+  },
+  "explore": {
+    "previewLabel": "생성될 프로젝트 미리보기",
+    "loading": "구성을 불러오는 중이에요…",
+    "copied": "복사됨"
+  },
+  "strands": {
+    "lead": "화면에서 고른 설정을 Agora가 Strands 코드로 생성해 AgentCore Runtime에 배포합니다.",
+    "temperatureNote": {
+      "sonnet-5": "temperature 미지원",
+      "opus-4-8": "temperature 미지원",
+      "sonnet-4-6": "temperature 0.2 고정",
+      "haiku-4-5": "temperature 0.2 고정"
+    },
+    "section": {
+      "model": "모델",
+      "agentInfo": "에이전트 정보",
+      "catalogTools": "Agora 카탈로그 도구",
+      "memory": "기억 (Memory)",
+      "context": "context 관리",
+      "limits": "실행 상한"
+    },
+    "name": {
+      "label": "이름",
+      "checking": "확인 중…",
+      "recheck": "다시 확인",
+      "checkFailed": "이름 사용 가능 여부를 확인하지 못했어요.",
+      "unavailable": "이름을 사용할 수 없어요."
+    },
+    "description": {
+      "label": "설명 (무엇을 하는 에이전트인가요?)",
+      "placeholder": "이 에이전트가 어떤 일을 하는지 적어주세요. 이 설명으로 system prompt 초안을 만들어요."
+    },
+    "tools": {
+      "count": "{count}개",
+      "add": "+ 도구 추가",
+      "empty": "카탈로그에서 Skill 또는 MCP operation을 추가하세요.",
+      "edit": "도구 편집",
+      "removeOperationAria": "{operation} 제거"
+    },
+    "memory": {
+      "modeDisabled": "사용 안 함",
+      "modeDisabledSub": "기본값",
+      "modeManaged": "AWS 관리형",
+      "modeManagedSub": "과금 대상",
+      "managedLocalWarning": "<b>기억은 로컬에서 시험할 수 없어요</b> — 내려받아 로컬에서 돌리면 대화는 되지만 기억만 빠진 채로 동작해요 (`AGORA_MEMORY_ID`·세션 ID 가 배포 때만 생겨요). 쓰기 MCP 도구처럼 <b>카탈로그에 등록해 배포하면</b> Playground 에서 그대로 시험할 수 있어요.",
+      "disabledHint": "기억을 쓰면 대화가 세션을 넘어 이어져요. 단, 기억은 배포한 agent 에서만 동작해요 — 로컬 실행에서는 빠져요.",
+      "strategiesLegend": "장기 전략",
+      "retentionLabel": "보존 기간",
+      "retentionDisplay": "{days}일"
+    },
+    "context": {
+      "sliding": "Sliding window",
+      "slidingSub": "최근 N개 유지",
+      "none": "관리 안 함",
+      "noneSub": "자르지 않음",
+      "windowLabel": "유지할 메시지 수 (window_size)"
+    },
+    "prompt": {
+      "editable": "수정 가능",
+      "generating": "생성 중…",
+      "regenerate": "다시 생성",
+      "generate": "자동 생성",
+      "placeholder": "자동 생성을 누르면 agent가 설명·도구를 보고 초안을 만들어요. 만든 뒤 자유롭게 고칠 수 있어요.",
+      "overlayTitle": "system prompt를 생성하고 있어요",
+      "overlayHint": "모델 호출이라 15초쯤 걸려요. 끝날 때까지 설명·도구를 바꾸지 마세요.",
+      "failedTitle": "system prompt를 생성하지 못했어요.",
+      "failedFallback": "잠시 후 다시 시도해 주세요."
+    },
+    "actions": {
+      "preview": "생성 코드 미리보기",
+      "download": "코드 다운로드",
+      "deploy": "Runtime에 배포",
+      "deploying": "배포 진행 중…"
+    },
+    "blocked": {
+      "name": "이름을 입력해 주세요.",
+      "description": "설명을 입력해 주세요.",
+      "systemPrompt": "system prompt를 생성하거나 직접 입력해 주세요.",
+      "nameUnchecked": "이름 입력란에서 포커스를 빼면 사용 가능 여부를 확인해요.",
+      "justification": "권한 신청 사유가 비어 있어요."
+    },
+    "summary": {
+      "operations": "operation {count}개",
+      "skills": "skill {count}개",
+      "memoryManaged": "관리형 기억",
+      "memoryNone": "기억 없음"
+    },
+    "deploy": {
+      "errorWithHint": "{message} 진행 상태는 나의 요청에서 확인해 주세요.",
+      "failedFallback": "배포에 실패했어요.",
+      "failedTitle": "Runtime 배포를 완료하지 못했어요."
+    },
+    "missingReasons": "신청 사유가 필요한 operation: {operations}",
+    "exploreLoadFailed": "생성 코드를 불러오지 못했어요."
+  },
+  "strandsInfo": {
+    "memory": {
+      "title": "기억 (Memory)",
+      "caption": "세션을 넘어 어떤 대화와 정보를 남길지 정해요.",
+      "items": {
+        "disabled": {
+          "term": "사용 안 함 (DISABLED)",
+          "desc": "Memory 리소스를 만들지 않아 과금이 없어요. 세션이 끝나면 대화가 남지 않는 기본값이에요."
+        },
+        "managed": {
+          "term": "AWS 관리형 (MANAGED)",
+          "desc": "agent 전용 AgentCore Memory 리소스를 만드는 과금 대상 옵션이에요. 세션 안의 turn 이벤트를 단기 기억으로 쓰고, 장기 전략을 켜면 세션을 넘어 장기 기억도 유지해요."
+        },
+        "strategies": {
+          "term": "장기 전략",
+          "desc": "공식 AgentCore Memory 계약상 배열이므로 여러 전략을 함께 사용할 수 있어요."
+        },
+        "semantic": {
+          "term": "SEMANTIC",
+          "desc": "대화에서 사실과 지식을 추출해 벡터로 저장하고 검색형 회상에 사용해요."
+        },
+        "summarization": {
+          "term": "SUMMARIZATION",
+          "desc": "대화 요약을 만들어 긴 대화의 맥락을 유지해요."
+        },
+        "retention": {
+          "term": "보존 기간",
+          "desc": "Memory 이벤트가 만료되는 기간이며 3일에서 365일까지 설정할 수 있어요."
+        }
+      }
+    },
+    "context": {
+      "title": "context 관리",
+      "caption": "기억이 세션을 넘어 무엇을 남길지 정한다면, context 관리는 이번 요청에서 모델에 무엇을 넣을지 정해요.",
+      "items": {
+        "sliding": {
+          "term": "Sliding window",
+          "desc": "최근 window_size개의 메시지만 모델에 넘기고 오래된 메시지는 버려요. 예측 가능하고 비용이 낮지만 오래된 맥락은 사라져요."
+        },
+        "none": {
+          "term": "관리 안 함",
+          "desc": "대화를 자르지 않아요. 대화가 길어지면 모델의 context 한도에 부딪힐 수 있어요."
+        }
+      }
+    },
+    "limits": {
+      "title": "실행 상한",
+      "caption": "응답과 agent 반복 실행의 상한을 정해 폭주와 과도한 비용을 막아요.",
+      "items": {
+        "maxTokens": {
+          "term": "max tokens",
+          "desc": "한 응답이 생성할 수 있는 최대 토큰 수예요. 너무 낮으면 답변이 중간에 잘릴 수 있어요."
+        },
+        "maxIterations": {
+          "term": "max iterations",
+          "desc": "agent 루프의 최대 반복, 즉 도구 호출 왕복 횟수의 상한이에요. 여러 도구를 순서대로 써야 하는 작업은 필요한 반복 수보다 낮으면 미완성으로 끝나요."
+        }
+      }
+    }
+  },
+  "strandsTools": {
+    "title": "카탈로그 도구 추가",
+    "description": "MCP는 사용할 operation만 고르세요. Skill은 자산 단위로 추가돼요.",
+    "searchPlaceholder": "이름·설명으로 검색",
+    "noResults": "검색 결과가 없어요.",
+    "operationsUnavailable": "카탈로그에서 operation 목록을 확인할 수 없어요.",
+    "operationsLoadFailed": "operation 목록을 불러오지 못했어요.",
+    "selectedCount": "{count}개",
+    "reasonSaved": "사유 입력됨",
+    "deselect": "선택 해제",
+    "reasonTitle": "{operation} 사용 사유",
+    "reasonDescription": "READ가 아닌 operation은 {min}자 이상의 신청 사유가 필요해요.",
+    "reasonPlaceholder": "이 operation이 필요한 업무 목적을 적어주세요.",
+    "reasonCounter": "{length}/{min}자 이상"
+  },
+  "download": {
+    "successWithCredential": "코드와 dev 크리덴셜을 내려받았어요.",
+    "successCodeOnly": "크리덴셜 없이 코드를 내려받았어요.",
+    "excludedTitle": "일부 도구는 ZIP 에 담기지 않았어요.",
+    "excludedDescription": "조회(READ)가 아닌 {count}개를 제외했어요: {operations}. 로컬 실행에는 조회 도구만 담을 수 있어요 — 쓰기 도구는 배포한 agent 에서 쓰세요.",
+    "failedTitle": "코드를 내려받지 못했어요.",
+    "credentialFailedTitle": "dev 크리덴셜을 발급하지 못했어요.",
+    "credentialModalTitle": "dev 크리덴셜을 발급하지 못했어요",
+    "credentialFallbackReason": "dev 크리덴셜을 발급하지 못했어요.",
+    "codeOnlyAction": "크리덴셜 없이 코드만 다운로드",
+    "codeOnlyBusy": "다운로드 중…",
+    "codeOnlyNote": "코드만 받으면 ZIP에 `.env`와 dev 크리덴셜이 들어가지 않아요. 로컬 실행 전 README와 `.env.example`의 인증 절차를 완료해야 MCP를 호출할 수 있어요.",
+    "governanceLink": "거버넌스에서 권한 확인",
+    "progressTitle": "다운로드 준비 중",
+    "progressHint": "다운로드 요청을 처리하고 있습니다. 완료될 때까지 잠시 기다려 주세요."
+  },
+  "harness": {
+    "lead": "모델·도구·메모리를 설정하면 코드 빌드 없이 <b>Managed Harness</b>로 배포해요. 나중에 hook·워크플로 같은 코드 수준 확장이 필요하면 그 버전을 <b>코드로 내보내</b> 확장할 수 있어요.",
+    "descriptionDefault": "사용자의 리서치를 돕는 연구 보조 에이전트. 웹 검색과 문서 파싱으로 근거 있는 답을 제공해요.",
+    "section": {
+      "model": "모델",
+      "agentInfo": "에이전트 정보",
+      "memory": "메모리",
+      "limits": "실행 상한",
+      "context": "context 관리"
+    },
+    "name": {
+      "label": "이름",
+      "checking": "확인 중…"
+    },
+    "description": {
+      "label": "설명 (무엇을 하는 에이전트인가요?)",
+      "placeholder": "이 에이전트가 어떤 일을 하는지 적어주세요. 이 설명으로 system prompt를 자동 생성해요."
+    },
+    "memory": {
+      "none": "사용 안 함",
+      "noneSub": "무상태",
+      "managed": "AWS 관리형",
+      "managedSub": "단기·장기",
+      "existing": "기존 연결",
+      "existingSub": "Memory ARN",
+      "strategiesLabel": "전략",
+      "retention": "보존 30일"
+    },
+    "context": {
+      "sliding": "Sliding window",
+      "slidingSub": "최근 {count}개 유지",
+      "none": "관리 안 함",
+      "noneSub": "자르지 않음",
+      "windowLabel": "유지할 메시지 수"
+    },
+    "tools": {
+      "count": "{count}개",
+      "empty": "아직 추가한 도구가 없어요. <b>ADD TOOLS</b>로 skill·MCP·agent를 추가하세요.",
+      "removeAria": "{name} 제거"
+    },
+    "prompt": {
+      "heading": "system prompt (자동 생성)",
+      "pending": "프롬프트를 생성하는 중이에요. 완료되면 EXPLORE·DEPLOY를 쓸 수 있어요.",
+      "ready": "모델·도구·설명을 바꾸면 초안이 갱신돼요. 생성 후 자유롭게 수정할 수 있어요."
+    },
+    "deployBusy": "배포 중…",
+    "compatibilityPending": "실행 호환성을 확인하고 있어요.",
+    "footerPending": "프롬프트 생성 중…",
+    "footerSummary": "{model} · tool {count}개",
+    "devIdentityExpiry": "dev 크리덴셜은 7일 후 만료돼요. 만료되면 포털에서 다시 내려받아 재발급하세요.",
+    "exportNote": "배포 후 hook·워크플로 등 코드 수준 확장이 필요하면, 자산 상세에서 이 Harness를 <b>Strands 코드로 내보내</b> 이어서 개발할 수 있어요.",
+    "deployErrorLabel": "배포 오류:",
+    "deployStartedTitle": "배포 요청이 성공했어요.",
+    "deployStartedBody": "빌드·배포는 몇 분 걸려요. <link>나의 요청</link> 화면에서 진행 상황을 확인할 수 있어요.",
+    "exploreLoadFailed": "구성을 불러오지 못했어요.",
+    "toast": {
+      "scaffoldDownloaded": "스캐폴드를 내려받았어요.",
+      "scaffoldFailed": "스캐폴드를 만들지 못했어요.",
+      "deployAcceptedTitle": "배포 요청을 접수했어요.",
+      "deployAcceptedBody": "빌드·배포는 수 분 걸려요. 진행 상황은 나의 요청에서 확인할 수 있어요.",
+      "nameTakenTitle": "같은 이름의 에이전트가 이미 있어요.",
+      "nameTakenBody": "다른 이름으로 바꿔 주세요.",
+      "deployFailedFallback": "배포에 실패했어요.",
+      "deployStartFailed": "배포를 시작하지 못했어요."
+    }
+  },
+  "harnessInfo": {
+    "memory": {
+      "title": "메모리",
+      "caption": "에이전트가 대화·사용자 맥락을 어떻게 기억할지 정해요.",
+      "items": {
+        "none": {
+          "term": "사용 안 함 (무상태)",
+          "desc": "매 호출이 독립적이에요. 이전 대화를 기억하지 않아, 같은 세션이라도 맥락이 이어지지 않아요."
+        },
+        "managed": {
+          "term": "AWS 관리형",
+          "desc": "AgentCore가 단기(세션)·장기(사용자) 기억을 대신 관리해요. 전략으로 무엇을 기억할지 정해요 — SEMANTIC은 의미 기반 회상, SUMMARIZATION은 오래된 대화 요약이에요. 보존 기간이 지나면 자동 정리돼요."
+        },
+        "existing": {
+          "term": "기존 연결",
+          "desc": "이미 만들어 둔 AgentCore Memory 리소스를 ARN으로 재사용해요."
+        }
+      }
+    },
+    "limits": {
+      "title": "실행 상한",
+      "caption": "한 번의 호출이 쓸 수 있는 자원의 상한이에요. 무한 루프와 과도한 비용을 막아요.",
+      "items": {
+        "maxIterations": {
+          "term": "max iterations",
+          "desc": "한 요청에서 '모델 → 도구 호출 → 모델' 루프를 최대 몇 번 돌지예요."
+        },
+        "maxTokens": {
+          "term": "max tokens",
+          "desc": "모델이 한 번에 생성할 수 있는 응답 토큰 상한이에요."
+        },
+        "timeout": {
+          "term": "timeout (s)",
+          "desc": "한 호출이 끝나기까지 허용하는 최대 시간(초)이에요. 초과하면 중단돼요."
+        }
+      }
+    },
+    "context": {
+      "title": "context 관리",
+      "caption": "대화가 길어질 때 모델에 넣는 맥락(context)을 어떻게 관리할지 정해요.",
+      "items": {
+        "sliding": {
+          "term": "Sliding window",
+          "desc": "최근 N개 메시지만 컨텍스트로 유지하고 오래된 건 버려요. 빠르고 토큰을 아껴요."
+        },
+        "none": {
+          "term": "관리 안 함",
+          "desc": "대화를 자르지 않아요. 대화가 길어지면 모델의 context 한도에 닿을 수 있어요."
+        }
+      }
+    }
+  },
+  "harnessPhase": {
+    "QUEUED": "요청 접수",
+    "VALIDATING": "구성 검증",
+    "RESOLVING_ASSETS": "카탈로그 자산 확인",
+    "CREATING_HARNESS": "Harness 생성",
+    "UPDATING_HARNESS": "Harness 업데이트",
+    "WAITING_READY": "Harness 준비 대기",
+    "CREATING_CANDIDATE_ENDPOINT": "Candidate endpoint 생성",
+    "VERIFYING": "도구 검증",
+    "REGISTERING": "카탈로그 등록",
+    "READY": "배포 완료"
+  },
+  "harnessDeploy": {
+    "heading": "Managed Harness 배포",
+    "promptPending": "system prompt를 생성하는 중이에요. 완료되면 배포할 수 있어요.",
+    "ready": "모델, system prompt, 승인된 MCP 도구, 실행 한도만 등록해요.",
+    "failedFallback": "Harness 배포가 완료되지 못했어요.",
+    "verifyHeading": "도구검증 결과",
+    "registeredTitle": "Harness 등록이 완료됐어요.",
+    "assetLink": "카탈로그 자산 상세",
+    "requestsLink": "나의 요청",
+    "errorLead": "Harness 배포를 계속하지 못했어요. 잠시 후 다시 시도하거나 Code Agent로 배포해 주세요.",
+    "pollFailed": "배포 상태를 확인하지 못했어요.",
+    "startFailed": "Harness 배포를 시작하지 못했어요."
+  },
+  "compatibility": {
+    "heading": "실행 호환성",
+    "pending": "현재 구성을 확인하고 있어요.",
+    "recommended": "추천 방식: {mode}",
+    "waiting": "호환성 결과를 기다리고 있어요.",
+    "modeHarness": "Managed Harness",
+    "modeCode": "Code Agent",
+    "checkFailed": "호환성을 확인하지 못했어요.",
+    "errorLead": "호환성 확인에 실패했어요. Code Agent로 계속 진행할 수 있어요. {error}",
+    "findingHint": "Code Agent로 내보내면 이 구성을 그대로 확장할 수 있어요.",
+    "findingHintWithFeature": "{feature}: Code Agent로 내보내면 이 구성을 그대로 확장할 수 있어요.",
+    "exploreCode": "코드 구성 보기",
+    "finding": {
+      "CODE_REQUIRED": "이 기능은 Managed Harness의 표준 실행 범위를 벗어나요.",
+      "ASSET_NOT_RESOLVED": "선택한 자산의 실행 정보를 카탈로그에서 찾지 못했어요.",
+      "ASSET_NOT_APPROVED": "승인되지 않은 자산은 Managed Harness에 연결할 수 없어요.",
+      "OPERATION_NOT_RESOLVED": "선택한 작업을 승인된 MCP 자산에서 확인하지 못했어요."
+    }
+  },
+  "harnessTools": {
+    "title": "도구 추가",
+    "tabAll": "전체",
+    "searchPlaceholder": "이름·설명으로 검색 (예: web, github, review)",
+    "emptyCatalog": "승인된 도구가 없어요. 카탈로그에 자산이 등재되면 여기 나타나요.",
+    "noResults": "검색 결과가 없어요.",
+    "selectedCount": "{count}개 선택됨"
+  }
+}

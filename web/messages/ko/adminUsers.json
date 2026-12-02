@@ -1,0 +1,134 @@
+{
+  "page": {
+    "title": "사용자 관리",
+    "subtitle": "Cognito 사용자와 플랫폼 그룹을 관리해요."
+  },
+  "action": {
+    "bulkUpload": "CSV 등록",
+    "invite": "사용자 초대",
+    "cancel": "취소",
+    "close": "닫기"
+  },
+  "search": {
+    "label": "사용자 검색",
+    "placeholder": "이메일 앞부분 검색",
+    "submit": "검색"
+  },
+  "filter": {
+    "groupLabel": "그룹 필터",
+    "allGroups": "모든 그룹"
+  },
+  "notice": {
+    "saved": "사용자 정보가 저장됐어요.",
+    "invited": "{email} 사용자를 초대했어요.",
+    "bulkCommitted": "CSV 일괄 등록을 처리했어요.",
+    "offboarded": "계정을 비활성화하고 grant {count}건을 회수했어요."
+  },
+  "list": {
+    "ariaLabel": "사용자 목록",
+    "loading": "사용자 불러오는 중",
+    "loadError": "사용자를 불러오지 못했어요.",
+    "empty": "조건에 맞는 사용자가 없어요."
+  },
+  "table": {
+    "select": "선택",
+    "selectUser": "{name} 선택",
+    "user": "사용자",
+    "team": "부서",
+    "groups": "그룹",
+    "status": "상태",
+    "mfa": "MFA"
+  },
+  "mfa": {
+    "enabled": "설정",
+    "disabled": "미설정"
+  },
+  "pagination": {
+    "previous": "이전",
+    "next": "다음"
+  },
+  "editor": {
+    "emptyHint": "사용자를 선택하면 속성과 그룹을 수정할 수 있어요.",
+    "groupRequired": "그룹을 하나 이상 선택하세요.",
+    "saveFailed": "사용자 정보 저장에 실패했어요.",
+    "save": "저장",
+    "saving": "저장 중...",
+    "disable": "비활성화"
+  },
+  "field": {
+    "email": "이메일",
+    "name": "이름",
+    "team": "부서",
+    "groups": "그룹"
+  },
+  "invite": {
+    "title": "사용자 초대",
+    "description": "Cognito가 임시 비밀번호와 로그인 안내를 이메일로 보내요.",
+    "submit": "초대",
+    "submitting": "초대 중...",
+    "groupRequired": "그룹을 하나 이상 선택하세요.",
+    "failed": "사용자 초대에 실패했어요."
+  },
+  "bulk": {
+    "title": "CSV 일괄 등록",
+    "description": "email,name,team,groups 헤더를 사용해요. groups는 user|admin 형식이에요.",
+    "fileLabel": "CSV 파일",
+    "validate": "검증",
+    "processing": "처리 중...",
+    "commit": "통과 {count}행 등록",
+    "validateFailed": "CSV 검증에 실패했어요.",
+    "commitFailed": "일괄 등록에 실패했어요.",
+    "total": "전체 {count}행",
+    "passed": "통과 {count}",
+    "failed": "실패 {count}",
+    "column": {
+      "line": "행",
+      "email": "이메일",
+      "result": "결과"
+    },
+    "rowRegistered": "등록됨",
+    "rowPassed": "통과"
+  },
+  "offboard": {
+    "title": "사용자 오프보딩",
+    "description": "{name} 계정을 비활성화하고 모든 활성 grant를 즉시 회수해요.",
+    "note": "사용자는 더 이상 로그인할 수 없어요. 계정은 감사와 복구를 위해 삭제하지 않아요.",
+    "submit": "비활성화 및 grant 회수",
+    "submitting": "비활성화 중...",
+    "failed": "오프보딩에 실패했어요."
+  },
+  "grants": {
+    "loading": "사용자 권한 불러오는 중",
+    "revokeConfirmTitle": "권한 회수",
+    "revoke": "회수",
+    "revoking": "회수 중…",
+    "revokeFailed": "권한 회수에 실패했어요.",
+    "axisHeading": "{label} · {count}건",
+    "axisEmpty": "이 축에는 부여된 행이 없어요.",
+    "column": {
+      "status": "상태",
+      "revoke": "회수"
+    },
+    "nameUnknown": "이름 확인 못 함",
+    "noTool": "없음",
+    "expiresAt": "만료 {when}",
+    "noExpiry": "만료 없음",
+    "subjectUnrecorded": "주체 미기록 · {label}",
+    "panelTitle": "도구 호출 권한",
+    "personAxis": "User 권한",
+    "groupAxis": "Group",
+    "groupScope": "이 그룹의 회원 전체에게 적용돼요",
+    "emptyTitle": "이 사용자에게 붙는 grant 행이 없어요.",
+    "emptyDescription": "사람 축과 이 사용자의 그룹 축을 둘 다 봤는데 행이 없어요 — 지금은 어떤 도구도 부를 수 없어요. 새 권한은 「도구 호출 주체」에서 도구별로 부여해요.",
+    "unattachedTitle": "어느 사용자에도 붙지 않는 행",
+    "unattachedNotice": "이 화면은 사용자를 골라야 권한이 보여요. 그래서 주체가 비어 있는 행이나, 지금 목록에 보이는 사용자 중 아무도 속하지 않은 그룹의 행은 어느 사용자를 골라도 나오지 않아요. 숨기지 않고 여기 그대로 세어 보여줘요.",
+    "unattachedNone": "지금 전역 목록에는 그런 행이 없어요 — 주체가 비어 있는 행도, 회원이 없는 그룹의 행도 없어서 모든 행이 어느 사용자를 골라 도달할 수 있어요.",
+    "unattachedGroupUnknown": "주체가 비어 있는 행은 없어요. 다만 회원이 0명인 그룹의 행은 **확인하지 못했어요** — 이 화면이 전체 사용자 목록을 읽지 못했어요. 「없음」이 아니라 「미확인」이에요.",
+    "orphanGroupLabel": "회원이 없는 그룹에 붙은 행 (어느 사용자를 골라도 안 나와요)",
+    "loadError": "이 사용자의 권한을 불러오지 못했어요.",
+    "groupRevokeScope": "이건 한 사람의 권한이 아니에요. 그룹 «{group}» 에 부여된 행이라 회수 대상은 {scope}.",
+    "groupCountUnknown": "그 그룹의 회원 전체예요(인원은 확인하지 못했어요)",
+    "groupCount": "그 그룹의 회원 전체 — 지금 {count}명이에요",
+    "groupRevokeDelay": "그룹 축은 delegation TTL 때문에 최대 900초 늦게 판정에 반영돼요 — 그 사이에는 이 경로로 호출이 계속 통과해요."
+  }
+}

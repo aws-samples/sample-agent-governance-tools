@@ -1,0 +1,28 @@
+{
+  "portal": {
+    "catalog": {
+      "label": "Catalog",
+      "browse": "Browse",
+      "publish": "Register",
+      "requests": "My requests",
+      "bundles": "Bundles"
+    },
+    "playground": {
+      "label": "Agent management",
+      "initializrStrands": "Agent Initializr",
+      "console": "Playground"
+    },
+    "admin": {
+      "label": "Admin console"
+    }
+  },
+  "sidebar": {
+    "openMenu": "Open menu",
+    "soonBadge": "Soon"
+  },
+  "comingSoon": {
+    "badge": "Coming soon",
+    "plannedTitle": "Planned features",
+    "reference": "Reference: AgentOps Kit · <src>{source}</src>"
+  }
+}

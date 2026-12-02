@@ -1,0 +1,113 @@
+{
+  "list": {
+    "title": "플러그인 관리",
+    "subtitle": "자산을 묶어 서피스에 배포하는 플러그인을 만들고 관리해요.",
+    "new": "새 플러그인",
+    "loadError": "플러그인 목록을 불러오지 못했어요. API 서버(:9100)가 떠 있는지 확인해 주세요.",
+    "emptyTitle": "아직 플러그인이 없어요",
+    "emptyDesc": "자산을 묶어 첫 플러그인을 만들어 보세요."
+  },
+  "form": {
+    "back": "목록",
+    "titleCreate": "새 플러그인",
+    "titleEdit": "플러그인 편집",
+    "subtitle": "자산을 묶어 서피스에 배포하는 플러그인을 구성해요.",
+    "cardTitle": "기본 구성",
+    "basicTitle": "기본 정보",
+    "basicDesc": "플러그인의 이름과 설명, 분류를 입력해요.",
+    "nameLabel": "플러그인 이름",
+    "namePlaceholder": "예: 프론트엔드 리뷰 킷",
+    "descriptionLabel": "설명",
+    "descriptionPlaceholder": "이 플러그인이 무엇을 하는지 한두 줄로 설명해요.",
+    "categoryLabel": "카테고리",
+    "categoryPlaceholder": "예: 개발 생산성",
+    "tagsLabel": "태그",
+    "tagsHint": "쉼표로 구분",
+    "surfacesTitle": "배포 서피스",
+    "surfacesDesc": "이 플러그인을 어떤 클라이언트에 등록할지 선택해요.",
+    "membersTitle": "멤버 자산",
+    "membersDesc": "플러그인에 포함할 자산을 선택해요. 승인된(APPROVED) 자산만 보여요.",
+    "membersSelected": "선택된 자산 <strong>{count}개</strong>",
+    "save": "저장",
+    "saving": "저장 중…",
+    "cancel": "취소",
+    "nameRequired": "이름을 입력해 주세요."
+  },
+  "surface": {
+    "claudeCodeHint": "CLI · IDE",
+    "claudeDesktopHint": "데스크톱 앱"
+  },
+  "card": {
+    "noDescription": "설명이 없어요",
+    "noSurface": "서피스 없음",
+    "handoff": "등록 안내",
+    "edit": "편집",
+    "delete": "삭제"
+  },
+  "toast": {
+    "saved": "저장했어요.",
+    "created": "플러그인을 만들었어요.",
+    "saveFailedTitle": "저장하지 못했어요.",
+    "deleted": "삭제했어요.",
+    "deleteFailedTitle": "삭제하지 못했어요."
+  },
+  "error": {
+    "loadBundle": "플러그인을 불러오지 못했어요.",
+    "save": "저장에 실패했어요.",
+    "delete": "삭제에 실패했어요."
+  },
+  "delete": {
+    "title": "플러그인 삭제",
+    "description": "\"{name}\"을(를) 삭제할까요? 이 동작은 되돌릴 수 없어요.",
+    "confirm": "삭제"
+  },
+  "picker": {
+    "selected": "선택 {count}개",
+    "none": "선택 안 함",
+    "loadError": "{label} 목록을 불러오지 못했어요.",
+    "empty": "등록된 {label} 없음"
+  },
+  "publish": {
+    "button": "배포",
+    "busy": "배포 중…",
+    "toastTitle": "marketplace 에 배포했어요.",
+    "toastDetail": "commit {sha} · v{version}",
+    "toastDetailSkipped": "commit {sha} · v{version} · 건너뜀 {count}건",
+    "toastFailedTitle": "배포하지 못했어요.",
+    "errorConnectRepo": "먼저 repo를 연결하세요 (연결 화면)",
+    "errorFailed": "배포 실패"
+  },
+  "review": {
+    "pendingTitle": "검토 대기 {count}건",
+    "resultTitle": "검토 결과",
+    "desc": "승인하면 연결된 repo에 PR이 열려요. 그다음 조직 콘솔에서 marketplace를 등록해요.",
+    "rowMeta": "신청자 {owner} · 자산 {count}개 · {surfaces}",
+    "ownerUnknown": "(알 수 없음)",
+    "noSurfaces": "대상 없음",
+    "approve": "승인",
+    "approving": "승인 중…",
+    "reject": "거부",
+    "rejecting": "처리 중…",
+    "noteLabel": "검토 메모",
+    "notePlaceholder": "검토 메모 (선택)",
+    "publishedInline": "배포됨 · v{version}",
+    "openPr": "PR 열기",
+    "rejectedInline": "거부 처리됐어요.",
+    "publishFailedInline": "배포 실패: {reason}",
+    "toastPublished": "배포했어요.",
+    "toastRejected": "거부 처리했어요.",
+    "toastApprovedNotPublished": "승인했지만 배포에 실패했어요.",
+    "toastFailed": "검토 처리에 실패했어요.",
+    "errorFailed": "검토 처리에 실패했어요"
+  },
+  "handoff": {
+    "title": "조직 콘솔 등록 안내",
+    "loading": "불러오는 중…",
+    "loadError": "안내를 불러오지 못했어요.",
+    "repoNotConnected": "(연결 안 됨)",
+    "stepsTitle": "순서",
+    "requirementsTitle": "사전 조건",
+    "openConsole": "조직 콘솔 열기",
+    "close": "닫기"
+  }
+}

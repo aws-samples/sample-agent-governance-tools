@@ -1,0 +1,577 @@
+{
+  "page": {
+    "intro": "Pick a deployed agent and test it in conversation. On the right you can see which model, tools and memory it runs on, plus the activity observed in this turn.",
+    "agentPickerLabel": "Select agent"
+  },
+  "pane": {
+    "chat": "Conversation",
+    "rightPanel": "Right panel",
+    "runConfig": "Run config",
+    "activityTree": "Activity tree",
+    "resizeWidth": "Adjust the width of {first} · {second}",
+    "resizeHeight": "Adjust the height of {first} · {second}",
+    "resizeWidthHint": "Drag, or use ←/→ to adjust the width (Enter: default width)",
+    "resizeHeightHint": "Drag, or use ↑/↓ to adjust the height (Enter: default height)"
+  },
+  "chat": {
+    "emptyWithAgent": "A new conversation with {name}. Type a message to start.",
+    "emptyNoAgent": "Select an agent first.",
+    "agentFallback": "agent",
+    "inputPlaceholder": "Type a message…",
+    "inputPlaceholderNoAgent": "Select an agent first",
+    "send": "Send",
+    "typingLabel": "Preparing a response",
+    "configLoadFailed": "Could not read the run config.",
+    "rightPanelTitle": "Run config · model · tools · memory"
+  },
+  "watch": {
+    "pause": "Pause observation",
+    "resume": "Resume observation",
+    "pollingNote": "Runtime log polling · this issues CloudWatch queries"
+  },
+  "picker": {
+    "trigger": "Select an agent",
+    "title": "Select agent",
+    "description": "Search deployed agents by name.",
+    "searchPlaceholder": "Search agent name",
+    "recentHeading": "Recently used · this browser only, current deployment state unverified",
+    "searching": "Searching...",
+    "listFailed": "Could not load the list: {error}",
+    "listIncomplete": "List not observed: {reason}",
+    "noResultsInWindow": "No results in the range searched so far. Press Load more to keep looking.",
+    "noMatch": "No search result matches this name.",
+    "noneDeployed": "No deployed agent yet. Deploy one from Agent Initializr first.",
+    "loadMore": "Load more",
+    "loadFailed": "Could not read the agent list.",
+    "nextPageFailed": "Could not read the next page."
+  },
+  "tree": {
+    "title": "Run activity tree",
+    "watching": "Observing activity",
+    "detail": "Details",
+    "failed": "Failed",
+    "empty": "Send a message and the observed activity will build up here as a tree.",
+    "tile": {
+      "turns": "Turns",
+      "modelInvokes": "model invocations",
+      "toolCalls": "Tool calls",
+      "memory": "memory",
+      "errors": "Errors",
+      "toolCallsTitle": "{selfSource} — the value the agent sent back in its response. What Agora observed is in the {logSource} node in the tree."
+    },
+    "log": {
+      "stopped": "Log observation stopped: {error}",
+      "retrying": "Log query failed · retrying automatically: {error}",
+      "paused": "Log observation is paused.",
+      "unavailable": "Could not read the logs. Querying again automatically.",
+      "notDeployed": "No deployed runtime, so log observation cannot start.",
+      "observable": "Runtime logs are observable",
+      "checking": "Checking the runtime logs."
+    }
+  },
+  "polling": {
+    "badge": {
+      "idle": "Idle",
+      "stopped": "Observation stopped",
+      "retrying": "Retrying",
+      "unavailable": "Cannot observe",
+      "partial": "Partly observed",
+      "observing": "Observing logs",
+      "checking": "Checking"
+    },
+    "hint": {
+      "selectAgent": "Select an agent first.",
+      "stopped": "Log observation stopped, so no new activity can be added.",
+      "paused": "Observation is paused. Press Resume observation below.",
+      "retrying": "The log query failed, so no new activity was observed. Retrying automatically.",
+      "notDeployed": "No deployed runtime, so log activity cannot be observed.",
+      "partial": "This range was not read in full — the counts below are a lower bound.",
+      "observing": "Runtime logs are read every 4 seconds, and only observed activity becomes a tree.",
+      "checking": "Checking the runtime logs."
+    }
+  },
+  "logReason": {
+    "session_stream_not_found": "The log stream for this conversation has not been found yet. That does not mean there was no activity.",
+    "session_stream_scope_truncated": "The log stream list was truncated, so it was not read — showing only part of it reads as nothing being there.",
+    "session_stream_read_failed": "Could not read the log stream list.",
+    "session_stream_access_denied": "No permission to read the log stream.",
+    "session_stream_throttled": "The CloudWatch query was throttled, so it could not be read for a moment.",
+    "session_stream_log_group_missing": "The log group for this runtime does not exist yet.",
+    "stream_origin_unobserved": "Some lines had an unverified origin, so they were not sent (they may belong to another session).",
+    "access_denied": "No permission to read the logs.",
+    "throttled": "The CloudWatch query was throttled, so it could not be read for a moment.",
+    "log_group_missing": "The log group for this runtime does not exist yet.",
+    "invalid_query": "The log query parameters are not valid.",
+    "read_failed": "Could not read the logs.",
+    "not_deployed": "There is no deployed runtime.",
+    "runtime_missing": "There is no deployed runtime."
+  },
+  "node": {
+    "model": {
+      "seq": "{label} · invocation {seq} in this turn",
+      "note": "The start of a model invocation was observed. This log carries no model ID, token count, or latency, so those are not observed (see the declared model in the run config panel)."
+    },
+    "memory": {
+      "retrievedLabel": "memory · long-term memory injection",
+      "retrievedNote": "Context retrieved from AgentCore Memory went into the prompt for this turn. A turn with no such line can mean zero injections, or that the injection was not observed — this log alone does not tell the two apart.",
+      "sessionCreatedLabel": "memory · session created",
+      "agentRegisteredLabel": "memory · agent registered on the session",
+      "agentRegisteredNote": "This records registering the agent on the session. It does not mean conversation messages were stored — it also appears on a selfcheck session that has no messages.",
+      "genericLabel": "memory",
+      "eventWrittenLabel": "memory · event written (write)",
+      "eventWrittenNote": "One event was written to the AgentCore Memory data plane. What it contained is not in this line, so that is not observed.",
+      "historyReadLabel": "memory · history read (read)",
+      "historyReadNote": "How many session history entries were read. This line is emitted even for zero, so the value is observed.",
+      "clientLabel": "memory · client",
+      "count": "{count, plural, =1 {1 item} other {# items}}"
+    },
+    "context": {
+      "label": "context management",
+      "note": "A conversation manager action that trims or summarizes the conversation history."
+    },
+    "error": {
+      "eventLoop": "event loop cycle failed",
+      "fallback": "Runtime error"
+    },
+    "warning": {
+      "fallback": "Runtime warning"
+    },
+    "log": {
+      "fallback": "Runtime log"
+    },
+    "tool": {
+      "callDetail": "{tool} · tool call number {index} in this turn"
+    },
+    "authz": {
+      "cedarLabel": "authz · Cedar (Gateway)",
+      "cedarRecordedAt": "admin audit view",
+      "gateLabel": "authz · invoke gate"
+    },
+    "turn": {
+      "label": "Turn {index}"
+    },
+    "toolPlaceholder": {
+      "label": "Tool calls · {source}",
+      "declared": "This agent declares {count, plural, =1 {1 tool} other {# tools}}. No tool call was observed in this turn, which can mean no tool was used or that the logs have not arrived yet. Check the declaration and registration in the run config panel above.",
+      "noneDeclared": "This agent declares no tools. There is no tool call observation either.",
+      "reported": "In this turn the agent reported {count, plural, =1 {1 tool call} other {# tool calls}} ({tools}) — see the source in the details of the Tool calls node below."
+    },
+    "selfReport": {
+      "label": "Tool calls",
+      "callCount": "{count, plural, =1 {1 call} other {# calls}}",
+      "toolValue": "{calls, plural, =1 {1 call} other {# calls}} ({success} succeeded · {errors} failed) · {fullName}",
+      "discarded": "{count, plural, =1 {1 name} other {# names}} — dropped by the naming rule and the registry declaration check."
+    }
+  },
+  "detailKey": {
+    "source": "Source",
+    "call": "Call",
+    "log": "Log",
+    "logCoordinates": "Log coordinates",
+    "recordedAt": "Recorded in",
+    "prompt": "Prompt",
+    "roundTrip": "Portal round trip",
+    "error": "Error",
+    "discardedNames": "Names the server dropped",
+    "sourceDisagreement": "Source disagreement"
+  },
+  "value": {
+    "unobserved": "Not observed",
+    "inProgress": "In progress",
+    "roundTrip": "{seconds}s (measured on the client)"
+  },
+  "source": {
+    "selfReported": "agent self-report",
+    "logObserved": "runtime log observation",
+    "selfReportedFootnote": "This list is self-reported by the agent (source=agent_report). It is not a call record that Agora observed independently from the runtime logs."
+  },
+  "selfReport": {
+    "failedTurnDetail": "A failed turn carries no usage in its error response. Context-window and stop-reason observations are not retained in the server record.",
+    "notReportedLabel": "Not reported",
+    "noUsageReport": "This response carries no agent usage report.",
+    "noToolMetrics": "The agent did not report a tool usage entry.",
+    "noToolsLabel": "No tool used",
+    "noToolsDetail": "The agent reported that it called no tool in this turn.",
+    "disagreement": "{logSource} {logCount, plural, =1 {1 call} other {# calls}} · {selfSource} {selfCount, plural, =1 {1 call} other {# calls}} — the two sources disagree. The log query reads only from the moment polling started, so lines from earlier turns can be missing. Neither one is corrected to match the other; both are kept as they are."
+  },
+  "runConfig": {
+    "unobserved": "Actual state not observed",
+    "status": {
+      "ok": "Actual state observed",
+      "notProbed": "Actual state not observed — not checked yet",
+      "unsupported": "Cannot observe the actual state — this deployment does not support selfcheck",
+      "unavailable": "Failed to observe the actual state"
+    },
+    "reconciliation": {
+      "coherent": "Match",
+      "diverged": "Mismatch"
+    },
+    "memory": {
+      "managed": "In use (AgentCore Memory · MANAGED)",
+      "disabled": "Not in use",
+      "retention": "Retained for {days, plural, =1 {1 day} other {# days}}"
+    },
+    "approval": {
+      "pendingApproval": "Waiting for admin approval",
+      "notRequested": "Not in the approval queue",
+      "approved": "Tool permission approved",
+      "unobserved": "Authorization ledger not observed"
+    },
+    "toolStatus": {
+      "registered": "Runtime registration confirmed",
+      "missing": "Not registered on the runtime",
+      "undetermined": "Cannot compare — no operation is declared"
+    },
+    "grant": {
+      "missing": "no caller permission",
+      "unobserved": "caller permission unchecked"
+    }
+  },
+  "panel": {
+    "probing": "Observing the actual state...",
+    "loading": "Loading the run config…",
+    "unobservedError": "Not observed: {error}",
+    "retryObservation": "Retry observing the actual state",
+    "noAgent": "Select an agent and the model, tools, and memory it uses will show up here.",
+    "observing": "Observing the actual state...",
+    "reprobe": "Observe the deployed runtime again",
+    "cacheNote": "A successful observation is reused for {seconds} seconds on the same agent to cut probe calls.",
+    "lastObserved": "Last observed: {time}",
+    "retryNote": "After a failure or an unsupported deployment, the automatic retry waits {seconds} seconds; a manual refresh runs right away.",
+    "retryWaiting": "Waiting to retry the observation automatically: after {time}",
+    "observationError": "Actual state not observed: {error}",
+    "source": {
+      "declared": "Declared",
+      "observed": "Actual",
+      "declaredTitle": "The declared value recorded in the deployment ledger.",
+      "observedTitle": "The actual state reported by the deployed runtime or the AWS control plane."
+    },
+    "row": {
+      "modelExpected": "Model expected",
+      "modelObserved": "Model observed",
+      "memoryUse": "Memory in use",
+      "memoryStrategies": "Long-term memory strategies",
+      "memoryStrategiesObserved": "AWS Memory strategies observed",
+      "sessionMemoryAttached": "Session memory attached",
+      "contextStrategy": "context strategy",
+      "contextStrategyAtDeploy": "context strategy (observed at deploy verification)",
+      "limits": "Run limits"
+    },
+    "model": {
+      "noDeclaration": "The ledger has no model declaration that matches the current contract."
+    },
+    "tools": {
+      "heading": "Tools",
+      "subheading": "MCP operations · Agents · built-in tools · attached skills ({count})",
+      "none": "No tool is declared.",
+      "builtin": "Built-in",
+      "mcp": "MCP",
+      "expectedNames": "Expected registered names: {names}",
+      "noExpectedNames": "No operation is declared, so the expected names cannot be derived.",
+      "runtimeRegistered": "Tools registered on the runtime ({count})",
+      "unexpected": "Tools registered on the runtime that are not in the declaration: <code>{names}</code>",
+      "undecidable": "Whether an undeclared tool was registered <b>cannot be determined</b> — some assets declare no operation, so the expected names cannot be derived. Compare with the \"Tools registered on the runtime\" list above yourself.",
+      "skill": "Skill",
+      "agent": "Agent"
+    },
+    "approvalTitle": {
+      "pendingApproval": "Once an admin approves this tool it can be called right away. Calling it now is denied with «this tool is waiting for admin approval».",
+      "notRequested": "This tool is not in the admin approval queue — either no permission request was filed, or it was rejected or revoked. A request has to be filed before it enters the approval queue.",
+      "unobserved": "The ④ authorization ledger could not be read — do not read the approval state as approved."
+    },
+    "memoryView": {
+      "noStrategies": "No strategy is declared",
+      "namespaces": "namespace: {names}",
+      "noNamespaces": "No namespace is declared.",
+      "noObservedStrategies": "No strategy was observed",
+      "noRetrievalNamespaces": "No retrieval namespace was observed",
+      "attached": "Attached",
+      "notAttached": "Not attached"
+    }
+  },
+  "conversationManager": {
+    "null": "Not managed"
+  },
+  "runtimeLog": {
+    "rawTitle": "Raw runtime log",
+    "rawClosedHint": "Lines the tree could not classify are visible here too",
+    "title": "Runtime log",
+    "closedHint": "You can check tool calls and errors here",
+    "clear": "Clear",
+    "lineCount": "{count, plural, =1 {1 line} other {# lines}}",
+    "selectAgent": "Select an agent first.",
+    "loading": "Loading the logs…",
+    "fetchFailed": "The log query failed.",
+    "status": {
+      "not_deployed": "This agent is not deployed yet. Logs are available after deployment.",
+      "empty": "No new log yet. Send a message and it will show up here.",
+      "unavailable": "Could not read the logs. Try again in a moment."
+    }
+  },
+  "usage": {
+    "selfReportedFootnote": "Token values are self-reported by the agent in its response. Agora did not observe them independently, so they can disagree with the span totals on the aggregate screen.",
+    "failedTurnDetail": "A failed turn carries no usage in its error response. Context-window and stop-reason observations are not retained in the server record.",
+    "noUsageReport": "This response carries no agent usage report.",
+    "noMetrics": "The agent reported no usage entry.",
+    "noCounters": "A usage entry arrived with no token counters. That is unobserved, not zero tokens.",
+    "detailKey": {
+      "tokens": "Tokens",
+      "inputTokens": "Input tokens",
+      "outputTokens": "Output tokens",
+      "totalTokens": "Total tokens",
+      "cacheTokens": "Cache tokens",
+      "cycles": "Event loop cycles",
+      "agentLatency": "Agent run time",
+      "stopReason": "Stop reason",
+      "contextWindowManager": "Context management",
+      "contextWindowTrim": "Context trimming",
+      "contextWindowOverflowRecovery": "Context overflow recovery"
+    },
+    "value": {
+      "cachePair": "read {read} · write {write}",
+      "partial": "partially reported",
+      "unreported": "unreported",
+      "seconds": "{seconds}s (agent self-reported)"
+    },
+    "stopReason": {
+      "endTurn": "Normal completion",
+      "toolUse": "Ended while waiting on a tool call",
+      "maxTokens": "Truncated at the output token ceiling",
+      "limitOutputTokens": "Stopped at the output token limit",
+      "limitTotalTokens": "Stopped at the total token limit",
+      "limitTurns": "Stopped at the turn limit",
+      "stopSequence": "Stopped on a stop sequence",
+      "contentFiltered": "The response was filtered by content policy",
+      "guardrailIntervened": "A guardrail intervened",
+      "cancelled": "The call was cancelled",
+      "interrupt": "Paused for human input",
+      "checkpoint": "Paused to persist a checkpoint",
+      "droppedInTransit": "The stop-reason report was dropped in transit.",
+      "unrecognized": "Unrecognized stop reason. This portal has no wording for that value, so none was invented."
+    },
+    "limitHit": {
+      "iterationLimit": "Reached the configured max_iterations limit and stopped iterating on tools. This is a configured stop, not an error."
+    },
+    "contextWindow": {
+      "legacyUnobserved": "This deployment does not support the context-window observation contract, so this axis is unobserved.",
+      "manager": {
+        "slidingWindowDefault": "Strands default sliding-window trimming enabled",
+        "slidingWindowConfigured": "Configured sliding-window trimming enabled",
+        "disabled": "Context trimming disabled",
+        "unrecognized": "Unrecognized context-management mode."
+      },
+      "removedMessages": "Removed {count} conversation-history messages this turn",
+      "counterDecreased": "The cumulative counter decreased by {count}, so this turn's removal count is unobserved.",
+      "recovery": {
+        "recovered": "Observed a context overflow, reduced conversation history, and retried the same cycle.",
+        "notTriggered": "No reactive context-overflow recovery was observed this turn."
+      }
+    }
+  },
+  "status": {
+    "more": "Details",
+    "checkedAt": "Checked just now · {time}",
+    "unchecked": "The running agent was not checked",
+    "level": {
+      "ok": "Healthy",
+      "attention": "Needs a look",
+      "unknown": "Checking"
+    },
+    "value": {
+      "unchecked": "Not checked"
+    },
+    "detailKey": {
+      "declaredModelId": "Declared model ID",
+      "observedModelId": "Observed model ID",
+      "declaredStrategies": "Declared strategies",
+      "observedStrategies": "Observed AWS strategies",
+      "sessionAttached": "Session memory attached",
+      "retrievalNamespaces": "retrieval namespace",
+      "contextStrategy": "Strategy",
+      "limits": "Run limits"
+    },
+    "model": {
+      "title": "Model",
+      "coherent": "The declared model is the one actually running.",
+      "diverged": "The declared model differs from the one actually running.",
+      "unknown": "The declaration was read, but the running model was not observed.",
+      "noDeclarationValue": "Model declaration needs a look",
+      "noDeclarationSupport": "The ledger holds no model declaration matching the current contract."
+    },
+    "tool": {
+      "title": "Tools",
+      "none": "No tools are declared",
+      "builtinSource": "built-in",
+      "skillSource": "attached skill",
+      "agentSource": "Agent",
+      "allUsable": "All {count} usable",
+      "someUsable": "{usable} of {count} usable",
+      "declaredChecking": "{count} declared · checking status",
+      "waiting": "{count} awaiting approval",
+      "line": {
+        "callable": "Callable",
+        "pending": "Awaiting an admin's approval — a call now is denied",
+        "notRequested": "No request on file, or it was rejected or withdrawn",
+        "missing": "Not registered on the runtime",
+        "unchecked": "Not checked",
+        "ungranted": "no permission for this user"
+      },
+      "ungranted": "{count} without permission"
+    },
+    "memory": {
+      "title": "Memory",
+      "on": "On",
+      "off": "Off",
+      "onSupport": "Past conversations are remembered.",
+      "offSupport": "Every conversation starts fresh.",
+      "notAttachedSupport": "Memory is declared, but it is not actually attached.",
+      "divergedSupport": "The declared memory strategy differs from the observed one.",
+      "unknownSupport": "Memory is declared, but its actual state was not observed.",
+      "modeUnknown": "Whether memory is used was not observed.",
+      "attached": "Attached",
+      "notAttached": "Not attached",
+      "noStrategies": "No declared strategies",
+      "noObservedStrategies": "No observed strategies",
+      "noRetrievalNamespaces": "No observed retrieval namespace"
+    },
+    "context": {
+      "title": "Long conversations",
+      "trims": "Older turns are trimmed automatically",
+      "noTrim": "No trimming",
+      "support": "A long conversation may lose its earliest turns. This is not an error."
+    },
+    "title": "Agent status"
+  },
+  "record": {
+    "title": "Run record",
+    "live": "Recording",
+    "empty": "Send a message and the observed activity collects here.",
+    "turnLabel": "Question {index}",
+    "elapsed": "{seconds}s",
+    "rawLabel": "Raw text",
+    "decisionAudit": "Tool authorization decisions are recorded in the admin audit view",
+    "axis": {
+      "toolSummary": "summary",
+      "usage": "usage",
+      "stop": "stop"
+    },
+    "line": {
+      "memoryRetrieved": "Pulled in {count} past conversation items",
+      "tool": "Used {tool} · {success} succeeded",
+      "toolWithErrors": "Used {tool} · {success} succeeded · {errors} failed",
+      "toolAttempt": "{sequence}. {tool} · {status}",
+      "memorySaved": "Saved the conversation",
+      "memorySavedMany": "Saved the conversation ({count} writes)",
+      "tokens": "{tokens} tokens"
+    },
+    "toolCall": {
+      "order": "Agent self-report · call-start order (parallel calls may finish in a different order)",
+      "summary": "Tool summary · per-call sequence unreported · agent self-report",
+      "unreported": "Per-call records unreported · call order not observed",
+      "empty": "Agent self-report · no tool call attempts reported",
+      "partial": "Only some records reported · full call history not confirmed",
+      "unknown": "Per-call record completeness unknown",
+      "discarded": "{count} call record(s) discarded",
+      "status": {
+        "success": "Succeeded",
+        "error": "Failed",
+        "cancelled": "Cancelled",
+        "retry": "Retry pending",
+        "unknown": "Result not observed",
+        "blocked": "Blocked"
+      }
+    },
+    "alert": {
+      "prerequisite": {
+        "title": "A tool call's prerequisites were not satisfied",
+        "why": "The agent's execution record reports that {tool} was blocked because {requiredTools} had not yet succeeded.",
+        "next": "A successful call to {requiredTools} is required first.",
+        "laterSuccess": "A later call to {tool} succeeded.",
+        "otherFailures": "Other failures were also reported; check the tool calls below.",
+        "aggregateFailures": "The tool summary reports {failures}. Some failures have no individual record, so their call order and any later success are unobserved.",
+        "aggregateFailureCount": "{tool}: {errors} failure(s)",
+        "invocationFailed": "The agent invocation failed. Check the error details."
+      },
+      "gate": {
+        "title": "You are not allowed to call this agent",
+        "why": "It was blocked before the call started. You are not on the owner's allowed people or groups.",
+        "next": "→ Ask the agent's owner for access."
+      },
+      "invoke": {
+        "title": "The call failed, so no answer came back",
+        "why": "The request never reached the agent, or it was cut off midway.",
+        "next": "→ Check the failure notice in the chat on the left and try again."
+      },
+      "tool": {
+        "title": "A tool returned an error",
+        "why": "{tools} failed {errors} time(s). The reason does not reach this screen, so it is not observed.",
+        "next": "→ Ask the same question once more; if it keeps failing, tell the owner of this MCP."
+      },
+      "runtime": {
+        "title": "An error occurred while running",
+        "why": "{count} error record(s) were observed while the agent was running.",
+        "next": "→ Try again, and if it repeats, pass the raw text below to the owner."
+      },
+      "toolCause": {
+        "pending_approval": {
+          "title": "This tool is awaiting an admin's approval",
+          "why": "The agent tried to call {tool}, but the tool is not approved yet, so the call is denied.",
+          "next": "→ Ask an admin to approve this tool. The Tools card above shows its state."
+        },
+        "not_requested": {
+          "title": "This tool is not approved for this agent",
+          "why": "The agent tried to call {tool}, but there is no request on file, or it was rejected or withdrawn.",
+          "next": "→ Ask an admin for access to this tool. The Tools card above shows its state."
+        },
+        "missing": {
+          "title": "This tool is not registered on the runtime",
+          "why": "The agent tried to call {tool}, but it is not registered on the deployed runtime.",
+          "next": "→ The agent needs to be deployed again. The Tools card above shows its state."
+        },
+        "human_grant_missing": {
+          "title": "This user has no permission for the tool",
+          "why": "{tool} was denied because the caller holds no grant for it. That is separate from the agent's own tool approval.",
+          "next": "→ Ask an admin to grant you call permission for this tool. Retrying will not help."
+        }
+      }
+    },
+    "pendingHint": {
+      "title": "{count} tool(s) are awaiting approval",
+      "why": "A question that needs one of them may be blocked. This screen cannot confirm whether that tool is what blocked a turn.",
+      "next": "→ Check the Tools card above to see which tool is waiting."
+    },
+    "span": {
+      "pending": "Checking logs",
+      "source": "Span observation for this invocation",
+      "gateSource": "Pre-invocation authorization decision",
+      "invokeSource": "Invocation response or transport error",
+      "unconfirmedTitle": "Tool denial reason unconfirmed",
+      "unconfirmedWhy": "A denial of {tool} was observed, but this screen cannot interpret its reason.",
+      "unconfirmedNext": "Ask an administrator to inspect this execution record.",
+      "unobservedTitle": "Could not check the logs",
+      "unobservedWhy": "The tool error cause could not be confirmed from this invocation’s logs. This does not mean there were no errors.",
+      "unobservedNext": "Try checking the logs again shortly.",
+      "partial": "Only part of the logs was observed.",
+      "retry": "Check logs again",
+      "reportSource": "Agent self-report",
+      "rawLabel": "Separate runtime or invocation error record",
+      "cause": {
+        "human_grant_missing": "The logs show {tool} was denied because the caller lacked tool permission at invocation time. Agent approval is separate.",
+        "pending_approval": "The logs show {tool} was denied because administrator approval was pending.",
+        "not_requested": "The logs show {tool} was denied because it was not approved for this agent."
+      },
+      "reason": {
+        "expired": "The log retention period has expired.",
+        "timeout": "No logs establishing the error cause arrived within the observation budget.",
+        "scope": "The log scope for this invocation could not be established.",
+        "unavailable": "The log read or invocation scope verification could not be completed."
+      }
+    }
+  },
+  "outputSafety": {
+    "openLinkTitle": "Open this destination?",
+    "openLinkDescription": "This link was provided by an agent or tool. Check the destination before opening it.",
+    "openLinkConfirm": "Open destination",
+    "truncated": "Only part of this long response is shown."
+  }
+}

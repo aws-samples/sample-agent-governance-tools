@@ -1,0 +1,93 @@
+{
+  "page": {
+    "title": "Gateway policies · Cedar",
+    "description": "Reads the Cedar policies actually registered on each Gateway, as they are. Policies the ledger does not know about show up here too."
+  },
+  "action": {
+    "refresh": "Refresh",
+    "refreshing": "Reading",
+    "cancel": "Cancel"
+  },
+  "stat": {
+    "gateways": "Gateways",
+    "policies": "Policies",
+    "stale": "Stale",
+    "unknown": "Not observed"
+  },
+  "tone": {
+    "ok": "OK",
+    "stale": "Stale",
+    "unrestricted": "action unrestricted",
+    "unknown": "Not observed"
+  },
+  "ownership": {
+    "agora-agent": "Agora · per agent",
+    "agora-shared": "Agora · shared",
+    "agora-domain-rule": "Agora · domain rule",
+    "external": "external · manual"
+  },
+  "legend": {
+    "summary": "How to read the badges",
+    "stale": "<b>Stale</b> — an action the policy references is not on the Gateway. The expected value comes from the Gateway Target and tool list, not from the policy.",
+    "unrestricted": "<b>action unrestricted</b> — the statement uses only <code>action,</code> and never enumerates tools. It cannot go stale, but it is coarse.",
+    "unknown": "<b>Not observed</b> — the statement or the status could not be read. It does not mean the policy is fine.",
+    "ownership": "<b>Ownership is inferred from the name.</b> A name matching <code>Agent_…_'<'hash8'>'_r'<'n'>'</code> · <code>Gateway_…_r'<'n'>'</code> is read as an Agora artifact. Agora policies created before that convention show as \"external · manual\".",
+    "principal": "<b>principal</b> — the server does not check whether the bot it points at is gone. Judge from the id."
+  },
+  "state": {
+    "loading": "Reading.",
+    "errorTitle": "Could not read the policies.",
+    "errorUnknown": "Unknown error.",
+    "emptyGateways": "No Gateway found."
+  },
+  "gateway": {
+    "modeUnknown": "mode not observed",
+    "policyCount": "{count, plural, =0 {no policies} =1 {1 policy} other {# policies}}",
+    "staleCount": "Stale {count}",
+    "engine": "engine {id}",
+    "engineNone": "(none)",
+    "targets": "Target {names}",
+    "actionsNotObserved": "The Gateway Targets could not be read, so <b>no staleness verdict was made.</b> It does not mean the policies below are clean.",
+    "noPolicies": "No policy is registered on this engine.",
+    "noEngine": "No policy engine is attached. Calls pass on authentication alone, with no Cedar decision."
+  },
+  "policy": {
+    "actionUnrestricted": "does not restrict action (coarse statement)",
+    "actionCount": "{count, plural, =0 {no actions} =1 {1 action} other {# actions}}",
+    "principalLine": "principal {type} · {subjects}",
+    "principalNone": "no subject named (whole type)",
+    "principalTypeUnknown": "?",
+    "staleActions": "Actions missing from the Gateway: {actions}",
+    "readError": "Read failed: {message}",
+    "editCedar": "Edit Cedar",
+    "delete": "Delete",
+    "cedarUnreadable": "(the statement could not be read)"
+  },
+  "message": {
+    "saved": "Saved. Status {status}.",
+    "saveRejected": "Not applied ({status}). {reason}",
+    "saveFailed": "Could not save.",
+    "deleted": "Deleted. Confirmed it is gone from the list.",
+    "deleteFailed": "Could not delete."
+  },
+  "confirm": {
+    "title": "Delete this policy?",
+    "body": "Deletion does not take effect immediately. Calls can keep being allowed for 0.8 to 3.1 seconds.",
+    "compiled": "This policy is <b>compiled by Agora from the ledger</b>, so redeploying that agent brings it back.",
+    "delete": "Delete",
+    "deleting": "Deleting"
+  },
+  "edit": {
+    "overwriteWarning": "This policy is compiled from the ledger. If you edit it by hand, <b>the next deploy overwrites it</b>, and until then the ledger and the live policy disagree. A permanent change belongs in the ledger (Agent × Tool).",
+    "sizeHint": "{bytes} B / 10,000 B · Validation is asynchronous. A successful save call is not a pass until you confirm the terminal status.",
+    "save": "Save and validate",
+    "saving": "Validating"
+  },
+  "diagnostic": {
+    "gatewayList": "Could not read the Gateway list: ",
+    "gatewayRead": "get_gateway failed: ",
+    "targetsRead": "Could not assess stale policies because Gateway targets could not be read: ",
+    "policiesRead": "Could not read the policy list: ",
+    "noEngine": "No policy engine is attached."
+  }
+}

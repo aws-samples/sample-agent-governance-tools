@@ -1,0 +1,313 @@
+{
+  "page": {
+    "title": "Governance tools",
+    "tab": {
+      "registry": "Tool registry",
+      "tiers": "Tier configuration",
+      "mcpDrift": "MCP tools · sensitivity"
+    },
+    "loadError": "Could not load the tool list. Check that the API server (:9100) is running."
+  },
+  "registry": {
+    "filter": {
+      "area": "Area",
+      "status": "Status",
+      "all": "All",
+      "statusActive": "Active",
+      "statusStaged": "Staged",
+      "searchPlaceholder": "Search tools"
+    },
+    "column": {
+      "tool": "Tool",
+      "area": "Area",
+      "version": "Version",
+      "license": "License",
+      "targetAssets": "Target assets",
+      "status": "Status",
+      "appliedTiers": "Applied tiers",
+      "deploy": "Deployment"
+    },
+    "empty": "No tool matches these filters.",
+    "deployed": "Deployed",
+    "notDeployed": "Not deployed",
+    "summary": "{total} tools · {active} active · {staged} staged."
+  },
+  "tiers": {
+    "intro": "Define which tools each tier turns on. Required = must pass to be approved · Warn = passes even on failure (recorded) · — = not applied. This matrix decides the gate pipeline used by asset verdicts (source of truth).",
+    "action": {
+      "simulating": "Calculating…",
+      "preview": "Check impact",
+      "saving": "Saving…",
+      "save": "Save",
+      "saved": "Saved"
+    },
+    "error": {
+      "save": "Saving failed.",
+      "preview": "Could not calculate the preview."
+    },
+    "preview": {
+      "title": "Change impact",
+      "subtitle": "Re-evaluation before saving",
+      "affected": "{count} affected",
+      "noVerdictChange": "No asset changes verdict.",
+      "byAssetType": "By asset type",
+      "samples": "Sample changes"
+    },
+    "column": {
+      "area": "Area",
+      "tool": "Tool"
+    },
+    "footer": {
+      "writable": "Change the cells, then press [Save]. Pass policy and thresholds arrive in a later step.",
+      "readOnly": "Read only — editing tiers needs the admin role."
+    }
+  },
+  "drift": {
+    "loadError": "Could not load tool drift state. Check that the API server (:9100) is running and that you have the admin role.",
+    "emptyAssets": "No MCP asset is registered.",
+    "legend": {
+      "title": "Target changes wait for propagation",
+      "propagation": "The sensitivity approval is recorded, but the deployed Target configuration does not change until the IA-68 propagation path is ready. A deployed-mode untagged tool goes into no Target at all, so nobody can call it.",
+      "connectedRemoval": "A connected-mode tool that disappeared upstream is cleaned up by explicitly synchronizing the Gateway Target and confirming both completion and continued absence. Whether a new connected-mode tool is really callable is unknown until it is verified, and removing deployed-mode tools happens in IA-68.",
+      "deployedMissing": "A deployed-mode MISSING tool stays in its Target with callability unverified, and on a Gateway that still holds per-agent policies even a policy update can be blocked. Check the IA-53 cutover state, then remove it in IA-68.",
+      "derivedTarget": "The Target column is a read-only value derived from the sensitivity tag. Whether the Gateway actually applies it is confirmed by the live comparison on the policy screen."
+    },
+    "stateMeaning": {
+      "DISCOVERED": "New in the MCP and not tagged with a sensitivity yet",
+      "ACTIVE": "Tagged and reflected in the ledger",
+      "CHANGED": "Schema or description changed (still callable under the previous tag)",
+      "MISSING": "Gone from the upstream list; Target cleanup state is being checked",
+      "RETIRED": "Target catalog synchronized and continued absence confirmed"
+    },
+    "callability": {
+      "reappearedUnverified": "Back in the upstream list · real callability was not verified",
+      "discoveredUnverified": "Appeared in the upstream list · real callability was not verified",
+      "missingConnected": "Gone from the upstream list · Target synchronization was not confirmed complete",
+      "missingDeployed": "Gone from the upstream list but still in the deployed Target · a leftover per-agent policy blocks policy updates · removal is IA-68",
+      "unverified": "Real callability was not verified",
+      "callable": "Callable",
+      "nobodyDiscovered": "Nobody can call it",
+      "nobodyRetired": "Nobody can call it (Target synchronization complete)",
+      "nobodyUntagged": "Nobody can call it (no sensitivity assigned)"
+    },
+    "target": {
+      "syncPendingLabel": "Sync incomplete",
+      "syncPendingDetail": "Explicitly synchronize the connected-mode Target, then re-confirm completion and continued absence",
+      "previousSensitivityLabel": "Previous sensitivity {sensitivity}",
+      "previousSensitivityUnknownLabel": "Previous sensitivity unknown",
+      "missingDeployedDetail": "Still in the deployed Target · a leftover per-agent policy risks blocking policy updates · removal is IA-68",
+      "connectedLabel": "Not splittable (connected)",
+      "connectedRetiredDetail": "Explicit synchronization completed and continued upstream absence confirmed",
+      "connectedDetail": "A connected-mode asset is not split into per-sensitivity Targets",
+      "unknownLabel": "Unknown",
+      "unknownDetail": "Sensitivity could not be read, so the Target cannot be computed",
+      "noneLabel": "None",
+      "noneDetail": "Nobody can call it",
+      "derivedDetail": "Derived from the tag · confirm whether it is actually applied on the policy screen"
+    },
+    "quota": {
+      "loading": "Reading the Target quota…",
+      "observationFailed": "Could not load the quota observation response",
+      "unknownLabel": "Target quota unknown",
+      "unknownDetail": "Neither current usage nor the applied limit could be observed",
+      "label": "Target {current} / {quota} ({percent}%)",
+      "thresholdReached": "{threshold}% threshold reached · a limit increase request is needed",
+      "thresholdNotReached": "{threshold}% threshold not reached"
+    },
+    "nextAction": {
+      "awaitPropagation": "Waiting for the IA-68 propagation path",
+      "reassignSensitivity": "It disappeared and came back — set the sensitivity again",
+      "assignSensitivity": "Set the sensitivity",
+      "recheckAuthorization": "Re-check the authorization conditions",
+      "recheckTargetSync": "Re-check the Target synchronization",
+      "cutoverThenRemove": "Confirm the IA-53 cutover · remove the Target in IA-68",
+      "none": "—"
+    },
+    "changeStatus": {
+      "PENDING_APPROVAL": "Awaiting approval",
+      "APPROVED_PENDING_PROPAGATION": "Approved · awaiting propagation (IA-68)",
+      "APPLYING": "Moving",
+      "APPLIED": "Applied",
+      "FAILED": "Move failed",
+      "recoveryNeeded": "Move needs recovery"
+    },
+    "diff": {
+      "added": "Added: {fields}",
+      "removed": "Removed: {fields}",
+      "requiredAdded": "Became required: {fields}",
+      "requiredRemoved": "No longer required: {fields}"
+    },
+    "lastChecked": {
+      "never": "Never checked yet",
+      "unreadable": "The last check time could not be read",
+      "justNow": "Last checked just now",
+      "minutes": "Last checked {minutes} min ago",
+      "hours": "Last checked {hours} h ago",
+      "days": "Last checked {days} d ago"
+    },
+    "banner": {
+      "summary": "New {discovered} · changed {changed} · gone {missing}",
+      "checkFailed": "MCP lookup failed",
+      "unknownHeadline": "{asset} — the current state could not be checked",
+      "unknownDetail": "{checked} · {reason} · the state below is the last observation",
+      "neverCheckedHeadline": "{asset} — only the registration record exists",
+      "neverCheckedDetail": "{checked} · below is the list as of registration · {summary}",
+      "driftHeadline": "{asset} — the lists diverged",
+      "driftDetail": "{checked} · the MCP changed its tools · {summary}",
+      "okHeadline": "{asset} — the lists match",
+      "okDetail": "{checked} · {count, plural, =0 {no tools} =1 {1 tool} other {# tools}}"
+    },
+    "source": {
+      "none": "None",
+      "label": {
+        "descriptor": "descriptor",
+        "name_guess": "Name guess",
+        "auto": "Auto classified",
+        "admin": "Admin assigned",
+        "unknown": "Source not recorded"
+      },
+      "meaning": {
+        "descriptor": "The MCP server declared it directly in tools/list",
+        "name_guess": "We guessed from the first word of the tool name — this needs review",
+        "auto": "Auto classification at registration filled it in — this needs review",
+        "admin": "An admin confirmed it",
+        "unknown": "The tag exists but its source was not recorded — this needs review"
+      }
+    },
+    "editability": {
+      "missing": "This tool is gone from the MCP — you cannot set the sensitivity of a tool that does not exist",
+      "retired": "This tool has been retired"
+    },
+    "groups": {
+      "nobody": "Nobody can call it",
+      "all": "All tiers",
+      "only": "{group} only"
+    },
+    "impact": {
+      "unknown": "Unknown — {reason}",
+      "none": "0 — nobody uses it yet",
+      "withNames": "{count} — {names}{more}",
+      "more": " and {count} more",
+      "countOnly": "{count, plural, =1 {1 item} other {# items}}"
+    },
+    "saveBlocked": {
+      "computing": "Calculating the impact",
+      "noOp": "Same as the current value",
+      "reasonRequired": "This change lowers the risk level — write a reason of at least 5 characters"
+    },
+    "approvalBlocked": {
+      "computing": "Calculating the impact",
+      "agentsUnknownFallback": "The affected agents could not be observed",
+      "agentsUnknown": "Affected agents unknown — {reason}"
+    },
+    "history": {
+      "title": "Sensitivity change history",
+      "untagged": "Untagged",
+      "loading": "Loading…",
+      "loadFailedInline": "Could not read the history: {error}",
+      "loadFailed": "Could not read the history.",
+      "empty": "No admin change has been recorded yet.",
+      "groupsGained": "· gained tiers {groups}",
+      "reason": "Reason: {reason}",
+      "impactedAgents": "Affected agents: {names}",
+      "stage": {
+        "requested": "Requested",
+        "impact_changed": "Impact changed · needs re-review",
+        "approved": "Approved",
+        "retrying": "Retrying",
+        "moved": "Moved",
+        "failed": "Failed",
+        "approvedPendingPropagation": "Approved · awaiting propagation (IA-68)"
+      }
+    },
+    "asset": {
+      "historyOpen": "Hide change history",
+      "historyClosed": "Change history",
+      "resyncing": "Reading…",
+      "resync": "Read again",
+      "resyncFailedInline": "Read again failed: {error}",
+      "resyncFailed": "Reading again failed."
+    },
+    "column": {
+      "tool": "Tool",
+      "state": "State",
+      "sensitivity": "Sensitivity",
+      "derivedTarget": "Target (derived)",
+      "callableTiers": "Tiers that can call it",
+      "source": "Source",
+      "nextAction": "Next action"
+    },
+    "row": {
+      "emptyLedger": "The tool ledger for this asset is empty. \"Read again\" can fill it.",
+      "descriptionChanged": "The description changed",
+      "editSensitivity": "Change the sensitivity of {tool}",
+      "untagged": "— Untagged —",
+      "change": "Change",
+      "previousSensitivity": "Previously {sensitivity}"
+    }
+  },
+  "dialog": {
+    "title": "Confirm sensitivity",
+    "description": "<mono>{tool}</mono> · {asset} — this tag decides which tiers can call this tool.",
+    "cancel": "Cancel",
+    "sensitivityLabel": "Sensitivity",
+    "untagged": "— Untagged —",
+    "currentSource": "Current source: <src>{sourceLabel}</src> · confirming makes it <b>admin assigned</b>",
+    "planError": "Could not calculate the impact: {error} — nothing is saved while it is unverified.",
+    "previewFailed": "Could not calculate the impact.",
+    "saveFailed": "Saving failed.",
+    "saveFailedInline": "Save failed: {error}",
+    "moveFailed": "The move failed.",
+    "reasonLabel": "Reason (required) — this change lowers the risk level",
+    "reasonPlaceholder": "Write why lowering it is safe. This reason stays in the audit history.",
+    "blocked": {
+      "awaitPropagationPath": "Waiting for the IA-68 propagation path to be ready",
+      "awaitMove": "Waiting for the move to finish",
+      "notRetryable": "This failure cannot be retried"
+    },
+    "action": {
+      "busy": "Working…",
+      "approveThenWait": "Approve, then await propagation",
+      "approvedPendingPropagation": "Approved · awaiting propagation (IA-68)",
+      "retryStalledMove": "Retry the stalled move",
+      "retryMove": "Retry the move",
+      "requestDowngrade": "Request downgrade approval",
+      "requestChange": "Request change"
+    },
+    "changeState": {
+      "requestId": "Change request <mono>{id}</mono> · {status}",
+      "sensitivity": "Sensitivity: {before} → {after}",
+      "target": "Target: {before} → {after}",
+      "untagged": "Untagged",
+      "targetNone": "None",
+      "agents": "Affected agents: {value}",
+      "agentCount": "{count, plural, =1 {1 agent} other {# agents}}",
+      "agentsUnknown": "Unknown · {reason}",
+      "retryHint": " · the coordinates are preserved, so a retry is possible"
+    },
+    "plan": {
+      "title": "Expected impact after propagation",
+      "callableTiers": "Tiers that can call it: <b>{before}</b> → <b>{after}</b>",
+      "groupsGained": "Tiers that gain access: <b>{groups}</b>",
+      "groupsLost": "Tiers that lose access: <b>{groups}</b>",
+      "state": "State: {before} → <b>{after}</b>",
+      "untaggedConsequence": "Leaving it untagged means <badge>{consequence}</badge>",
+      "consequenceConnected": "Real callability unknown",
+      "consequenceDeployed": "Nobody can call it"
+    }
+  },
+  "badge": {
+    "untagged": "Untagged"
+  },
+  "disclosure": {
+    "unobservedBadge": "Sensitivity unverified",
+    "sourceLabel": "Source",
+    "source": {
+      "unknown": "The source of this sensitivity could not be observed.",
+      "descriptor": "The MCP declared this sensitivity directly.",
+      "nameGuess": "The platform guessed this sensitivity from the tool name — the MCP author did not declare it.",
+      "auto": "The platform set this sensitivity by auto classification at registration (LLM or conservative default) — the MCP author did not declare it.",
+      "admin": "An admin reviewed and confirmed this sensitivity."
+    }
+  }
+}

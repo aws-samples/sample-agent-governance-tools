@@ -1,0 +1,955 @@
+{
+  "chain": {
+    "layer": {
+      "toolBinding": {
+        "title": "binding",
+        "hint": "이 agent 가 이 operation 을 부를 수 있게 승인됐나 (자산 버전 대조까지 여기서 해요)"
+      },
+      "humanGrant": {
+        "title": "사람 권한",
+        "hint": "부여 대상(사람·그룹)이 이 도구를 부를 수 있나"
+      }
+    },
+    "assetBadge": {
+      "registryUnobserved": {
+        "label": "Registry를 관측하지 못함",
+        "detail": "Registry 조회에 실패해 자산이 있는지 확인하지 못했어요. 부재로 판정하지 않아요."
+      },
+      "approvalUnobserved": {
+        "label": "승인 상태를 확인할 수 없음",
+        "detail": "Registry 관측이 복구된 뒤 현재 승인 상태를 다시 확인해 주세요."
+      },
+      "registryFound": {
+        "label": "Registry에서 확인됨",
+        "detail": "이 자산을 Registry에서 찾았어요."
+      },
+      "registryMissing": {
+        "label": "Registry에서 찾지 못함",
+        "detail": "Registry 조회는 성공했고 이 자산을 찾지 못했어요."
+      },
+      "approvalAssetMissing": {
+        "label": "승인 상태를 확인할 수 없음",
+        "detail": "Registry에서 자산을 찾지 못해 현재 승인 상태를 확인할 수 없어요."
+      },
+      "approved": {
+        "label": "자산 승인됨",
+        "detail": "자산이 현재 APPROVED 상태예요."
+      },
+      "notApproved": {
+        "label": "현재 승인 상태가 아님",
+        "detail": "자산이 현재 APPROVED가 아니에요. CREATING·UPDATING 같은 과도 상태를 포함해 다른 상태일 수 있어요."
+      }
+    },
+    "layerMessage": {
+      "satisfied": "충족됐어요.",
+      "deferredToRowExpand": "아직 확인하지 않았어요 — 통과도 거부도 아니에요. 행을 펼치면 확인해요.",
+      "bindingRequested": "신청이 아직 승인 대기예요. 이 화면에서 승인할 수 있어요.",
+      "bindingRejected": "이 신청은 반려됐어요. 다시 신청해야 해요.",
+      "bindingRevoked": "회수 요청된 binding 이에요. Agent × Tool 화면에서 다시 허용해 주세요.",
+      "duplicateGatewayAction": "같은 Gateway 도구 이름을 가리키는 승인 행이 {count}개예요(자산 버전 {versions}). 강제 지점은 이 경우 양쪽 다 거부해요 — 옛 버전 binding 을 회수해 주세요.",
+      "assetVersionMismatch": "이 자산은 v{currentVersion} 로 올라갔는데 이 승인은 v{bindingVersion} 을 가리켜요. 행을 더 만들어도 낫지 않아요 — 재등록은 승인을 물려받지 않으니(ADR-0090) 현재 버전으로 다시 신청해야 해요.",
+      "assetVersionUnknown": "이 자산의 현재 버전을 관측하지 못했어요 — 통과가 아니라 회색이에요(ADR-0037 §4). 버전 행이 채워질 때까지 승인하지 않아요.",
+      "humanGrantMissing": "부여 대상이 이 도구를 부를 권한이 없어요. 이 화면에서 부여할 수 있어요.",
+      "subjectGroupsUnobserved": "신청자의 그룹을 확인할 수 없어서 그룹 권한을 판정하지 못했어요. 통과로 볼 수 없어요.",
+      "requesterNotInDirectory": "신청자 «{principalId}» 는 사용자 디렉토리에 없어요 (시스템이 만든 신청이거나 삭제된 계정이에요). 권한을 받을 사람을 직접 골라 주세요."
+    },
+    "action": {
+      "approveChain": "승인하고 권한 부여",
+      "grantHuman": "권한 부여",
+      "rerequest": "현재 버전으로 다시 신청해야 해요",
+      "versionUnknown": "자산의 현재 버전을 확인하지 못해서 승인할 수 없어요",
+      "assetNotApproved": "이 자산은 현재 APPROVED 상태가 아니어서 승인할 수 없어요. 생성·갱신 같은 과도 상태일 수도 있으니 자산이 승인된 뒤 다시 확인해 주세요",
+      "assetObservationUnknown": "Registry에서 자산의 존재·승인 상태를 관측하지 못했어요. 부재나 미승인으로 판정하지 않고, 조회가 복구된 뒤 다시 확인해 주세요",
+      "revokeOrphan": "이 신청이 가리키는 MCP 자산을 Registry에서 찾지 못했어요. 이 화면에서는 정리할 수 없으니 운영자가 원장을 확인해 직접 정리해야 해요",
+      "none": "이 화면에서 할 조작이 없어요"
+    },
+    "requesterUnknown": "(알 수 없음)",
+    "grantPrincipalNotPicked": "선택하지 않았어요",
+    "assetLabel": {
+      "registryUnobserved": "{assetId} (Registry를 관측하지 못했어요)",
+      "registryMissing": "{assetId} (Registry 에 없어요)"
+    },
+    "agentLabel": {
+      "nameUnknown": "{agentId} (Registry 에서 이름을 확인하지 못했어요)"
+    },
+    "agentColumnNote": {
+      "nameUnknown": "Registry 에서 이름을 확인하지 못했어요"
+    },
+    "blastRadius": {
+      "groupOpen": "«{tool}» 도구를 «{group}» 그룹에 열어요.",
+      "groupMembers": "지금 이 그룹에 있는 {count}명과, 앞으로 이 그룹에 들어오는 모든 사람이 부를 수 있어요.",
+      "groupNoMembers": "지금 이 그룹에 있는 사람은 없지만, 앞으로 이 그룹에 들어오는 모든 사람이 부를 수 있어요.",
+      "principalOpen": "«{tool}» 도구를 이 사람 한 명에게 열어요.",
+      "singleTool": "이 권한은 이 도구 하나에만 닿아요 — 다른 도구는 열리지 않아요.",
+      "groupRevoke": "회수는 자동이에요 — 그룹에서 빼면 늦어도 900초 뒤 호출부터 막혀요(delegation TTL ≤ 900초).",
+      "principalRevoke": "회수하면 다음 호출부터 바로 막혀요."
+    },
+    "column": {
+      "agentName": "대상 agent",
+      "assetName": "MCP",
+      "operationId": "도구",
+      "requestJustification": "신청 사유",
+      "requestedByName": "신청자",
+      "requestedByEmail": "이메일",
+      "requestedAt": "신청일",
+      "approvedAt": "승인일",
+      "progress": "진행",
+      "requester": "신청자"
+    },
+    "outcome": {
+      "approved": "승인",
+      "created": "생성",
+      "reactivated": "되살림",
+      "unchanged": "그대로",
+      "failed": "실패"
+    },
+    "result": {
+      "provisioning": "공유 Gateway 정책이 활성화 중이에요. 원장 변경과 새 리비전 생성은 저장됐지만 아직 완료로 표시하지 않아요. 잠시 뒤 다시 눌러 주세요 — 현재 상태를 다시 관측해 남은 단계만 이어서 해요.",
+      "failedHead": "«{step}» 단계에서 멈췄어요",
+      "httpStatus": "(HTTP {status})",
+      "doneSoFar": "여기까지는 됐어요 — {done}.",
+      "retryHint": "원인을 고치고 다시 누르면 남은 단계만 이어서 해요.",
+      "emptyCompleted": "끝났다고 했지만 단계 기록이 비어 있어요. 표를 새로 불러 확인해 주세요.",
+      "emptyNotStarted": "단계를 하나도 시작하지 못했어요. 표를 새로 불러 확인해 주세요.",
+      "completed": "승인이 완료됐어요 ({done}).",
+      "grantRadius": "사람 권한은 {subject}에 이 도구 하나만 열었어요."
+    },
+    "grantSubjectGroup": "«{id}» 그룹"
+  },
+  "toolAccess": {
+    "group": {
+      "user": "전 회원",
+      "admin": "관리자만"
+    },
+    "subjectLabelGroup": "{label} ({id})",
+    "status": {
+      "active": {
+        "label": "호출 가능"
+      },
+      "revoked": {
+        "label": "회수됨",
+        "note": "행은 이력으로 남아 있고, 호출은 막혀요."
+      },
+      "expired": {
+        "label": "만료됨",
+        "note": "만료 시각이 지났어요. 호출은 막혀요."
+      },
+      "unknown": {
+        "label": "확인 필요",
+        "note": "이 상태를 해석하지 못했어요 — 통과로 볼 수 없어요."
+      }
+    },
+    "revoke": "회수",
+    "revokeConfirm": {
+      "title": "회수할까요?",
+      "whenGroup": "그룹 회수는 늦어도 900초 뒤 호출부터 막혀요(delegation TTL ≤ 900초).",
+      "whenPrincipal": "다음 호출부터 바로 막혀요.",
+      "body": "{subject} 의 «{tool}» 호출 권한을 회수할까요? 행은 지워지지 않고 회수 이력(REVOKED)으로 남아요. {when}"
+    },
+    "principalGrantNote": "개인 부여는 그 사람 한 명에게만 열려요. 그룹으로 관리할 수 있는 권한이면 그룹 쪽이 회수도 쉬워요.",
+    "listUnknown": "사람 권한 목록을 모두 관측하지 못했어요. 지금 보이는 행은 일부일 수 있고, 빈 목록도 권한 없음으로 확정할 수 없어요. 다시 조회해 주세요.",
+    "nobodyCanCall": "지금 이 도구를 부를 수 있는 사람이 없어요. 등록 상태와 회수·만료 이력을 확인한 뒤, 필요한 사용자나 부서에 명시적으로 권한을 부여해 주세요.",
+    "page": {
+      "title": "도구 호출 주체",
+      "description": "도구 하나를 부를 수 있는 그룹과 사용자를 관리해요.",
+      "helpLabel": "이 화면이 하는 일",
+      "help1": "도구를 부르려면 <strong>부르는 사람</strong>에게 그 도구의 권한이 있어야 해요. 승인된 MCP 등록이 완료되면 검증된 등록자에게만 개인 READ 권한을 자동으로 부여해요. 다른 사용자·부서 공유는 여기서 별도로 설정해요. 재승인·재배포로 회수·만료 권한이 복원되지는 않아요.",
+      "help2": "agent 쪽 승인은 다른 화면이에요 — «도구 인가 승인» 이 「이 agent 가 이 도구를 부를 수 있나」를 다뤄요. 두 축이 모두 갖춰져야 호출이 돼요."
+    },
+    "toolsLoading": "도구 목록 불러오는 중",
+    "toolsLoadError": "도구 목록을 불러오지 못했어요.",
+    "noAssets": {
+      "title": "등록된 MCP 도구가 없어요.",
+      "description": "MCP 자산을 등록하면 그 도구가 여기 나타나요."
+    },
+    "assetSelectLabel": "MCP 자산",
+    "toolListLabel": "도구",
+    "noToolsInLedger": "이 자산에 원장이 아는 도구가 없어요.",
+    "missingUpstream": "상류에 없어요",
+    "pickTool": {
+      "title": "도구를 골라 주세요.",
+      "description": "왼쪽에서 도구를 고르면 그 도구를 부를 수 있는 그룹·사용자가 보여요."
+    },
+    "targetMode": {
+      "deployed": "배포형",
+      "connected": "연결형"
+    },
+    "directoryUnobserved": "사용자 목록을 읽지 못해 이름·이메일이 비어 있어요. 「사람이 아님」과 구분할 수 없는 상태라, 회수 전에 주체를 한 번 더 확인해 주세요.",
+    "grantsLoading": "호출 주체 불러오는 중",
+    "grantsLoadError": "이 도구의 호출 주체를 불러오지 못했어요.",
+    "table": {
+      "subject": "주체",
+      "status": "상태",
+      "grantedBy": "부여자",
+      "updatedAt": "갱신일"
+    },
+    "subjectKind": {
+      "group": "그룹",
+      "principal": "사용자"
+    },
+    "addPanel": {
+      "title": "호출 주체 추가",
+      "helpLabel": "추가 설명",
+      "help": "같은 주체를 다시 더해도 행이 늘지 않아요(멱등). 회수됐던 주체를 다시 더하면 다시 부를 수 있게 돼요.",
+      "modeGroup": "그룹",
+      "modePrincipal": "사용자",
+      "groupLabel": "그룹",
+      "groupHelpLabel": "선택 가능한 그룹 설명",
+      "groupHelp": "Agora 는 <code>user</code>·<code>admin</code> 두 그룹만 인가에 써요. 다른 Cognito 그룹은 호출 시점 판정에 실리지 않아서, 부여해도 권한이 동작하지 않아요.",
+      "oneRowPerGroup": "그룹 권한은 <strong>한 행</strong>이에요. 사람마다 만들지 않아요.",
+      "principalPickerHint": "이메일이나 이름으로 검색해 여러 사용자를 선택해 주세요.",
+      "radiusLabel": "이 권한이 닿는 범위",
+      "radiusHelpLabel": "폭발 반경 설명",
+      "radiusHelp": "grant 하나가 정확히 <strong>도구 하나</strong>를 열어요 — 키가 <code>(주체, asset_id, operation_id)</code> 예요. 남는 반경은 <strong>사람 축</strong>이에요: 그룹에 주면 지금 멤버와 앞으로 들어오는 사람까지 부를 수 있어요.",
+      "pickUserFirst": "권한을 받을 사용자를 먼저 골라 주세요.",
+      "submit": "호출 권한 열기",
+      "processing": "처리 중…",
+      "refresh": "다시 조회",
+      "groupScopeLabel": "그룹 권한 범위",
+      "groupScope": "현재 그룹 멤버와 앞으로 들어올 멤버에게 이 도구의 권한이 적용돼요. 어느 Agent를 사용해도 같은 도구 권한이에요.",
+      "userScopeLabel": "사용자 권한 범위",
+      "userScope": "직접 선택한 사용자들에게만 이 도구의 권한이 적용돼요. 어느 Agent를 사용해도 같은 도구 권한이에요."
+    },
+    "feedback": {
+      "whoGroup": "«{group}» 그룹",
+      "whoPrincipal": "{label} 님",
+      "howReactivated": "회수됐던 권한을 되살렸어요",
+      "howOpened": "부를 수 있게 했어요",
+      "added": "{who}이 «{tool}» 을 {how}.",
+      "alreadyRevoked": "{subject} 의 «{tool}» 권한은 이미 회수돼 있었어요.",
+      "revoked": "{subject} 의 «{tool}» 권한을 회수했어요. 행은 회수 이력으로 남아 있어요."
+    },
+    "requestFailed": "요청을 처리하지 못했어요.",
+    "multiUser": {
+      "searchLabel": "이메일 또는 이름으로 사용자 검색",
+      "searchPlaceholder": "이메일 또는 이름",
+      "resultsLabel": "사용자 검색 결과",
+      "selectedLabel": "선택한 사용자",
+      "selectedCount": "{count}명 선택",
+      "remove": "{label} 선택 해제",
+      "disabledUser": "비활성 계정",
+      "loadMore": "검색 결과 더 보기",
+      "submit": "{count}명에게 호출 권한 열기",
+      "summary": "«{tool}» 권한: {total}명 중 {succeeded}명 부여 완료",
+      "result": {
+        "succeeded": "부여 완료",
+        "failed": "부여 실패",
+        "unknown": "결과 미확인",
+        "not_sent": "요청하지 않음"
+      },
+      "retryHint": "완료되지 않은 사용자만 선택에 남아 있어요. 결과 미확인은 권한이 저장됐을 수도 있으니 다시 조회한 뒤 재시도해 주세요."
+    },
+    "linkedAssetMissing": "링크가 가리킨 MCP 자산을 목록에서 찾지 못했어요. 목록의 첫 자산이 선택된 상태이니 대상을 직접 골라 주세요.",
+    "history": {
+      "selectorTitle": "MCP·도구 선택",
+      "title": "권한 목록",
+      "hint": "사용자 탭은 직접 부여 권한 기준. 그룹으로 부여한 권한은 그룹 탭에서 확인 가능.",
+      "user": "사용자명 (이메일)",
+      "group": "그룹명",
+      "approver": "권한승인자",
+      "approvedAt": "승인일자",
+      "revokedAt": "회수일자",
+      "tabs": {
+        "principal": "사용자",
+        "group": "그룹"
+      },
+      "search": "이름·이메일·ID 검색",
+      "revokeSelected": "선택 {count}건 회수",
+      "selectAll": "현재 표의 회수 가능한 권한 전체 선택",
+      "sortSelection": "선택 여부 정렬",
+      "selectSubject": "{subject} 선택",
+      "unrecorded": "미기록",
+      "timezone": "일시 기준: 한국 표준시 (KST)",
+      "directoryUnknown": "디렉터리 조회 미완료. 이름·이메일이 없는 주체는 ID로 표시함.",
+      "unknown": "권한 목록 확인 필요",
+      "noMatches": "검색 결과 없음",
+      "empty": {
+        "principal": "직접 부여된 사용자 권한 없음",
+        "group": "그룹 권한 없음"
+      },
+      "status": {
+        "ok": "활성",
+        "revoked": "회수됨",
+        "expired": "만료됨",
+        "unknown": "확인 필요"
+      },
+      "confirmTitle": "선택 권한 {count}건 회수",
+      "confirmDescription": "회수 대상 도구: «{tool}». 선택한 권한은 회수 이력(REVOKED)으로 보존함.",
+      "otherAccess": "선택한 부여 권한만 회수 대상. 다른 직접 권한 또는 소속 그룹 권한이 남아 있으면 호출 가능.",
+      "groupDelay": "현재 부서 소속을 기준으로 권한을 확인해요. 개인 권한은 별도로 유지돼요.",
+      "summary": "«{tool}» 권한 {total}건 중 {confirmed}건 회수 확인",
+      "result": {
+        "revoked": "회수 완료",
+        "already_revoked": "이미 회수됨",
+        "rejected": "요청 거부",
+        "unknown": "결과 미확인",
+        "not_sent": "미전송"
+      },
+      "retryHint": "미완료 항목만 선택 유지. 결과 미확인은 저장 가능성이 있으므로 재조회 후 남은 선택 항목만 재시도 필요.",
+      "refreshFailed": "회수 후 목록 재조회 실패. 아래 결과는 요청 응답 기준이며 표는 재조회 필요."
+    },
+    "redesign": {
+      "mcpSearchLabel": "MCP·도구 검색",
+      "mcpSearchPlaceholder": "MCP 또는 도구 이름",
+      "mcpSectionTitle": "MCP / 도구",
+      "searchNoResults": "검색 결과 없음",
+      "registeredAtUnobserved": "등록일을 관측하지 못해 등록 순서를 알 수 없어요. 첫 진입 선택은 임시로 정한 것이라, 대상 MCP·도구를 직접 확인해 주세요.",
+      "tabs": {
+        "group": "그룹",
+        "principal": "사용자",
+        "agent": "Agent"
+      },
+      "groupPlatformOnlyNote": "관리되는 부서의 현재 구성원에게 적용해요. user/admin은 플랫폼 역할이에요.",
+      "listSearchLabel": "목록 검색",
+      "listSearchPlaceholder": "이름·이메일·ID",
+      "agentListSearchPlaceholder": "Agent 이름 또는 소유자",
+      "totalCount": "총 {count}건",
+      "totalUnknown": "총 건수 미확인",
+      "prevPage": "이전",
+      "nextPage": "다음",
+      "pageIndicator": "{page} / {pageCount}",
+      "grantSelected": "선택 {count}건 권한 부여",
+      "grantProcessing": "처리 중…",
+      "clearSelection": "선택 해제",
+      "selectedCount": "선택 {count}건",
+      "revokeSelected": "권한 회수",
+      "revokeConfirmTitle": "권한 회수",
+      "revokeConfirmQuestion": "권한을 회수 하시겠습니까?",
+      "cancel": "취소",
+      "revoke": "회수",
+      "agent": {
+        "listTitle": "Agent 권한 목록",
+        "listUnknown": "이 도구를 승인받은 Agent 목록을 관측하지 못했어요. 빈 목록을 「승인된 Agent 없음」으로 볼 수 없어요.",
+        "loadError": "이 도구의 Agent 목록을 불러오지 못했어요.",
+        "empty": "이 도구를 승인받았거나 신청한 Agent가 없어요.",
+        "columnAgent": "Agent / 버전",
+        "columnOwner": "생성자",
+        "columnStatus": "상태",
+        "status": {
+          "active": "승인",
+          "pending": "승인 대기",
+          "revoked": "회수",
+          "rejected": "반려",
+          "unknown": "확인 필요"
+        },
+        "ownerUnknown": "생성자 미확인",
+        "nameUnknown": "이름 미확인",
+        "addTitle": "이 도구를 Agent에 승인",
+        "addDescription": "이 도구를 의존성으로 선언한 Agent만 승인할 수 있어요. 선언하지 않은 도구는 임의로 부여하지 않아요.",
+        "candidatesLoading": "승인 후보 불러오는 중",
+        "candidatesLoadError": "승인 후보를 불러오지 못했어요.",
+        "noCandidates": "이 도구를 새로 승인할 Agent가 없어요.",
+        "undeclared": "도구 미선언 · 의존성 선언·재배포 필요",
+        "alreadyApproved": "이미 승인",
+        "approveSelected": "선택 {count}건 승인",
+        "approveProcessing": "승인 처리 중…",
+        "summary": "«{tool}»: 처리 완료 {succeeded}건 · 이미 승인 {alreadyApproved}건 · 승인 저장·정책 적용 중 {pendingPolicy}건 · 요청 차단 {blocked}건 · 미확인 {unresolved}건 · 선택 {total}건",
+        "pendingPolicyHint": "승인은 저장됐고 Gateway 정책 활성화가 진행 중이에요. 잠시 후 승인을 다시 누르면 중복 승인 없이 정책 적용을 이어서 확인해요.",
+        "revokeSummary": "«{tool}»: {total}건 중 {confirmed}건 회수",
+        "result": {
+          "revoked": "회수 완료",
+          "rejected_request": "신청 반려",
+          "failed": "실패",
+          "unknown": "결과 미확인",
+          "not_sent": "미전송"
+        },
+        "retryHint": "완료되지 않은 항목만 선택에 남아 있어요. 결과 미확인은 저장됐을 수 있으니 다시 조회한 뒤 재시도해 주세요.",
+        "justificationHint": "쓰기에 해당하는 신규·재신청 시 사유 필수 · 진행 중인 신청 사유 유지",
+        "blocked": {
+          "not_declared": "{agent}: 이 MCP 또는 도구가 Agent에 선언되어 있지 않아 권한 요청을 보내지 않았어요. Agent Initializr에서 해당 MCP와 도구를 추가해 재배포한 뒤 승인해 주세요.",
+          "justification_required": "{agent}: 쓰기 도구의 새 권한 요청에는 사유가 필요해요. 요청 사유를 입력한 뒤 다시 시도해 주세요."
+        }
+      },
+      "agentToolBindings": "Agent별 도구 바인딩 관리"
+    },
+    "multiGroup": {
+      "searchLabel": "그룹 검색",
+      "resultsLabel": "그룹 검색 결과"
+    },
+    "groupHint": "기존 플랫폼 그룹을 선택하세요."
+  },
+  "toolAuthorization": {
+    "page": {
+      "title": "도구 인가 승인",
+      "description": "Initializr 화면에서 신청한 도구의 권한을 사용자와 Agent 에게 부여해요.",
+      "helpLabel": "이 화면이 하는 일",
+      "help1": "호출이 되려면 두 가지가 갖춰져야 해요 — <strong>agent 가 이 도구를 부를 수 있게 승인됐나</strong>(binding), 그리고 <strong>부르는 사람이 이 도구를 부를 자격이 있나</strong>(사람 권한). 신청은 그중 앞의 하나만 만들어요.",
+      "help2": "「승인」을 누르면 둘이 한 번에 채워져요. 관리자가 정하는 건 «누구에게 이 도구를 열지» 하나예요."
+    },
+    "filter": {
+      "actionable": "할 일만",
+      "all": "전체",
+      "requested": "승인요청"
+    },
+    "refresh": "다시 조회",
+    "counts": {
+      "returned": "{total}건 중 {returned}건",
+      "skippedReadyRead": "④가 충족된 READ 신청 {count}건 숨김",
+      "skippedHelpLabel": "숨긴 건수 설명",
+      "skippedHelp": "⑦는 이 목록에서 확인하지 않아요. «전체» 를 누른 뒤 행을 펼치면 사람·그룹 권한을 정확한 키로 확인해요.",
+      "paged": "검색 결과 {total}건 중 {returned}건 표시",
+      "total": "총 {total}건"
+    },
+    "directoryUnobserved": "사용자 목록을 읽지 못해 신청자 이름·이메일이 비어 있어요. 「사람이 아닌 신청자」와 구분할 수 없는 상태라, 부여 대상은 직접 골라 주세요.",
+    "truncated": "신청이 {limit}개를 넘어 일부만 표시했어요 (원장 전체 {total}건). 처리한 뒤 다시 조회해 주세요.",
+    "loading": "인가 신청 불러오는 중",
+    "loadError": "인가 신청을 불러오지 못했어요.",
+    "empty": {
+      "actionableTitle": "처리할 인가 신청이 없어요.",
+      "actionableDescription": "아직 호출할 수 없는 신청과 쓰기 도구 신청이 여기 표시돼요.",
+      "allTitle": "인가 신청이 없어요.",
+      "allDescription": "Agent 가 MCP operation 권한을 신청하면 여기 표시돼요.",
+      "requestedTitle": "선택한 조건에 맞는 권한요청 없음",
+      "requestedDescription": "승인 대기 중인 도구 권한요청 표시 대상. 검색 조건 변경 또는 전체 선택 가능.",
+      "searchTitle": "검색 조건에 맞는 신청이 없어요",
+      "searchDescription": "Agent 이름, 신청자 또는 신청일 범위를 바꾸거나 검색을 초기화해 주세요."
+    },
+    "progressHelpLabel": "진행 칸 설명",
+    "progressHelp": "호출하려면 agent의 도구 승인과 원래 신청자의 사람 권한이 모두 필요해요. 현재 페이지의 신청을 조회해 두 칸을 확인해요. 회색은 미확인 상태이며 통과도 거부도 아니에요. <strong>승인 후에도 다시 조회해 충족이 확인된 경우에만 초록색과 부여 완료를 표시해요.</strong>",
+    "tone": {
+      "ok": "충족",
+      "todo": "필요",
+      "blocked": "막힘",
+      "unknown": "확인 필요"
+    },
+    "row": {
+      "registryUnobserved": "Registry를 관측하지 못했어요",
+      "registryMissing": "Registry 에 없어요",
+      "systemGenerated": "시스템 생성",
+      "collapse": "접기",
+      "details": "자세히",
+      "actions": "작업"
+    },
+    "panel": {
+      "subjectNoteLead": "위 「사람 권한」 판정은",
+      "subjectNoteRequester": "신청자",
+      "subjectNoteGroups": "와 그 사람의 그룹({groups})",
+      "subjectNoteTail": "기준이에요.",
+      "subjectNoteGroupWarning": "아래에서 고른 «{group}» 그룹을 따로 확인한 값이 아니에요 — 그 그룹 권한은 «도구 호출 주체» 화면에서 확인해요.",
+      "requesterPrefix": "신청자",
+      "grantTitle": "사람 권한 — 누가 쓸 수 있게 할까요?",
+      "grantHelpLabel": "사람 권한 설명",
+      "grantHelp": "이 도구를 호출하려면 호출하는 <strong>사람</strong>에게 이 도구의 권한이 있어야 해요. agent 가 도구를 가졌다고 아무나 부를 수 있는 게 아니에요 — 이게 유일한 사람 단위 검사예요. 도구 축으로 한꺼번에 보고 싶으면 «도구 호출 주체» 화면에서 같은 권한을 관리할 수 있어요.",
+      "modePrincipal": "사람에게",
+      "modeGroup": "그룹에게",
+      "groupLabel": "그룹",
+      "groupHelpLabel": "선택 가능한 그룹 설명",
+      "groupHelp": "관리되는 부서의 현재 구성원에게 적용해요. user/admin은 플랫폼 역할이에요.",
+      "oneRowPerGroup": "그룹 권한은 <strong>한 행</strong>이에요. 사람마다 만들지 않아요.",
+      "radiusLabel": "이 권한이 닿는 범위",
+      "radiusHelpLabel": "폭발 반경 설명",
+      "radiusHelp": "grant 하나가 정확히 <strong>도구 하나</strong>를 열어요 — 키가 <code>(주체, asset_id, operation_id)</code> 라 다른 자산으로 번지지 않아요 (ADR-0099 결정 2). 남는 반경은 <strong>사람 축</strong>이에요: 그룹에 주면 지금 멤버와 앞으로 들어오는 사람까지 부를 수 있어요.",
+      "radiusUnknown": "어느 도구를 여는지 확인하는 중이에요.",
+      "processing": "처리 중…",
+      "pickPersonFirst": "권한을 받을 사람을 먼저 골라 주세요.",
+      "togetherLabel": "함께 생기는 것: binding 승인 · 사람 권한",
+      "togetherHelpLabel": "한 번에 채워지는 것 설명",
+      "togetherHelp": "두 칸을 한 번에 채워요. 중간에 실패하면 어디까지 됐는지 알려줘요 — 원인을 고치고 다시 누르면 남은 것만 이어서 해요(멱등).",
+      "manageGrantsLink": "이 도구의 권한 관리",
+      "manageGrantsHint": "부여된 사람·그룹 목록, 추가 부여, 주체별 회수는 도구 축 화면에 있어요."
+    },
+    "grantFeedback": {
+      "whoGroup": "«{group}» 그룹",
+      "whoSubject": "부여 대상",
+      "unchanged": "{who}은 이미 «{tool}» 을 부를 수 있어요.",
+      "opened": "{who}에게 «{tool}» 을 열었어요. 이 권한은 이 도구 하나에만 닿아요."
+    },
+    "requestFailed": "요청을 처리하지 못했어요.",
+    "observation": {
+      "complete": "부여 완료",
+      "loading": "권한 확인 중",
+      "retry": "권한 다시 확인",
+      "failed": "신청자의 권한을 확인하지 못했어요. 다시 확인해 주세요.",
+      "readbackPending": "처리 응답을 받았어요. 권한 충족 여부는 다시 조회한 결과로 확인해요.",
+      "readbackIncomplete": "처리 응답을 받았지만 권한 충족이 확인되지 않았어요."
+    },
+    "search": {
+      "agentName": "Agent 이름",
+      "scopeLabel": "검색 대상",
+      "requester": "신청자 이름·이메일",
+      "requestedFrom": "신청 시작일 (KST)",
+      "requestedTo": "신청 종료일 (KST)",
+      "requestedFromCalendar": "신청 시작일 달력 열기",
+      "requestedToCalendar": "신청 종료일 달력 열기",
+      "invalid": "YYYY-MM-DD 형식의 올바른 날짜 입력 필요.",
+      "reversed": "종료일은 시작일과 같거나 이후여야 해요.",
+      "submit": "검색",
+      "clear": "검색 초기화"
+    },
+    "sort": {
+      "label": "정렬 기준",
+      "asc": "오름차순 ↑",
+      "desc": "내림차순 ↓"
+    },
+    "pagination": {
+      "label": "인가 신청 페이지",
+      "previous": "이전",
+      "next": "다음",
+      "page": "{page} / {pages} 페이지 · {total}건"
+    },
+    "registryUnobserved": "일부 agent 또는 MCP 정보를 확인하지 못했어요. 이름 검색 결과에서 해당 신청이 빠질 수 있어요. 다시 조회해 주세요.",
+    "requesterUnverifiable": "이 신청은 저장된 신청자를 디렉터리에서 확정하지 못해 이 화면에서 처리할 수 없어요. 임의 신청자로 대체하지 않아요 — 원래 신청자 확인이 필요해요."
+  },
+  "principalPicker": {
+    "subjectLabel": "부여 대상",
+    "isDefault": "신청자 본인",
+    "resetToRequester": "신청자로 되돌리기",
+    "emptyHintDefault": "email 로 검색해 부여 대상을 골라 주세요.",
+    "noDefaultHintDefault": "신청자가 사람이 아니어서 기본값이 없어요 — 직접 골라 주세요.",
+    "searchLabel": "부여 대상 email 검색",
+    "searchEmpty": "email 을 입력해 주세요.",
+    "searchNoResults": "해당 email 의 사용자가 없어요.",
+    "searchFailed": "사용자를 조회하지 못했어요.",
+    "searching": "검색 중",
+    "search": "검색",
+    "select": "선택"
+  },
+  "grants": {
+    "page": {
+      "title": "사용자 권한 (전역 조회·회수)",
+      "description": "필터 없이 모든 grant 행을 보여줘요 — 도구 하나에 주체 하나를 가리키는 현행 행과, 자산을 가리키지 않는 옛 행이 함께 나올 수 있어요. 부여는 이 화면에서 할 수 없고, 회수는 실제 호출 판정을 바꿔요."
+    },
+    "revokeIsLive": {
+      "title": "「회수」는 실제 도구 호출 판정을 바꿔요",
+      "notice": "회수하면 이 행이 REVOKED 로 남고, Gateway REQUEST interceptor 가 호출마다 같은 키를 다시 읽어 비-ACTIVE 를 거부해요. 다음 호출부터 이 행은 허용 근거가 되지 않아요 — 옛 데이터 정리가 아니에요. 다만 판정은 «사람 키와 그룹 키의 합집합» 이라, 같은 도구에 다른 축의 유효한 권한이 남아 있으면 그 경로로는 계속 호출돼요."
+    },
+    "createGoneNotice": "부여·재발급 경로는 410 으로 없어졌어요 (capability 라벨 시절 경로예요). 새 권한은 「도구 호출 주체」에서 도구별로 부여하고, agent 쪽 승인은 「도구 인가 승인」에서 해요.",
+    "createDisabledLabel": "권한 부여 (없어졌어요)",
+    "filteredEmptyHint": "검색어를 지워 보세요. 「옛 권한 그룹」 필터는 자산을 가리키지 않는 옛 행에만 있는 축이라, 옛 행이 없으면 어떤 옵션을 골라도 결과가 비어요.",
+    "legacyRowBadge": "옛 행 (판정 미참여)",
+    "searchLabel": "주체 또는 대상 도구 검색",
+    "searchPlaceholder": "이름 · email · 그룹 · 자산 id · 도구 이름 검색",
+    "groupFilterLabel": "옛 권한 그룹 필터",
+    "groupFilterAll": "옛 권한 그룹 전체",
+    "usersLoadError": "사용자 정보를 불러오지 못해 UID로 표시해요.",
+    "loading": "사용자 권한 불러오는 중",
+    "loadError": "사용자 권한을 불러오지 못했어요.",
+    "empty": {
+      "title": "grant 행이 없어요.",
+      "description": "도구별 부여는 「도구 호출 주체」 화면에서 해요."
+    },
+    "filteredEmptyTitle": "조건에 맞는 행이 없어요.",
+    "table": {
+      "subject": "주체 (누구의 권한인가)",
+      "target": "대상 (어느 도구인가)",
+      "revoke": "회수"
+    },
+    "subject": {
+      "group": "{label} ({id})",
+      "groupScope": "그룹 단위 — 이 그룹의 회원 전체에게 적용돼요.",
+      "unrecorded": "주체 미기록",
+      "unrecordedDetail": "principal_id·subject_group 이 둘 다 비어 있어요 — 어떤 주체에도 붙지 않아요."
+    },
+    "target": {
+      "label": "{mcp} · {tool}",
+      "assetIdNote": "자산 id {assetId}",
+      "unnamedNote": "자산 이름을 확인하지 못했어요 — 자산 목록에 이 id 가 없어요(purge 됐을 수 있어요). 앞이 자산 id, 뒤가 도구 이름이에요.",
+      "unobservedNote": "자산 목록을 아직 읽지 못해서 이름을 확인하지 못했어요. 앞이 자산 id, 뒤가 도구 이름이에요.",
+      "notRequestedNote": "이 화면은 자산 이름을 조회하지 않아요 — 이름은 「사용자 관리」에서 사용자를 고르면 보여요. 앞이 자산 id, 뒤가 도구 이름이에요.",
+      "legacyNote": "{missing} 가 비어 있어서 GRANT#'<'asset'>'#'<'operation'>' 키를 만들 수 없어요 — interceptor 의 정확 키 조회에 잡히지 않아요."
+    },
+    "legacyGroupPrefix": "옛 권한 그룹 {name}",
+    "expiresAt": "만료 {when}",
+    "noExpiry": "만료 없음",
+    "revoke": {
+      "dialogTitle": "권한 회수",
+      "confirmLabel": "회수",
+      "confirm": "{subject} 의 «{target}» 호출 권한을 회수할까요? 행은 지워지지 않고 회수 이력(REVOKED)으로 남고, 다음 호출부터 이 행은 허용 근거가 되지 않아요. 같은 도구에 다른 축(사람 또는 그룹)의 유효한 권한이 남아 있으면 그 경로로는 계속 호출돼요 — 그 축도 함께 확인해 주세요.",
+      "busy": "회수 중…",
+      "failed": "권한 회수에 실패했어요.",
+      "legacyBlocked": "옛 행은 회수할 수 없어요 — 서버가 이 행의 키를 다시 만들 수 없고, 이미 판정에 참여하지 않아요."
+    }
+  },
+  "agentTools": {
+    "candidate": {
+      "assetNotFound": "MCP 자산을 찾을 수 없어요.",
+      "assetNotApproved": "MCP 승인이 먼저 필요해요.",
+      "gatewayNotConnected": "MCP Gateway 연결이 먼저 필요해요.",
+      "listMissing": "의존성 자산을 복구한 뒤 다시 확인해 주세요.",
+      "listUnknownReasonFallback": "미확인",
+      "listUnknown": "Operation sensitivity를 관측하지 못했어요. 이유: {reason}",
+      "listEmpty": "나열할 operation이 없어요.",
+      "notApproved": "미승인",
+      "notConnected": "미연결"
+    },
+    "justification": {
+      "none": "사유 없음(이전 등록)"
+    },
+    "bindingError": {
+      "fallback": "Tool binding 상태를 저장하지 못했어요.",
+      "missingServerReason": "서버가 사유를 주지 않았어요."
+    },
+    "deployOutcome": {
+      "deployedActive": "Policy가 ACTIVE 상태로 배포됐어요.",
+      "deployInProgress": "Policy 배포가 진행 중이에요. 잠시 뒤 다시 확인해 주세요.",
+      "deployFailed": "Policy 배포에 실패했어요. validation findings를 확인하세요.",
+      "skippedNoIdentity": "Agent identity가 없어 배포를 건너뛰었어요.",
+      "skippedNoToolAccess": "승인된 tool access가 없어 policy를 만들지 않았어요.",
+      "skippedNoDeployer": "M2 Policy Engine이 설정되지 않아 compile 결과를 PENDING으로 남겼어요.",
+      "skippedPerAgentDeprecated": "agent별 Cedar 정책은 폐기됐어요 (ADR-0093) — 설정 누락이 아니라 설계상 만들지 않아요. 도구 인가는 원장의 agent 도구 승인과 사람·그룹 도구 권한이 정해요.",
+      "unknown": "이 배포 결과({outcome})에 대한 설명이 아직 화면에 없어요. 서버 응답을 확인해 주세요."
+    },
+    "queue": {
+      "title": "Tool binding 승인 큐",
+      "description": "Agent별 MCP operation 허용 요청을 검토해 승인하거나 반려해요.",
+      "loading": "승인 요청 불러오는 중",
+      "loadError": "Tool binding 승인 요청을 불러오지 못했어요.",
+      "emptyTitle": "검토할 tool binding 요청이 없어요.",
+      "emptyDescription": "REQUESTED 상태의 Agent별 tool 허용 요청이 여기에 표시돼요.",
+      "policyOk": "Tool binding 승인과 policy 배포가 완료됐어요.",
+      "policyCheck": "Tool binding은 승인됐지만 policy 배포 결과를 확인해야 해요.",
+      "requesterPrefix": "요청자 {who}",
+      "justificationLabel": "신청 사유",
+      "actionFailed": "승인 요청을 처리하지 못했어요.",
+      "limitNote": "처음 {limit}개 Agent의 요청을 조회했어요."
+    },
+    "confirm": {
+      "approveTitle": "Tool binding을 승인할까요?",
+      "approveDescription": "신청 사유: {justification}",
+      "approveLabel": "승인"
+    },
+    "action": {
+      "approve": "승인",
+      "reject": "반려",
+      "revoke": "회수",
+      "allow": "허용",
+      "processing": "처리 중…"
+    },
+    "matrix": {
+      "title": "Agent × Tool",
+      "description": "Agent별 MCP operation binding을 관리해요. 새 허용 요청은 관리자 승인 후 policy에 반영돼요.",
+      "agentsLoading": "Agent 목록 불러오는 중",
+      "agentsLoadError": "Agent 목록을 불러오지 못했어요.",
+      "noAgentsTitle": "관리할 Agent가 없어요.",
+      "noAgentsDescription": "승인된 Agent가 카탈로그에 등록되면 여기에서 tool 권한을 관리할 수 있어요.",
+      "agentFieldLabel": "Agent",
+      "agentOption": "{name} (v{version})",
+      "limitNote": "처음 {limit}개 Agent를 표시하고 있어요.",
+      "deployFailed": "Policy를 배포하지 못했어요."
+    },
+    "identity": {
+      "title": "IAM 신원",
+      "description": "Gateway 호출과 Cedar policy principal에 사용되는 읽기 전용 신원이에요.",
+      "loading": "IAM 신원 불러오는 중",
+      "notIssuedTitle": "IAM 신원 미발급",
+      "notIssuedDescription": "Agent 배포 또는 외부 IAM role enroll 완료 후 생성돼요.",
+      "loadError": "IAM 신원을 불러오지 못했어요.",
+      "typeLabel": "신원 유형",
+      "typeManaged": "관리형 Runtime role",
+      "typeExternal": "외부 IAM role",
+      "workloadIdentity": "Workload identity",
+      "runtimeRoleArn": "Runtime role ARN",
+      "externalSourceRoleArn": "외부 source role ARN",
+      "gatewayRoleArn": "Gateway role ARN",
+      "cedarPrincipal": "Cedar principal",
+      "verifiedAt": "검증 시각",
+      "unset": "미지정"
+    },
+    "perAgentDeprecated": {
+      "title": "agent별 Cedar 정책은 폐기됐어요 (ADR-0093)",
+      "defaultReason": "agent 하나당 Cedar 정책 한 장을 만드는 경로가 없어졌어요. 공유 정책은 Gateway 인프라로 provisioning 해요.",
+      "body": "도구 인가는 두 층이에요 — <b>agent 의 도구 승인</b>과 <b>사람·그룹의 도구 권한</b>. 아래 Tool binding 에서 바꿔요. 여기서 보이는 배포 원장은 폐기 전 기록이라 <b>읽기 전용</b>이고, 어긋남 관측은 더 하지 않아요."
+    },
+    "reconciliation": {
+      "loading": "Policy reconciliation 불러오는 중",
+      "loadError": "Policy reconciliation을 불러오지 못했어요.",
+      "notDeployed": "미배포",
+      "needsCheck": "확인 필요",
+      "inSync": "in sync",
+      "drift": "drift",
+      "noToolAccess": "no tool access",
+      "revision": "revision {revision}",
+      "revisionLag": "revision lag {lag}",
+      "deployedAt": "배포 시각 {when}",
+      "notActiveYet": "Policy가 아직 ACTIVE로 확인되지 않았어요.",
+      "noRevision": "아직 배포된 policy revision이 없어요."
+    },
+    "cedar": {
+      "heading": "Cedar policy",
+      "headingDeprecated": "Cedar policy (폐기 · 읽기 전용)",
+      "deprecatedNote": "이 아래는 폐기 전에 남은 배포 기록이에요 — 되돌림·감사용으로만 봐요. 도구 인가는 <link>Tool binding</link>에서 바꿔요. 오른쪽 버튼은 <b>새 정책을 만들지 않아요</b> — 눌러도 「설계상 만들지 않아요」라는 결과만 돌아와요.",
+      "activeNote": "Policy는 <link>Tool binding</link>에서 관리하며 Cedar 문서는 읽기 전용이에요.",
+      "deploying": "배포 중…",
+      "redeploy": "재배포",
+      "sync": "동기화",
+      "noPolicyDeprecated": "이 agent 에는 폐기 전 배포 기록이 없어요. agent별 Cedar 정책은 앞으로도 만들지 않아요.",
+      "noPolicy": "아직 배포된 정책 없음",
+      "findings": "Validation findings"
+    },
+    "bindingSection": {
+      "title": "Tool binding",
+      "description": "Agent가 선언한 MCP operation을 검토해 허용하거나 회수해요.",
+      "loading": "Tool binding 불러오는 중",
+      "loadError": "Tool binding을 불러오지 못했어요.",
+      "emptyTitle": "이 Agent에 선언된 MCP 의존성이 없어요.",
+      "emptyDescription": "Agent의 의존성 정책에 MCP 자산을 선언하면 operation이 자동으로 표시돼요."
+    },
+    "permissionGroup": {
+      "fieldLabel": "권한 그룹",
+      "fieldHint": "기록용 · 도구 인가 판정에 쓰이지 않아요",
+      "current": "현재 {group}",
+      "justificationLabel": "사유",
+      "justificationHint": "ReadWrite·FullAccess는 사유 필수",
+      "justificationPlaceholder": "상향 권한이 필요한 이유를 적어 주세요.",
+      "note": "Cedar 는 도구 이름만 열거해요. 누가 부를 수 있는지는 원장의 <b>agent 도구 승인</b>과 <b>사람·그룹 도구 권한</b> 행이 정하고, 권한 그룹은 그 판정에 들어가지 않아요. 이 값은 기록으로만 남아요 (ADR-0093 · ADR-0099).",
+      "save": "권한 그룹 저장",
+      "saving": "저장 중…",
+      "saveFailed": "권한 그룹을 저장하지 못했어요.",
+      "savedOk": "권한 그룹을 저장하고 policy를 다시 컴파일했어요.",
+      "savedWithOutcome": "권한 그룹은 저장됐지만 {outcome}",
+      "labels": {
+        "ReadOnly": "ReadOnly · 읽기 전용",
+        "ReadCreate": "ReadCreate · 읽기+생성",
+        "ReadWrite": "ReadWrite · 읽기+쓰기",
+        "FullAccess": "FullAccess · 전체 권한"
+      }
+    },
+    "bindingState": {
+      "NONE": "미설정",
+      "REQUESTED": "요청됨",
+      "APPROVED": "승인됨",
+      "REJECTED": "반려됨"
+    },
+    "row": {
+      "revokeRequested": "회수 요청",
+      "proposedByRequester": "신청자가 제안한 operation이에요. 승인 여부를 검토해 주세요.",
+      "justificationLabel": "신청 사유",
+      "justificationFieldLabel": "신청 사유",
+      "justificationPlaceholder": "이 operation 권한이 필요한 이유를 적어 주세요."
+    },
+    "invoke": {
+      "title": "호출 자격",
+      "description": "추가 사용자와 그룹을 allowlist로 관리해요.",
+      "loading": "호출 자격 불러오는 중",
+      "loadError": "호출 자격을 불러오지 못했어요.",
+      "userFieldLabel": "추가 사용자",
+      "userFieldHint": "이름 또는 email 검색",
+      "searchEmpty": "이름 또는 email을 입력해 주세요.",
+      "searchNoResults": "검색 결과가 없어요.",
+      "searchFailed": "사용자를 검색하지 못했어요.",
+      "searching": "검색 중",
+      "search": "검색",
+      "add": "추가",
+      "userLoading": "사용자 정보 불러오는 중",
+      "userUnknown": "확인할 수 없는 사용자",
+      "emptyPrincipals": "추가로 허용된 사용자가 없어요.",
+      "groupsLabel": "허용 그룹",
+      "emptyGroups": "추가로 허용된 그룹이 없어요.",
+      "save": "호출 자격 저장",
+      "saving": "저장 중…",
+      "saveFailed": "호출 자격을 저장하지 못했어요.",
+      "defaultEffect": "default effect {effect}",
+      "removeChip": "{label} 제거",
+      "remove": "제거"
+    },
+    "scopeNotice": {
+      "title": "이 화면은 ④ agent tool binding만 다뤄요.",
+      "body": "여기서 승인해도 사람이 실제로 호출할 수 있다는 뜻은 아니에요. 호출자의 사람·그룹 권한은 별도 ⑦ grant이고, 이 화면에서는 그 상태를 확인하지 않아요.",
+      "followUp": "⑦은 «도구 인가 승인»에서 같은 신청 행을 펼쳐 확인해 주세요.",
+      "linkLabel": "도구 인가 승인에서 ⑦ 확인"
+    }
+  },
+  "assetPolicies": {
+    "heading": {
+      "title": "자산 권한 정책 (인가 미사용 · 읽기 전용)",
+      "description": "예전에 정의한 operation 별 capability 요구사항을 조회해요. 이 값은 도구 인가 판정에 쓰이지 않아요."
+    },
+    "deprecated": {
+      "title": "이 층은 폐기됐어요 — 읽기 전용이에요 (ADR-0099)",
+      "body1": "capability 라벨은 호출 인가 판정에서 빠졌어요. 여기 값을 바꿔도 어떤 도구도 열리거나 막히지 않아서, 편집·승인 액션을 없앴어요. 남은 행은 기존 레코드 조회와 되돌림을 위한 기록이에요.",
+      "body2": "도구 인가는 두 층이에요 — <b>agent 의 도구 승인</b>과 <b>사람·그룹의 도구 권한</b>. 내 도구 권한이 막혔다면 Agora 관리자에게 그 두 층을 확인해 달라고 요청해 주세요."
+    },
+    "assetIdRequired": "자산 ID를 입력해 주세요.",
+    "assetIdLabel": "자산 ID",
+    "assetIdPlaceholder": "자산 record ID",
+    "submit": "정책 조회",
+    "pickAsset": {
+      "title": "조회할 자산을 선택해 주세요.",
+      "description": "자산 record ID를 입력하면 예전에 정의한 operation별 권한 정책을 볼 수 있어요."
+    },
+    "loading": "자산 정책 불러오는 중",
+    "loadError": "자산 정책을 불러오지 못했어요. 자산 ID를 확인해 주세요.",
+    "selectedAsset": "조회 자산",
+    "empty": {
+      "title": "정의된 자산 정책이 없어요.",
+      "description": "이 층은 폐기됐으니 새로 만들 필요가 없어요."
+    }
+  },
+  "myAccess": {
+    "title": "내 접근 권한",
+    "description": "Agent와 MCP가 호출 시 승계하는 내 업무 시스템 권한을 확인해요.",
+    "grantsTitle": "부여된 권한",
+    "grantsNote": "권한 변경과 회수는 다음 호출부터 즉시 적용됩니다.",
+    "loading": "내 권한 불러오는 중",
+    "loadError": "내 권한을 불러오지 못했어요.",
+    "emptyTitle": "부여된 접근 권한이 없어요.",
+    "emptyDescription": "업무 시스템 권한이 필요하면 Agora 관리자에게 요청하세요.",
+    "noExpiry": "만료 없음"
+  },
+  "user": {
+    "unnamed": "이름 없는 사용자"
+  },
+  "agentCalls": {
+    "tabsLabel": "인가 대상",
+    "mcpTab": "MCP 도구",
+    "agentTab": "Agent 간 호출",
+    "title": "Agent 간 호출 승인",
+    "description": "Agent 간 호출 신청을 검색하고 승인 대기 요청을 처리해요.",
+    "requestedAt": "신청일",
+    "requestedAtUnknown": "신청일 미확인",
+    "callerUnknown": "호출 Agent 이름 미확인",
+    "emptySearch": "검색 조건과 일치하는 호출 신청이 없어요.",
+    "datesUnknown": "기존 신청 {count}건은 신청일이 기록되지 않아 일자 검색에서 제외됐어요.",
+    "pendingScope": "검색 대상: 승인 대기 요청",
+    "manageCalls": "승인 완료·회수된 Agent 호출 관리",
+    "emptyPending": "검색 조건과 일치하는 승인 대기 요청이 없어요.",
+    "search": "호출 Agent 검색",
+    "searchPlaceholder": "Agent 이름으로 검색",
+    "caller": "호출 Agent",
+    "chooseCaller": "호출하는 Agent를 선택하세요",
+    "refreshAgents": "Agent 목록 새로고침",
+    "submit": "검색",
+    "reset": "검색 초기화",
+    "resultsFor": "{name} 호출 관계",
+    "total": "총 {count}건",
+    "target": "대상 Agent",
+    "actions": "관리",
+    "pagination": "Agent 호출 관계 페이지",
+    "previous": "이전",
+    "next": "다음",
+    "page": "{page} / {pages} 페이지",
+    "loading": "확인 중…",
+    "catalogFailed": "Agent 목록을 확인하지 못했어요. 새로고침한 뒤 다시 시도해 주세요.",
+    "noAgents": "입력한 이름과 일치하는 호출 Agent가 없어요.",
+    "callerMissing": "선택한 Agent가 현재 목록에 없어요. 목록을 새로고침하거나 다른 Agent를 선택해 주세요.",
+    "selectHint": "호출 Agent를 선택한 뒤 검색을 눌러 주세요.",
+    "requesterUnknown": "신청자 이름 확인 불가",
+    "statusFilter": "승인 상태",
+    "refresh": "승인 상태 새로고침",
+    "loadFailed": "호출 관계를 확인하지 못했어요. 승인 상태를 새로고침해 주세요.",
+    "targetUnknown": "대상 이름 확인 불가",
+    "targetMissing": "대상 Agent를 현재 카탈로그에서 확인하지 못해 새 승인을 할 수 없어요.",
+    "requester": "신청자",
+    "humanAccess": "대상 Agent의 사용자 호출 자격 관리",
+    "details": "식별 정보",
+    "targetId": "대상 Agent ID",
+    "revision": "승인 대상 실행 리비전",
+    "approveTitle": "Agent 호출 승인",
+    "approveDescription": "{caller} → {target} 호출을 표시된 실행 리비전에 대해 승인해요. 사용자의 호출 자격이나 MCP 권한은 추가하지 않아요.",
+    "approvedNotice": "{name} 호출 승인 상태를 다시 조회해 승인됨을 확인했어요.",
+    "forbidden": "승인 권한을 확인하지 못했어요. 관리자 계정과 현재 상태를 확인해 주세요.",
+    "conflict": "다른 변경 또는 배포 상태 때문에 적용하지 못했어요. 승인 상태를 새로고침한 뒤 대상 실행 리비전을 확인해 주세요.",
+    "decisionUnobserved": "변경 후 승인 상태를 확인하지 못했어요. 다시 변경하기 전에 승인 상태를 새로고침해 주세요."
+  },
+  "agentAccess": {
+    "title": "Agent 호출 주체",
+    "description": "Agent를 선택하고 호출할 사용자·그룹을 관리해요.",
+    "agentsLoading": "Agent 목록 불러오는 중",
+    "agentsLoadError": "Agent 목록을 불러오지 못했어요.",
+    "noAgentsTitle": "Agent 가 없어요.",
+    "noAgentsDescription": "먼저 Agent 를 등록하면 여기서 호출 자격을 관리할 수 있어요.",
+    "agentSearchLabel": "Agent 검색",
+    "agentSearchHint": "이름·설명·소유자로 검색",
+    "agentSearchPlaceholder": "Agent 이름 또는 소유자",
+    "agentSearchNoResults": "검색 결과가 없어요.",
+    "agentSearchNoResultsHint": "검색어를 지우면 전체 Agent 를 볼 수 있어요.",
+    "agentFieldLabel": "Agent 선택",
+    "agentOption": "{name} · v{version}",
+    "limitNote": "최근 {limit}개 Agent 만 보여줘요.",
+    "loading": "호출 자격 불러오는 중",
+    "loadError": "호출 자격을 불러오지 못했어요.",
+    "ownerLabel": "소유자",
+    "ownerEmailLabel": "email",
+    "ownerUnknown": "소유자 미상",
+    "ownerFixed": "소유자 · 회수 불가",
+    "tab": {
+      "users": "사용자",
+      "groups": "그룹"
+    },
+    "groupPlatformOnlyNote": "현재 user/admin 플랫폼 그룹의 구성원에게 적용해요.",
+    "list": {
+      "usersTitle": "호출 허용 사용자",
+      "groupsTitle": "호출 허용 그룹",
+      "emptyTitle": "표시할 항목이 없어요.",
+      "emptyDescription": "추가 허용에서 사용자나 그룹을 더할 수 있어요.",
+      "title": "등록 호출 주체 목록"
+    },
+    "listSearchLabel": "목록 검색",
+    "listSearchUsersPlaceholder": "이름 또는 email 검색",
+    "listSearchGroupsPlaceholder": "그룹명 검색",
+    "totalCount": "총 {count}건",
+    "row": {
+      "owner": "소유자",
+      "user": "사용자",
+      "group": "그룹"
+    },
+    "revoke": "회수",
+    "cancel": "취소",
+    "revokeConfirmTitle": "권한을 회수 하시겠습니까?",
+    "revokeConfirmTarget": "회수 대상: {target}",
+    "revoked": "선택한 추가 허용을 회수했어요. 소유자·다른 그룹 허용은 유지돼요.",
+    "revokedButGroupRemains": "직접 허용은 회수했지만 그룹({groups}) 소속으로 호출 자격이 유지돼요.",
+    "revokeUnreflected": "회수가 아직 반영되지 않았어요. 목록을 다시 확인해 주세요.",
+    "saveFailed": "저장에 실패했어요.",
+    "added": "추가했어요.",
+    "addUnreflected": "추가가 아직 반영되지 않았어요. 선택은 유지돼요.",
+    "prevPage": "이전",
+    "nextPage": "다음",
+    "pageIndicator": "{page} / {pageCount}",
+    "userLoading": "사용자 정보 불러오는 중",
+    "userUnknown": "확인할 수 없는 사용자",
+    "removeChip": "{label} 제거",
+    "add": {
+      "usersTitle": "사용자 추가 허용",
+      "usersDescription": "이름 또는 email 로 검색해 여러 명을 함께 추가해요.",
+      "groupsTitle": "그룹 추가 허용",
+      "groupsDescription": "현재 user/admin 플랫폼 그룹의 구성원에게 적용해요.",
+      "userSearchLabel": "사용자 검색",
+      "searchEmpty": "이름 또는 email 을 입력해 주세요.",
+      "searchNoResults": "검색 결과가 없어요.",
+      "searchFailed": "사용자를 검색하지 못했어요.",
+      "searching": "검색 중",
+      "search": "검색",
+      "resultsLabel": "검색 결과",
+      "ownerAlready": "소유자",
+      "alreadyAllowed": "이미 허용됨",
+      "submit": "추가",
+      "saving": "저장 중…",
+      "removeChip": "제거",
+      "submitCount": "선택 {count}건 부여"
+    },
+    "retry": "다시 확인",
+    "retryDirectory": "사용자 정보 다시 확인",
+    "directoryFailed": "사용자 정보를 확인하지 못했어요. 이름·그룹 경로는 미확인 상태예요.",
+    "saveUnknown": "저장 결과를 확인하지 못했어요. 다시 확인할 때까지 추가·회수를 할 수 없어요.",
+    "reloaded": "현재 등록 항목을 다시 확인했어요.",
+    "linkedAgentMissing": "링크의 Agent를 찾지 못했어요. 목록에서 Agent를 선택해 주세요.",
+    "listSearchPlaceholder": "등록된 사용자·그룹 이름 또는 이메일",
+    "source": {
+      "owner": "소유자 기본 허용",
+      "direct": "직접 허용",
+      "group": "그룹 허용 · 소속 구성원 전체",
+      "inherited": "그룹 허용: {groups}"
+    },
+    "members": {
+      "open": "구성원·허용 경로",
+      "title": "그룹 구성원 · {group}",
+      "unobserved": "그룹 구성원과 허용 경로를 확인하지 못했어요.",
+      "directAndGroup": "직접 허용 · 그룹 허용",
+      "empty": "조회된 그룹 구성원이 없어요.",
+      "manageUsers": "사용자 관리"
+    }
+  },
+  "departments": {
+    "historical": "과거 그룹 권한 기록",
+    "unknown": "그룹 정보 확인 불가",
+    "hint": "관리되는 부서의 현재 구성원에게 적용해요. user/admin은 플랫폼 역할이에요.",
+    "loadError": "부서 목록을 확인하지 못했어요. 새로고침 후 다시 시도해 주세요.",
+    "loading": "부서를 불러오고 있어요",
+    "members": "구성원 보기",
+    "membersTitle": "{group} 구성원",
+    "membersUnknown": "현재 구성원을 확인하지 못했어요.",
+    "membersEmpty": "현재 구성원이 없어요.",
+    "unnamedUser": "이름 미확인 사용자"
+  }
+}

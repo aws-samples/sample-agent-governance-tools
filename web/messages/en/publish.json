@@ -1,0 +1,217 @@
+{
+  "page": {
+    "backToCatalog": "← Catalog",
+    "title": "Publish"
+  },
+  "progress": {
+    "navLabel": "Registration progress: step {current} of {total}",
+    "heading": "Registration progress",
+    "counter": "Step {current} of {total}"
+  },
+  "action": {
+    "previous": "Back",
+    "next": "Next",
+    "connecting": "Connecting...",
+    "close": "Close"
+  },
+  "badge": {
+    "required": "Required"
+  },
+  "notice": {
+    "skippedNonText": "These non-text files were excluded (only text upload is supported for now):"
+  },
+  "path": {
+    "emptyName": "The file name is empty.",
+    "leadingSlash": "A file path cannot start with '/'.",
+    "parentTraversal": "A file path cannot contain '..'.",
+    "backslash": "A file path cannot contain a backslash (\\)."
+  },
+  "choice": {
+    "skill": {
+      "label": "Skill",
+      "badge": "Source upload",
+      "desc": "A markdown-based agent skill. Upload the source files including SKILL.md."
+    },
+    "mcpConnect": {
+      "label": "MCP (connected)",
+      "badge": "Gateway connection",
+      "desc": "Register the endpoint of an MCP server you already host. After the connect test it is attached to the Gateway and listed in the catalog."
+    },
+    "mcpDeploy": {
+      "label": "MCP (deployed)",
+      "badge": "Lambda · Gateway",
+      "desc": "Upload a local MCP source folder. After approval it is built into a Lambda tool provider, attached to the Gateway, and issued an endpoint."
+    },
+    "agentDomain": {
+      "label": "Agent (domain connection)",
+      "badge": "A2A · domain",
+      "desc": "Connect the domain of an A2A agent that is already running. It is listed once the connect test confirms the agent-card."
+    },
+    "agentDeploy": {
+      "label": "Agent (deployed)",
+      "badge": "AgentCore Runtime",
+      "desc": "Upload the A2A agent source. After approval it is hosted on AgentCore Runtime and issued an invoke URL."
+    }
+  },
+  "stepOne": {
+    "intro": "Choose the asset type and the registration method."
+  },
+  "source": {
+    "skill": {
+      "intro": "Select the whole Skill folder.",
+      "hint": "<mono>SKILL.md</mono> must be at the folder root. Metadata is filled in from SKILL.md automatically.",
+      "pickFolder": "📁 Select Skill folder"
+    },
+    "editor": {
+      "intro": "Write the source files you want to upload.",
+      "hint": "<mono>{file}</mono> is required. You cannot continue while it is empty.",
+      "pathPlaceholder": "File path (e.g. SKILL.md, src/index.ts)",
+      "removeAriaLabel": "Delete file",
+      "remove": "Delete",
+      "requiredContentPlaceholder": "Write the contents of {file}...",
+      "contentPlaceholder": "File contents (text)",
+      "addFile": "+ Add file",
+      "loadFiles": "Load files (text)"
+    }
+  },
+  "mcpConnect": {
+    "intro": "Enter the endpoint of an MCP server you already host. It is listed in the catalog once the connect test passes.",
+    "endpointLabel": "MCP endpoint URL",
+    "success": "✅ Connected — tools: {count}"
+  },
+  "mcpDeploy": {
+    "intro": "Select the whole MCP source folder you want to deploy.",
+    "hint": "In the next step you confirm the name and metadata. Once you start the deployment it is deployed to the Runtime after approval and issued a Gateway endpoint.",
+    "pickFolder": "📁 Select MCP source folder"
+  },
+  "agentDeploy": {
+    "intro": "Select the whole agent source folder you want to deploy.",
+    "hint": "<mono>agent-card.json</mono> is required at the folder root. In the next step you confirm the name and metadata. Once you start the deployment it is deployed to AgentCore Runtime after approval and issued an A2A invoke URL.",
+    "pickFolder": "📁 Select agent source folder",
+    "missingCard": "agent-card.json is missing. Include it at the folder root."
+  },
+  "agentJson": {
+    "intro": "Upload the <mono>agent-card.json</mono> of the A2A agent.",
+    "hint": "Paste the card or load it from a file and the name and description are filled in automatically.",
+    "loadFile": "Load file",
+    "placeholder": "Paste the contents of agent-card.json, or load a file. Example: {example}",
+    "invalid": "This is not valid JSON, or name is missing.",
+    "valid": "✅ Valid agent-card."
+  },
+  "agentDomain": {
+    "intro": "Connect the domain of an A2A agent that is already running.",
+    "hint": "It is listed once the connect test confirms the agent-card.",
+    "sectionLabel": "Domain connection",
+    "placeholder": "https://agent.example.com (or an agent-card.json URL)",
+    "wellKnown": "Give only the domain and <mono>/.well-known/agent-card.json</mono> is found automatically.",
+    "success": "✅ Connected — {name} · v{version} · A2A {protocol}",
+    "skillCount": "{count, plural, =1 {1 skill} other {# skills}}",
+    "authRequired": "🔒 This agent requires authentication: {schemes}"
+  },
+  "metadata": {
+    "intro": "Enter the metadata and publish.",
+    "basicHeading": "Basic information",
+    "nameLabel": "Name *",
+    "autofilledFromSkill": "Filled in from SKILL.md. Edit it if you need to.",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Briefly describe what this asset does.",
+    "changelogLabel": "Key changes",
+    "changelogLabelSkill": "Key changes (this version)",
+    "changelogPlaceholder": "Summarize what changed in this version. (Shown in the version history on the detail screen.)",
+    "versionLabel": "Version",
+    "versionLabelRequired": "Version *",
+    "versionAriaLabel": "Enter the Skill version manually",
+    "versionHint": "semver format · the same version cannot be overwritten.",
+    "ownersHeading": "Contacts",
+    "ownerTeamLabel": "Owning team",
+    "primaryContactLabel": "Primary contact (registrant)",
+    "primaryContactUnknown": "Could not read the email of the signed-in account",
+    "primaryContactAuto": "Filled in from the registrant's account. Change it under contact information on the asset detail screen.",
+    "primaryContactMissing": "This account has no email — an admin must fill in the contact before approval.",
+    "classificationHeading": "Classification",
+    "categoryLabel": "Category",
+    "categoryNone": "Not selected",
+    "tagsLabel": "Tags (comma separated)",
+    "submitNextPreparing": "Preparing the next step...",
+    "submitNext": "Next",
+    "submitPublishing": "Publishing...",
+    "submitPublish": "Publish"
+  },
+  "deployTools": {
+    "intro": "Choose the tools to expose on the Gateway.",
+    "approvalHint": "After the deployment finishes, approve these tools under <b>Admin console › Tool authorization</b>. Calls are denied until they are approved.",
+    "loading": "Looking for tools in the source…",
+    "previewFailed": "{error} (You can still deploy even if the tool preview fails.)",
+    "noTools": "No tools were found in the source. Check that the <mono>@mcp.tool</mono> decorator is present. The deployment itself still proceeds.",
+    "submitting": "Requesting deployment…",
+    "submit": "Request deployment",
+    "selectedCount": "{selected}/{total} selected"
+  },
+  "agentGuide": {
+    "button": "Agent format guide for Agora MCP integration",
+    "title": "Agent format guide for Agora MCP integration",
+    "description": "For an agent to call an MCP registered in the catalog, its source must follow the format below.",
+    "rule1": "<b>Rule ①</b> <mono>agora-policy.json</mono> must be <mono>version: 2</mono>, and each MCP's <mono>name</mono> must be <b>exactly the same</b> as the MCP name registered in the catalog. At deploy time Agora uses that name to find the latest approved MCP and attach its Gateway endpoint. List the operations you use in the <mono>operations</mono> array.",
+    "rule2": "<b>Rule ②</b> Do not hard-code the MCP endpoint or its authentication — inject them through <mono>.env</mono>. Copy <mono>.env.example</mono> to <mono>.env</mono> and fill in the values; the agent loads them at startup (<mono>agent/__init__.py</mono>), and at deploy time Agora injects the same values as env.",
+    "tableWhere": "Location",
+    "tableWhat": "What it holds",
+    "rows": {
+      "policy": "<mono>version: 2</mono>, <mono>mcpAssets[].name</mono> = the catalog MCP name (must match), <mono>operations[]</mono> = the operation IDs you use, <mono>endpoint</mono> = the Gateway address",
+      "card": "One entry per MCP in <mono>skills[]</mono>: <mono>id</mono>=<mono>name</mono>=the MCP name, <mono>tags:[\"mcp\"]</mono>",
+      "envWhere": ".env  (copy of .env.example)",
+      "env": "<mono>AGORA_MCP_ASSETS</mono> (MCP endpoint binding) · <mono>COGNITO_*</mono> (local token). The agent loads them at startup; on deploy Agora injects them.",
+      "code": "Reads the env above to connect to and verify the MCP (not hard-coded)"
+    },
+    "nameMatch": "The name must be <b>identical</b> in the policy, the card, and the catalog for deployment and verification to pass. If it differs, it fails with \"the tools were not attached\".",
+    "initializr": "An agent created with Initializr is generated in this format automatically."
+  },
+  "excludedSecrets": {
+    "body": "<b>This file was not uploaded because it contains credentials.</b> The <mono>.env</mono> downloaded from Agent Initializr holds dev credentials valid for 7 days, so registering it would leave them in plain text in the source store.",
+    "hint": "<mono>.env.example</mono> has no values, so it is uploaded as is. For local runs, keep using the <mono>.env</mono> you received."
+  },
+  "toast": {
+    "published": {
+      "title": "Your registration request was received.",
+      "body": "You can follow the review progress on this screen (My requests)."
+    },
+    "mcpConnected": {
+      "title": "Connected to the MCP.",
+      "body": "{name} · found {count, plural, =1 {1 tool} other {# tools}}."
+    },
+    "mcpConnectFailed": "Could not connect to the MCP endpoint.",
+    "endpointRejected": "This endpoint cannot be registered.",
+    "agentConnected": "Connected to the agent domain.",
+    "agentConnectFailed": "Could not connect to the agent domain.",
+    "deployQueued": {
+      "title": "Your deployment request was received.",
+      "body": "The build and deployment take a few minutes. You can follow the progress under My requests."
+    },
+    "deployStartFailed": "Could not start the deployment.",
+    "publishFailed": "Could not register."
+  },
+  "error": {
+    "recordId": "(record ID: {id})",
+    "duplicateVersion": "This version already exists (versions are immutable, so it cannot be overwritten). Raise the version, or leave the version field empty to have the next version assigned automatically.",
+    "serverDetail": "(server: {message})",
+    "invalidInput": "Check your input: {message}",
+    "notFound": "The target was not found (404): {message}",
+    "publishFailed": "Publishing failed ({status}): {message}",
+    "unknown": "An unknown error occurred.",
+    "previewFailed": "Could not load the tool preview.",
+    "nameRequired": "Enter a name.",
+    "versionSemver": "The version must be in semver format (e.g. 1.0.0).",
+    "filePath": "File \"{path}\": {reason}",
+    "unnamedFile": "(no name)",
+    "requiredFileEmpty": "The required file {file} is empty. Fill in its contents.",
+    "domainNotConnected": "Connect the domain (the connect test is required).",
+    "agentCardInvalid": "agent-card.json is not valid JSON, or name is missing.",
+    "mcpFolderRequired": "Select the MCP source folder to deploy.",
+    "agentFolderRequired": "Select the agent source folder to deploy.",
+    "agentCardRequired": "agent-card.json must be at the folder root.",
+    "endpointRequired": "Enter the MCP endpoint URL.",
+    "endpointScheme": {
+      "http": "The endpoint must use `https://` — the AgentCore Gateway only accepts https for an MCP server target. Use a TLS-published address. (A local MCP can't be registered in connect mode — use deploy mode.)",
+      "notUrl": "The endpoint must be a URL starting with `https://`."
+    }
+  }
+}

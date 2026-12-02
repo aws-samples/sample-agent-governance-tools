@@ -1,0 +1,134 @@
+{
+  "page": {
+    "title": "User management",
+    "subtitle": "Manage Cognito users and platform groups."
+  },
+  "action": {
+    "bulkUpload": "Upload CSV",
+    "invite": "Invite user",
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "search": {
+    "label": "Search users",
+    "placeholder": "Search by email prefix",
+    "submit": "Search"
+  },
+  "filter": {
+    "groupLabel": "Group filter",
+    "allGroups": "All groups"
+  },
+  "notice": {
+    "saved": "User details saved.",
+    "invited": "Invited {email}.",
+    "bulkCommitted": "The CSV bulk upload was processed.",
+    "offboarded": "{count, plural, =1 {Disabled the account and revoked 1 grant.} other {Disabled the account and revoked # grants.}}"
+  },
+  "list": {
+    "ariaLabel": "User list",
+    "loading": "Loading users",
+    "loadError": "Could not load users.",
+    "empty": "No users match this filter."
+  },
+  "table": {
+    "select": "Select",
+    "selectUser": "Select {name}",
+    "user": "User",
+    "team": "Team",
+    "groups": "Groups",
+    "status": "Status",
+    "mfa": "MFA"
+  },
+  "mfa": {
+    "enabled": "Enabled",
+    "disabled": "Not set"
+  },
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "editor": {
+    "emptyHint": "Select a user to edit their attributes and groups.",
+    "groupRequired": "Select at least one group.",
+    "saveFailed": "Could not save the user details.",
+    "save": "Save",
+    "saving": "Saving...",
+    "disable": "Disable"
+  },
+  "field": {
+    "email": "Email",
+    "name": "Name",
+    "team": "Team",
+    "groups": "Groups"
+  },
+  "invite": {
+    "title": "Invite user",
+    "description": "Cognito emails a temporary password and sign-in instructions.",
+    "submit": "Invite",
+    "submitting": "Inviting...",
+    "groupRequired": "Select at least one group.",
+    "failed": "Could not invite the user."
+  },
+  "bulk": {
+    "title": "CSV bulk upload",
+    "description": "Use the email,name,team,groups header. groups takes the user|admin format.",
+    "fileLabel": "CSV file",
+    "validate": "Validate",
+    "processing": "Processing...",
+    "commit": "{count, plural, =1 {Register 1 passing row} other {Register # passing rows}}",
+    "validateFailed": "Could not validate the CSV.",
+    "commitFailed": "Could not complete the bulk upload.",
+    "total": "{count, plural, =1 {1 row total} other {# rows total}}",
+    "passed": "{count} passed",
+    "failed": "{count} failed",
+    "column": {
+      "line": "Line",
+      "email": "Email",
+      "result": "Result"
+    },
+    "rowRegistered": "Registered",
+    "rowPassed": "Passed"
+  },
+  "offboard": {
+    "title": "Offboard user",
+    "description": "Disables the {name} account and immediately revokes every active grant.",
+    "note": "The user can no longer sign in. The account is not deleted, so it stays available for audit and recovery.",
+    "submit": "Disable and revoke grants",
+    "submitting": "Disabling...",
+    "failed": "Could not offboard the user."
+  },
+  "grants": {
+    "loading": "Loading user grants",
+    "revokeConfirmTitle": "Revoke grant",
+    "revoke": "Revoke",
+    "revoking": "Revoking…",
+    "revokeFailed": "Could not revoke the grant.",
+    "axisHeading": "{label} · {count, plural, =1 {1 grant} other {# grants}}",
+    "axisEmpty": "No grants on this axis.",
+    "column": {
+      "status": "Status",
+      "revoke": "Revoke"
+    },
+    "nameUnknown": "Name not resolved",
+    "noTool": "None",
+    "expiresAt": "Expires {when}",
+    "noExpiry": "No expiry",
+    "subjectUnrecorded": "Subject not recorded · {label}",
+    "panelTitle": "Tool invocation grants",
+    "personAxis": "User grants",
+    "groupAxis": "Group",
+    "groupScope": "Applies to every member of this group",
+    "emptyTitle": "No grants apply to this user.",
+    "emptyDescription": "No grants were found on either the user axis or this user’s group axes. This user cannot currently call any tools. Grant access per tool under Tool callers.",
+    "unattachedTitle": "Grants not attached to any user",
+    "unattachedNotice": "Selecting a user shows their grants. Grants without a subject, or assigned to groups that no listed user belongs to, do not appear under any user. They are listed here.",
+    "unattachedNone": "The global list contains no grants without a subject or assigned to groups with no members. Every grant can be reached by selecting a user.",
+    "unattachedGroupUnknown": "No grants have an empty subject. Groups with no members could not be checked because the full user directory could not be read. This remains unverified.",
+    "orphanGroupLabel": "Grants assigned to groups with no members (not visible under any user)",
+    "loadError": "Could not load this user’s grants.",
+    "groupRevokeScope": "This grant belongs to group «{group}». Revocation affects {scope}, not just the selected user.",
+    "groupCountUnknown": "every member of the group (member count unverified)",
+    "groupCount": "every member of the group — currently {count, plural, one {# member} other {# members}}",
+    "groupRevokeDelay": "Group changes can take up to 900 seconds to affect authorization because of the delegation TTL. Calls through this grant can continue during that interval."
+  }
+}

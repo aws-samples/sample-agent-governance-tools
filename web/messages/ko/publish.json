@@ -1,0 +1,217 @@
+{
+  "page": {
+    "backToCatalog": "← 카탈로그",
+    "title": "퍼블리시"
+  },
+  "progress": {
+    "navLabel": "등록 진행: 총 {total}단계 중 {current}단계",
+    "heading": "등록 진행",
+    "counter": "{current} / {total}단계"
+  },
+  "action": {
+    "previous": "이전",
+    "next": "다음",
+    "connecting": "연결 중...",
+    "close": "닫기"
+  },
+  "badge": {
+    "required": "필수"
+  },
+  "notice": {
+    "skippedNonText": "다음 비텍스트 파일은 제외됐어요(현재 텍스트 업로드만 지원):"
+  },
+  "path": {
+    "emptyName": "파일 이름이 비어 있어요.",
+    "leadingSlash": "파일 경로는 '/' 로 시작할 수 없어요.",
+    "parentTraversal": "파일 경로에 '..' 는 쓸 수 없어요.",
+    "backslash": "파일 경로에 역슬래시(\\)는 쓸 수 없어요."
+  },
+  "choice": {
+    "skill": {
+      "label": "Skill",
+      "badge": "소스 업로드",
+      "desc": "마크다운 기반 에이전트 스킬이에요. SKILL.md 를 포함한 소스 파일을 업로드해요."
+    },
+    "mcpConnect": {
+      "label": "MCP (연결형)",
+      "badge": "Gateway 연결",
+      "desc": "이미 호스팅 중인 MCP 서버의 endpoint 를 등록해요. connect 테스트 후 Gateway에 연결하고, 카탈로그에 등재돼요."
+    },
+    "mcpDeploy": {
+      "label": "MCP (배포형)",
+      "badge": "Lambda · Gateway",
+      "desc": "로컬 MCP 소스 폴더를 올리면 승인 후 Lambda tool-provider로 빌드해 Gateway에 연결하고 endpoint를 발급해요."
+    },
+    "agentDomain": {
+      "label": "Agent (도메인 연결)",
+      "badge": "A2A · 도메인",
+      "desc": "이미 떠 있는 A2A 에이전트의 도메인을 연결해요. connect 테스트로 agent-card를 확인한 뒤 등재돼요."
+    },
+    "agentDeploy": {
+      "label": "Agent (배포형)",
+      "badge": "AgentCore Runtime",
+      "desc": "A2A 에이전트 소스를 업로드하면 승인 후 AgentCore Runtime에 호스팅하고 invoke URL을 발급해요."
+    }
+  },
+  "stepOne": {
+    "intro": "등록할 자산의 타입과 방식을 골라 주세요."
+  },
+  "source": {
+    "skill": {
+      "intro": "Skill 폴더를 통째로 선택해 주세요.",
+      "hint": "<mono>SKILL.md</mono> 가 폴더 root 에 있어야 해요. 메타데이터는 SKILL.md 에서 자동으로 채워져요.",
+      "pickFolder": "📁 Skill 폴더 선택"
+    },
+    "editor": {
+      "intro": "업로드할 소스 파일을 작성해 주세요.",
+      "hint": "<mono>{file}</mono> 파일은 필수예요. 비워두면 다음으로 넘어갈 수 없어요.",
+      "pathPlaceholder": "파일 경로 (예: SKILL.md, src/index.ts)",
+      "removeAriaLabel": "파일 삭제",
+      "remove": "삭제",
+      "requiredContentPlaceholder": "{file} 내용을 작성하세요...",
+      "contentPlaceholder": "파일 내용 (텍스트)",
+      "addFile": "+ 파일 추가",
+      "loadFiles": "파일 불러오기 (텍스트)"
+    }
+  },
+  "mcpConnect": {
+    "intro": "이미 호스팅 중인 MCP 서버의 endpoint 를 입력해 주세요. connect 테스트에 통과하면 카탈로그에 등재돼요.",
+    "endpointLabel": "MCP endpoint URL",
+    "success": "✅ 연결 성공 — tool: {count}개"
+  },
+  "mcpDeploy": {
+    "intro": "배포할 MCP 소스 폴더를 통째로 선택해 주세요.",
+    "hint": "다음 단계에서 이름·메타데이터를 확인하고 배포를 시작하면, 승인 후 Runtime에 배포하고 Gateway endpoint를 발급해요.",
+    "pickFolder": "📁 MCP 소스 폴더 선택"
+  },
+  "agentDeploy": {
+    "intro": "배포할 agent 소스 폴더를 통째로 선택해 주세요.",
+    "hint": "폴더 root에 <mono>agent-card.json</mono>이 필수예요. 다음 단계에서 이름·메타데이터를 확인하고 배포를 시작하면, 승인 후 AgentCore Runtime에 배포하고 A2A invoke URL을 발급해요.",
+    "pickFolder": "📁 agent 소스 폴더 선택",
+    "missingCard": "agent-card.json이 없어요. 폴더 root에 포함해 주세요."
+  },
+  "agentJson": {
+    "intro": "A2A 에이전트의 <mono>agent-card.json</mono> 카드를 올려 주세요.",
+    "hint": "카드를 붙여넣거나 파일로 불러오면 이름·설명을 자동으로 채워요.",
+    "loadFile": "파일 불러오기",
+    "placeholder": "agent-card.json 내용을 붙여넣거나 파일을 불러오세요. 예: {example}",
+    "invalid": "유효한 JSON이 아니거나 name이 없어요.",
+    "valid": "✅ 유효한 agent-card예요."
+  },
+  "agentDomain": {
+    "intro": "이미 떠 있는 A2A 에이전트의 도메인을 연결해 주세요.",
+    "hint": "connect 테스트로 agent-card를 확인한 뒤 등재돼요.",
+    "sectionLabel": "도메인 연결",
+    "placeholder": "https://agent.example.com (또는 agent-card.json URL)",
+    "wellKnown": "도메인만 주면 <mono>/.well-known/agent-card.json</mono>을 자동으로 찾아요.",
+    "success": "✅ 연결 성공 — {name} · v{version} · A2A {protocol}",
+    "skillCount": "skills {count}개",
+    "authRequired": "🔒 이 에이전트는 인증을 요구해요: {schemes}"
+  },
+  "metadata": {
+    "intro": "메타데이터를 입력하고 퍼블리시해 주세요.",
+    "basicHeading": "기본 정보",
+    "nameLabel": "이름 *",
+    "autofilledFromSkill": "SKILL.md 에서 자동으로 채웠어요. 필요하면 수정할 수 있어요.",
+    "descriptionLabel": "설명",
+    "descriptionPlaceholder": "이 자산이 무엇을 하는지 간단히 설명해 주세요.",
+    "changelogLabel": "주요 변경사항",
+    "changelogLabelSkill": "주요 변경사항 (이번 버전)",
+    "changelogPlaceholder": "이번 버전에서 바뀐 점을 요약해 주세요. (상세 화면 버전 이력에 표시돼요)",
+    "versionLabel": "버전",
+    "versionLabelRequired": "버전 *",
+    "versionAriaLabel": "Skill 버전 직접 입력",
+    "versionHint": "semver 형식 · 같은 버전은 덮어쓸 수 없어요.",
+    "ownersHeading": "담당자",
+    "ownerTeamLabel": "소유 팀",
+    "primaryContactLabel": "1차 담당자 (등록자)",
+    "primaryContactUnknown": "로그인 계정의 email 을 확인하지 못했어요",
+    "primaryContactAuto": "등록자 계정에서 자동으로 채워요. 변경은 자산 상세의 담당자 정보에서 해요.",
+    "primaryContactMissing": "email 이 없는 계정이에요 — 승인 전에 관리자가 담당자 연락처를 채워야 해요.",
+    "classificationHeading": "분류",
+    "categoryLabel": "카테고리",
+    "categoryNone": "선택 안 함",
+    "tagsLabel": "태그 (쉼표 구분)",
+    "submitNextPreparing": "다음 단계 준비 중...",
+    "submitNext": "다음",
+    "submitPublishing": "퍼블리시 중...",
+    "submitPublish": "퍼블리시"
+  },
+  "deployTools": {
+    "intro": "Gateway에 노출할 tool을 선택해요.",
+    "approvalHint": "배포가 끝나면 <b>관리자 콘솔 › 도구 인가 승인</b>에서 이 tool 들의 권한을 승인하세요. 승인 전에는 호출이 거부돼요.",
+    "loading": "소스에서 tool을 찾는 중…",
+    "previewFailed": "{error} (tool 미리보기에 실패해도 배포는 진행할 수 있어요.)",
+    "noTools": "소스에서 tool을 찾지 못했어요. <mono>@mcp.tool</mono> 데코레이터가 있는지 확인하세요. 배포 자체는 그대로 진행돼요.",
+    "submitting": "배포 요청 중…",
+    "submit": "배포 요청",
+    "selectedCount": "{selected}/{total}개 선택"
+  },
+  "agentGuide": {
+    "button": "Agora MCP 연동 Agent 형식 가이드",
+    "title": "Agora MCP 연동 Agent 형식 가이드",
+    "description": "카탈로그에 등록된 MCP를 Agent가 호출하려면 소스가 아래 형식이어야 해요.",
+    "rule1": "<b>규칙 ①</b> <mono>agora-policy.json</mono>은 <mono>version: 2</mono>이고, 각 MCP의 <mono>name</mono>이 카탈로그 등록 MCP 이름과 <b>정확히 같아야</b> 해요. 배포 시 Agora가 이 이름으로 승인된 최신 MCP를 찾아 Gateway endpoint를 연결해요. 사용할 operation은 <mono>operations</mono> 배열에 명시해요.",
+    "rule2": "<b>규칙 ②</b> MCP endpoint·인증은 코드에 하드코딩하지 말고 <mono>.env</mono>로 주입해요. <mono>.env.example</mono>을 <mono>.env</mono>로 복사해 값을 채우면 Agent가 시작 시 로드하고(<mono>agent/__init__.py</mono>), 배포 땐 Agora가 같은 값을 env로 자동 주입해요.",
+    "tableWhere": "위치",
+    "tableWhat": "무엇을 담나",
+    "rows": {
+      "policy": "<mono>version: 2</mono>, <mono>mcpAssets[].name</mono> = 카탈로그 MCP 이름(동일 필수), <mono>operations[]</mono> = 사용할 operation ID, <mono>endpoint</mono> = Gateway 주소",
+      "card": "<mono>skills[]</mono>에 MCP당 1개: <mono>id</mono>=<mono>name</mono>=MCP 이름, <mono>tags:[\"mcp\"]</mono>",
+      "envWhere": ".env  (.env.example 복사)",
+      "env": "<mono>AGORA_MCP_ASSETS</mono>(MCP endpoint 결속)·<mono>COGNITO_*</mono>(로컬 토큰). Agent가 시작 시 로드, 배포는 Agora가 주입",
+      "code": "위 env를 읽어 MCP 연결·검증 (코드 하드코딩 아님)"
+    },
+    "nameMatch": "이름이 policy·card·카탈로그에서 <b>모두 같아야</b> 배포·검증이 통과해요. 다르면 \"도구가 붙지 않았어요\"로 실패해요.",
+    "initializr": "Initializr로 만든 Agent는 이 형식으로 자동 생성돼요."
+  },
+  "excludedSecrets": {
+    "body": "<b>크리덴셜이 들어 있어 업로드하지 않았어요.</b> Agent Initializr 로 내려받은 <mono>.env</mono> 에는 7일 유효한 dev 크리덴셜이 들어 있어서, 등록하면 소스 저장소에 평문으로 남아요.",
+    "hint": "<mono>.env.example</mono> 은 값이 없어서 그대로 올라가요. 로컬 실행에는 받은 <mono>.env</mono> 를 그대로 쓰시면 돼요."
+  },
+  "toast": {
+    "published": {
+      "title": "등록 요청을 접수했어요.",
+      "body": "심사 진행 상황은 이 화면(나의 요청)에서 확인할 수 있어요."
+    },
+    "mcpConnected": {
+      "title": "MCP 에 연결했어요.",
+      "body": "{name} · 도구 {count}개를 찾았어요."
+    },
+    "mcpConnectFailed": "MCP endpoint 에 연결하지 못했어요.",
+    "endpointRejected": "이 endpoint 는 등록할 수 없어요.",
+    "agentConnected": "에이전트 도메인에 연결했어요.",
+    "agentConnectFailed": "에이전트 도메인에 연결하지 못했어요.",
+    "deployQueued": {
+      "title": "배포 요청을 접수했어요.",
+      "body": "빌드·배포는 수 분 걸려요. 진행 상황은 나의 요청에서 확인할 수 있어요."
+    },
+    "deployStartFailed": "배포를 시작하지 못했어요.",
+    "publishFailed": "등록하지 못했어요."
+  },
+  "error": {
+    "recordId": "(레코드 ID: {id})",
+    "duplicateVersion": "이미 같은 버전이 있어요 (불변 버전이라 덮어쓸 수 없어요). 버전을 올리거나, 버전 칸을 비워서 자동으로 다음 버전을 매기게 해주세요.",
+    "serverDetail": "(서버: {message})",
+    "invalidInput": "입력을 확인해 주세요: {message}",
+    "notFound": "대상을 찾지 못했어요 (404): {message}",
+    "publishFailed": "퍼블리시에 실패했어요 ({status}): {message}",
+    "unknown": "알 수 없는 오류가 발생했어요.",
+    "previewFailed": "tool 미리보기를 불러오지 못했어요.",
+    "nameRequired": "이름을 입력해 주세요.",
+    "versionSemver": "버전은 semver 형식이어야 해요 (예: 1.0.0).",
+    "filePath": "파일 \"{path}\": {reason}",
+    "unnamedFile": "(이름 없음)",
+    "requiredFileEmpty": "필수 파일 {file} 이(가) 비어 있어요. 내용을 채워 주세요.",
+    "domainNotConnected": "도메인을 연결해 주세요 (connect 테스트 필요).",
+    "agentCardInvalid": "agent-card.json이 유효한 JSON이 아니거나 name이 없어요.",
+    "mcpFolderRequired": "배포할 MCP 소스 폴더를 선택해 주세요.",
+    "agentFolderRequired": "배포할 agent 소스 폴더를 선택해 주세요.",
+    "agentCardRequired": "agent-card.json 파일이 폴더 root에 있어야 해요.",
+    "endpointRequired": "MCP endpoint URL 을 입력해 주세요.",
+    "endpointScheme": {
+      "http": "endpoint 는 `https://` 여야 해요 — AgentCore Gateway 가 MCP server target 에 https 만 허용해요. TLS 로 공개된 주소를 넣어 주세요. (로컬 MCP 는 연결형으로 등록할 수 없어요 — 배포형을 쓰세요.)",
+      "notUrl": "endpoint 는 `https://` 로 시작하는 URL 이어야 해요."
+    }
+  }
+}

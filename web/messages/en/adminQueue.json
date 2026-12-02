@@ -1,0 +1,327 @@
+{
+  "page": {
+    "loading": "Loading..."
+  },
+  "tier": {
+    "minimal": "Minimal",
+    "standard": "Standard",
+    "strong": "Strong"
+  },
+  "registryStatus": {
+    "DRAFT": "Draft",
+    "PENDING_APPROVAL": "In review",
+    "APPROVED": "Approved",
+    "REJECTED": "Rejected",
+    "DEPRECATED": "Deprecated"
+  },
+  "enforcement": {
+    "required": "Required",
+    "warn": "Warn",
+    "off": "—"
+  },
+  "area": {
+    "secret": "Secret scan",
+    "sast": "SAST / malicious patterns",
+    "mcp_poison": "MCP tool poisoning",
+    "sbom_cve": "SBOM + CVE",
+    "signing": "Code signing",
+    "pii": "PII static scan",
+    "llm_redteam": "LLM red team",
+    "license": "License check",
+    "iac": "IaC security",
+    "container": "Container scan",
+    "dependency": "Dependency audit",
+    "custom": "Custom"
+  },
+  "risk": {
+    "unscanned": "Not scanned"
+  },
+  "verdict": {
+    "unscanned": "Not scanned",
+    "none": "Not set",
+    "pending": "In review",
+    "auto-approve": "Auto APPROVE",
+    "auto-reject": "Auto REJECT",
+    "approved": "Approved",
+    "approved-override": "Approved (override)",
+    "rejected": "Rejected",
+    "deprecated": "Deprecated"
+  },
+  "gate": {
+    "state": {
+      "pending": "Waiting",
+      "running": "Running",
+      "pass": "PASS",
+      "fail": "FAIL",
+      "not_run": "Not run",
+      "not_applicable": "Not applicable",
+      "unknown": "Unknown"
+    },
+    "overrideTitle": "The scan gates did not pass, but an admin approved with a recorded reason (soft override, kept in the audit log)."
+  },
+  "queue": {
+    "title": "Approval queue",
+    "searchPlaceholder": "Search assets",
+    "loadError": "Could not load the queue. Check that the API server (:9100) is running.",
+    "emptyAll": "No assets are waiting for review.",
+    "emptyFiltered": "No assets match these filters.",
+    "counts": "{total} total · {pending} in review.",
+    "scanning": "Scanning…",
+    "filter": {
+      "tier": "Tier",
+      "risk": "Risk",
+      "scan": "Scan",
+      "all": "All",
+      "riskHigh": "HIGH",
+      "riskMedium": "MED",
+      "riskLow": "LOW",
+      "riskNone": "NONE",
+      "riskUnscanned": "Not scanned",
+      "scanned": "Scanned",
+      "unscanned": "Not scanned"
+    },
+    "column": {
+      "asset": "Asset",
+      "type": "Type",
+      "status": "Status",
+      "targetTier": "Target tier",
+      "progress": "Progress",
+      "risk": "Risk",
+      "threats": "Detected threats",
+      "registeredAt": "Registered",
+      "scan": "Scan"
+    },
+    "ownerUnknown": "Name unavailable"
+  },
+  "review": {
+    "back": "Back to approval queue",
+    "title": "Asset review",
+    "loadError": "Could not load the gate results.",
+    "decide": {
+      "rejectReasonRequired": "Enter a rejection reason.",
+      "rejected": "Rejected.",
+      "rejectedToast": "Rejected.",
+      "approved": "Approved.",
+      "approvedToast": "Approved.",
+      "failed": "Decision failed",
+      "failedToast": "Could not record the decision."
+    },
+    "rescan": {
+      "failed": "Retry failed",
+      "failedToast": "Could not retry the gate."
+    },
+    "scan": {
+      "heading": "Security scan",
+      "running": "Scanning…",
+      "passedOfTotal": "{passed}/{total} passed",
+      "noRequiredGates": "No required gates",
+      "areaRetrying": "Retrying {area}…",
+      "done": "Scan complete",
+      "notScanned": "Not scanned",
+      "logTitle": "View {area} logs"
+    },
+    "pipeline": {
+      "heading": "Gate pipeline",
+      "gateTier": "Gate scan tier",
+      "gateTierSource": "(from the asset type setting)",
+      "tierNote": "This value is used only for the threat report label. Gate results, approval queue filters, and auto-approval follow the asset «type» setting.",
+      "noGates": "This tier requires no gates.",
+      "notApplicableTitle": "This asset has nothing for this tool to inspect (a source-based tool on an asset with no source).",
+      "notApplicable": "Not applicable",
+      "retrying": "Retrying…",
+      "retry": "Retry",
+      "retryNeedsRole": "Retrying requires the reviewer or admin role.",
+      "column": {
+        "stage": "Stage",
+        "tool": "Tool",
+        "enforcement": "Enforcement",
+        "state": "State",
+        "findings": "Findings",
+        "retry": "Retry"
+      }
+    },
+    "threatReportTier": {
+      "label": "Threat report label",
+      "saveError": "Could not save the threat report label.",
+      "adminOnly": "Changing this requires the admin role."
+    },
+    "findings": {
+      "heading": "Detected threats ({count})"
+    },
+    "decision": {
+      "heading": "Decision",
+      "overrideNotice": "A required gate did not pass. Approving in this state needs a reason (soft override, kept in the audit log).",
+      "reasonPlaceholderOverride": "Approval reason (required) / rejection reason",
+      "reasonPlaceholder": "Rejection reason (required to reject)",
+      "reject": "Reject",
+      "approve": "Approve",
+      "needsRole": "Deciding requires the reviewer or admin role."
+    },
+    "overlap": {
+      "heading": "Overlap review",
+      "reviewing": "Reviewing",
+      "reviewingBusy": "Reviewing…",
+      "run": "Run overlap review",
+      "notReviewed": "Not reviewed",
+      "failed": "Review failed",
+      "none": "No overlap",
+      "candidates": "{count} overlap candidates",
+      "compared": "Compared with {count} assets",
+      "runError": "Could not run the overlap review.",
+      "notReviewedHint": "The overlap review has not run yet.",
+      "emptyCandidates": "No overlap candidates were found among the compared assets.",
+      "unknownType": "Type unknown",
+      "score": "{score} pts",
+      "reasonsLabel": "Basis",
+      "noReasons": "No basis recorded",
+      "needsRole": "Running the overlap review requires the reviewer or admin role.",
+      "band": {
+        "high": "High",
+        "medium": "Medium",
+        "low": "Low"
+      }
+    },
+    "llm": {
+      "failTitle": "LLM opinion — {count} threats",
+      "severityCount": "{count} {severity}",
+      "warnBody": "This is a warn gate, so it is not an automatic rejection — but it was not waved through either, and it was sent here for a human decision. Review the basis under ‘Detected threats’ above and decide.",
+      "requiredBody": "A required gate detected a threat, so this asset is an automatic rejection. Approving it needs a reason (kept in the audit log).",
+      "passTitle": "LLM opinion — no threats",
+      "passBody": "The asset description and tool definitions were inspected and no threat signal was found.",
+      "notRunTitle": "LLM opinion — not run",
+      "notRunBody": "There is no result yet. Run a scan to fill in the threat assessment based on the asset description and tool definitions."
+    },
+    "meta": {
+      "heading": "Asset details",
+      "name": "Name",
+      "type": "Type",
+      "owner": "Registered by",
+      "assetStatus": "Asset status",
+      "version": "Version",
+      "tags": "Tags",
+      "endpoint": "Endpoint",
+      "copied": "Copied ✓",
+      "copy": "Copy"
+    },
+    "readAccess": {
+      "configurationRequired": "The asset was approved, but READ access is not ready. Check the registrant and revoked or expired grants, then have an administrator explicitly configure the needed access. Approve again afterward to check readiness.",
+      "unknown": "The asset was approved, but the READ access result could not be confirmed. This does not mean access was granted. Ask an administrator to check the registrant and grant reads or writes, then approve again.",
+      "inspect": "Inspect tool access"
+    }
+  },
+  "responsibility": {
+    "heading": "Responsible contacts",
+    "loadingAria": "Loading contact details",
+    "conflict": "The responsible contacts changed at the same time. Fetch the latest values and try again.",
+    "reloadFailed": "Could not fetch the latest contact details.",
+    "saveComplete": "The contact commitment is complete.",
+    "saveIncomplete": "The contacts were saved, but something is still missing. {remaining}",
+    "saveIncompleteUnknown": "Could not confirm whether the commitment is complete.",
+    "loadFailed": "Could not load the contact details.",
+    "notice": "This change hands over operational contact only. It does not transfer asset ownership or authorization.",
+    "remainingHeading": "Still open",
+    "remainingUnknown": "This is incomplete, but the detailed reason could not be read. Fetch the latest values again.",
+    "reloadErrorPrefix": "Could not fetch the latest values: {reason}",
+    "ownerLabel": "Primary contact",
+    "ownerDescription": "The first person to contact for operational questions.",
+    "reasonLabel": "Change reason *",
+    "reasonPlaceholder": "For example: operational handover after an on-call rotation change",
+    "adminOnly": "Changing contacts and reading the history are admin only.",
+    "reloading": "Loading…",
+    "reloadLatest": "Fetch latest values",
+    "saving": "Saving…",
+    "save": "Save contacts",
+    "saveFailed": "Could not save the contact details.",
+    "change": "Change",
+    "searchPlaceholder": "Search by name or email (2 characters or more)",
+    "searching": "Searching…",
+    "searchFailed": "Could not search members: {reason}",
+    "unknownError": "Unknown error",
+    "noResults": "No matches.",
+    "onlyExcluded": "Search for another member.",
+    "tooManyResults": "Too many matches — showing only {limit}. Narrow your search.",
+    "directoryTruncated": "The member directory could not be read in full. Some members may be missing from these results.",
+    "historyHeading": "Change history",
+    "historyDescription": "Check the time, actor, reason, and the before and after contacts.",
+    "historyClose": "Hide history",
+    "historyOpen": "Show history",
+    "historyLoading": "Reading the history…",
+    "historyFailed": "Could not read the history: {reason}",
+    "retryFetch": "Retry",
+    "historyEmpty": "No contact changes yet.",
+    "changedBy": "Changed by {actor}",
+    "changeReason": "Reason: {reason}",
+    "before": "Before",
+    "after": "After",
+    "ownerShort": "Primary {contact}",
+    "unset": "Not set",
+    "unknownActor": "Unknown",
+    "summary": {
+      "errorLabel": "Load failed",
+      "errorDetail": "Could not read the current values. Expand to see the error.",
+      "loadingLabel": "Loading",
+      "loadingDetail": "Checking the current contact state.",
+      "completeLabel": "Complete",
+      "incompleteLabel": "Needs attention",
+      "contacts": "Owner {owner}"
+    },
+    "blocking": {
+      "owner_contact_required": "No primary contact is set.",
+      "owner_contact_invalid": "The primary contact is not a valid email address.",
+      "unknown": "Needs review: {reason}"
+    },
+    "problem": {
+      "ownerRequired": "Pick a primary contact from the member search.",
+      "ownerInvalid": "The primary contact must be a valid email address.",
+      "reasonRequired": "Enter a change reason.",
+      "reasonTooLong": "The change reason must be 1000 characters or fewer."
+    }
+  },
+  "gateLog": {
+    "title": "{gate} logs",
+    "findings": "Findings ({count})",
+    "executionLog": "Execution log",
+    "loading": "Loading…",
+    "state": {
+      "pass": "Passed",
+      "fail": "Failed",
+      "running": "Running",
+      "pending": "Waiting",
+      "not_run": "Not run",
+      "not_applicable": "Not applicable",
+      "unknown": "Unknown"
+    },
+    "status": {
+      "empty": "No logs yet. They appear once the scanner runs.",
+      "not_run": "This has not been scanned yet.",
+      "unavailable": "Could not load the logs (no log group, or the query failed).",
+      "fallback": "No logs."
+    }
+  },
+  "scanButton": {
+    "failed": "Scan failed",
+    "running": "Scanning…",
+    "notApplicable": "Not a scan target",
+    "rescan": "Rescan",
+    "run": "Run scan"
+  },
+  "threatReport": {
+    "failed": "Download failed",
+    "generating": "Generating…",
+    "download": "Threat report .md ⭳"
+  },
+  "owner": {
+    "detail": {
+      "emailOwner": "Registered by email",
+      "resolving": "Resolving in the user directory",
+      "unresolved": "Unresolved · not found in the user directory"
+    }
+  },
+  "scanApplicability": {
+    "initializr": "Initializr deployment — source scan not applicable",
+    "sourceUnknown": "Scan applicability is unknown because the source origin could not be observed",
+    "assetUnknown": "Scan applicability is unknown because the asset could not be observed",
+    "notApplicable": "Source scan not applicable",
+    "unknown": "Scan applicability unknown"
+  }
+}

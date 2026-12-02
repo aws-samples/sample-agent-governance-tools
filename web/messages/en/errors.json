@@ -1,0 +1,33 @@
+{
+  "invoke": {
+    "rawLabel": "Details — raw error text",
+    "genericFailure": "Invocation failed",
+    "maxTokens": {
+      "headline": "The model reached the token limit for a single response, so the answer stopped before it was finished.",
+      "step1": "Narrow the question and ask again — asking for fewer records (for example, only the 5 most recent) or filtering by brand or category shortens the answer. That usually settles it.",
+      "step2": "The partial answer is already in the conversation history. Ask the agent to continue and it will pick up from there.",
+      "step3": "If answers keep getting cut off, raise \"Run limits → max tokens\" in Initializr and deploy again. ⚠️ A redeploy can reset tool approvals, so check the approval state after the deploy."
+    },
+    "thinkingBlockHistory": {
+      "headline": "The restored conversation history does not match the model's thinking-block rules, so the model rejected this turn.",
+      "step1": "Refresh the page and send it once more. That usually clears it.",
+      "step2": "If it happens again, start a new conversation — picking the agent again issues a new session.",
+      "step3": "This error shows up when you return to a conversation after a long pause (about 15 minutes or more). When you keep asking follow-ups, avoid long gaps."
+    }
+  },
+  "upload": {
+    "urlMissing": "Missing upload URL: {path}",
+    "failed": "File upload failed ({path}): {reason}"
+  },
+  "agentName": {
+    "rejectedRemains": "A rejected or retired asset with the same name still exists, so this name cannot be used. Ask an administrator to clean it up, or pick a different name.",
+    "taken": "That name is already in use. Pick a different name."
+  },
+  "scaffold": {
+    "failed": "Could not generate the scaffold.",
+    "failedRetryLater": "Could not generate the scaffold. Please try again in a moment."
+  },
+  "governance": {
+    "threatReportFailed": "Threat report generation failed ({status})"
+  }
+}

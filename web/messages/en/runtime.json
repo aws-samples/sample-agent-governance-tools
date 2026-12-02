@@ -1,0 +1,67 @@
+{
+  "comingSoon": {
+    "domain": "Runtime",
+    "breadcrumb": "Runtime",
+    "summary": "Runs MCP servers and agents and provides a shared endpoint. An agent built locally runs on AgentCore Runtime once deployed, and a copyable endpoint is issued through a single gateway.",
+    "items": {
+      "deploy": "Deploy — runs the agent/MCP container (ARM64, AgentCore Runtime)",
+      "gateway": "Gateway — routes on a single endpoint plus the tool name, with authentication and security applied in one place",
+      "endpoint": "endpoint — provides a copyable shared address (used by other people and systems)",
+      "routing": "Automatic agent/app branching — plain apps are routed to separate hosting"
+    },
+    "source": "Runtime + Gateway (single gateway target aggregation)"
+  },
+  "redeploy": {
+    "shared": {
+      "cancel": "Cancel",
+      "starting": "Starting…",
+      "submit": "Redeploy",
+      "versionBump": "Current version <code>v{version}</code> → moves up to a new version",
+      "rescanNotice": "The uploaded source is rebuilt and has to pass the governance scan (secrets, SAST, CVE) again. If the scan rejects it, the catalog shows it as rejected.",
+      "fileCount": "{count, plural, =1 {1 file} other {# files}}",
+      "skippedBinary": "Non-text files were excluded: <code>{paths}</code>",
+      "startedTitle": "Redeploy started.",
+      "startedBody": "{name} moves up to v{version}.",
+      "startFailed": "Could not start the redeploy."
+    },
+    "agent": {
+      "title": "Redeploy agent",
+      "description": "Updates the code of <code>{name}</code>. The name and the endpoint stay the same, and reviews and view counts are kept.",
+      "pickFolder": "📁 Select the agent source folder",
+      "needsEntry": "The root has to contain <code>main.py</code> (the codezip entry point).",
+      "needsCard": "The root has to contain <code>agent-card.json</code>."
+    },
+    "mcp": {
+      "title": "Redeploy MCP",
+      "description": "Updates the code of <code>{name}</code>. The name and the endpoint (Gateway URL) stay the same, and reviews and view counts are kept.",
+      "pickFolder": "📁 Select the MCP source folder",
+      "needsEntry": "An MCP entry point is required — one of <code>{hints}</code> has to be in the root (or a subfolder)."
+    }
+  },
+  "migrateHarness": {
+    "title": "Convert harness to code",
+    "description": "Exports the current DEFAULT harness and converts the same catalog record to a zip Runtime.",
+    "close": "Close",
+    "exporting": "Exporting...",
+    "exportCode": "Export code",
+    "migrate": "Migrate to zip",
+    "buildTypeLegend": "Build format",
+    "buildType": {
+      "codezip": "CodeZip",
+      "container": "Container (not supported)"
+    },
+    "phaseLabel": "Status",
+    "scanLabel": "Security scan",
+    "scanPending": "In progress",
+    "notesHeading": "Review EXPORT_NOTES.md",
+    "notesHint": "Check environment variables, authentication, dependencies, and tool configuration before deploying to Runtime.",
+    "notesReviewed": "I reviewed the export notes.",
+    "downloadZip": "Download ZIP",
+    "exportDoneTitle": "Code export finished.",
+    "exportDoneBody": "Check the scan result and EXPORT_NOTES.md.",
+    "exportFailed": "Code export failed.",
+    "downloadFailed": "Could not download the ZIP.",
+    "migrateStartedTitle": "Started the zip Runtime migration.",
+    "migrateFailed": "Could not start the migration."
+  }
+}

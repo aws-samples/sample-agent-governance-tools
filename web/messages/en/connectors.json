@@ -1,0 +1,262 @@
+{
+  "state": {
+    "connected": "Connected",
+    "authorizationRequired": "Consent required",
+    "reauthorizationRequired": "Consent required again",
+    "policyBlocked": "Blocked by policy",
+    "unknown": "Not observed",
+    "unrecognized": "Not observed (unknown state: {state})"
+  },
+  "stateHint": {
+    "authorizationRequired": "The user has to finish connecting their external account on the AWS consent screen.",
+    "reauthorizationRequired": "The external credential expired or was revoked. Going through the same consent screen again is enough.",
+    "policyBlocked": "A policy on the external SaaS side rejects this connection. Check with the organization administrator.",
+    "unknown": "The current state could not be read. Read the reason and the observation time below together."
+  },
+  "reason": {
+    "consentPortalUnconfigured": "The consent screen (AWS consent portal) has not been created yet, so the connection state cannot be read.",
+    "consentPortalObservationFailed": "Reading the consent screen state failed. Try again in a moment.",
+    "consentPortalNotActive": "The consent screen is still being prepared. Its URL appears once it is ready.",
+    "connectionEvidenceUnavailable": "The consent screen is alive, but there is no path yet for reading whether an individual user is connected.",
+    "consentPortalReasonAbsent": "The state could not be read, and no reason was provided either."
+  },
+  "banner": {
+    "unconfigured": {
+      "title": "The consent screen does not exist yet",
+      "detailFallback": "The consent screen coordinates are not configured.",
+      "body": "{detail} Even if you register a connector, users would have nowhere to give consent, so registration is closed for now."
+    },
+    "notReady": {
+      "title": "The consent screen is not ready yet",
+      "detailFallback": "The consent screen is being prepared.",
+      "body": "{detail} There is no return URL until it is ready, so registration is closed for now.",
+      "status": "(current status: {status})"
+    },
+    "unreadable": {
+      "title": "The consent screen state could not be read",
+      "detailFallback": "The current state could not be read.",
+      "body": "{detail} The connection state shown here is not an observed value."
+    }
+  },
+  "observed": {
+    "unknown": "Observation time is unknown",
+    "at": "as of {at}"
+  },
+  "notice": {
+    "connectionCache": "The connection list on the consent screen can lag by up to 5 minutes. A connector you just created not showing up is expected.",
+    "secondLogin": "You sign in once more on the AWS consent screen. Only the first time per asset.",
+    "toolListing": "When the external service adds a tool, this list does not grow by itself. It updates only when you run a sync.",
+    "userVisibleToolsEmpty": "No tools are visible to users yet. They appear after consent is finished and the tool list is synced.",
+    "callbackUrl": "Register this URL as the redirect URI of the OAuth app on the external service. Once per asset.",
+    "connectReturnUrl": "This is where a user returns after finishing consent. It is a different value from the redirect URI you register in the external app."
+  },
+  "scope": {
+    "providerFallback": "this service",
+    "notExpressible": {
+      "headline": "This cannot be narrowed to read-only",
+      "body": "This connector cannot be narrowed to read-only. Consenting puts your entire {provider} permission set in scope."
+    },
+    "expressible": {
+      "headline": "Only the permissions you chose are requested",
+      "bodySelected": "Consenting requests only the permissions below. No other {provider} permission is requested.",
+      "bodyEmpty": "You have not chosen which permissions to request yet. Only what you choose is requested from {provider}."
+    },
+    "unknown": {
+      "headline": "The permission scope has not been read yet",
+      "body": "The permission list that {provider} advertises could not be read. Whether it can be narrowed is also still unknown."
+    }
+  },
+  "scopeSource": {
+    "probed": "This permission list was read directly from the external service.",
+    "unobserved": "This permission list has not been read yet. Press \"Check endpoint\" again.",
+    "unknown": "The source of this permission list is unknown. Do not read it as an observed value."
+  },
+  "failure": {
+    "connectionRequired": {
+      "title": "Connection needed",
+      "body": "This tool runs on your own external account, and you have not connected that account yet.",
+      "remedy": "Finish connecting the external account on the consent screen and you can use it right away."
+    },
+    "authorizationMissing": {
+      "title": "No permission",
+      "body": "You have not been granted the right to call this tool yet. That is separate from connecting your account.",
+      "remedy": "Ask an administrator for permission to use this tool."
+    }
+  },
+  "pending": {
+    "unreadable": "Awaiting consent (start time could not be read)",
+    "minutes": "Awaiting consent for {count, plural, =1 {1 minute} other {# minutes}}",
+    "hours": "Awaiting consent for {count, plural, =1 {1 hour} other {# hours}}",
+    "days": "Awaiting consent for {count, plural, =1 {1 day} other {# days}}"
+  },
+  "sync": {
+    "never": "Not synced yet",
+    "last": "Last synced {at}",
+    "disabledReason": "Once consent is finished, the Gateway fetches the tool list. That path is still being prepared, so this cannot be pressed yet.",
+    "now": "Sync now"
+  },
+  "toolSource": {
+    "adminDeclared": "Entered by admin",
+    "gatewaySync": "Confirmed by sync",
+    "unknown": "Unknown source ({source})"
+  },
+  "exposure": {
+    "findings": "These tools are not confirmed by sync yet, so users cannot see them ({count}): {names}"
+  },
+  "catalogAsset": {
+    "created": "Catalog asset exists",
+    "notCreated": "Catalog asset not created"
+  },
+  "value": {
+    "empty": "empty value",
+    "notObserved": "Not observed",
+    "notSet": "Not set",
+    "notProvided": "Not provided"
+  },
+  "role": {
+    "assetOwnerContact": {
+      "label": "Asset owner contact",
+      "hint": "This is who to contact. This value does not grant any permission."
+    },
+    "oauthAppOwner": {
+      "label": "External app owner",
+      "hint": "The organization or person who created the OAuth app on the external service."
+    },
+    "secretRotationOwner": {
+      "label": "Secret rotation owner",
+      "hint": "The person who rotates the client secret on a schedule."
+    }
+  },
+  "remaining": {
+    "oauth2CredentialProvider": "External credential provider",
+    "gatewayTarget": "Gateway Target",
+    "clientSecret": "Stored secret",
+    "unknown": "Unknown resource ({kind})"
+  },
+  "delete": {
+    "confirmNone": "Delete the registration for connector \"{name}\"? Deleting it leaves the settings on the external service untouched.",
+    "confirmRemaining": "Delete the registration for connector \"{name}\"? AWS resources are not deleted — these stay behind: {listed}. Clean them up separately if needed."
+  },
+  "provider": {
+    "needsEndpoints": "This provider needs the issuer and the authorization and token URLs entered by hand.",
+    "awsHosted": "AWS already holds the URLs for this provider. You only need the client id and the secret."
+  },
+  "page": {
+    "title": "External connectors",
+    "description": "Only an administrator registers external MCPs that need user consent, such as Notion or Slack.",
+    "help": {
+      "label": "What this screen does",
+      "p1": "To let a member use the tools of an external service with their own account, an administrator has to create an OAuth app on that service and decide the secret and the permission scope. That work happens here.",
+      "p2": "The tools chosen here become the tools users see. Neither users nor registrants can add to that list.",
+      "p3": "<b>Consent is not permission.</b> Even after a member connects their external account, the call is denied unless permission to call that tool is granted separately. Permission is granted on the tool callers screen."
+    }
+  },
+  "connection": {
+    "label": "Connection state"
+  },
+  "list": {
+    "title": "Registered connectors",
+    "description": "Read the state together with the observation time.",
+    "emptyTitle": "No connector is registered.",
+    "emptyDescription": "Check an endpoint below, then register it.",
+    "loading": "Loading the connector list",
+    "loadError": "Could not load the connector list."
+  },
+  "action": {
+    "deleteConfirmTitle": "Delete the connector registration?",
+    "deleteConfirmLabel": "Delete registration",
+    "deleteFailed": "Could not delete the connector.",
+    "exposureUnknown": "These names are not in the tool list of this connector, so they were not applied: {names}",
+    "exposureSaved": "Saved the exposed tools.",
+    "exposureSaveFailed": "Could not save the exposed tools."
+  },
+  "detail": {
+    "pickTitle": "Pick a connector.",
+    "pickDescription": "Choose a connector in the list on the left to open its detail.",
+    "noDescription": "No description.",
+    "credentialTitle": "External credential settings",
+    "providerSource": "provider source",
+    "providerVendor": "provider vendor",
+    "providerVendorManual": "Entered by hand",
+    "clientId": "client id",
+    "secretLocation": "Secret location",
+    "secretNotStored": "Not stored yet",
+    "issuer": "issuer",
+    "authorizationEndpoint": "Authorization URL",
+    "tokenEndpoint": "Token URL",
+    "redirectUriTitle": "Redirect URI to register in the external app",
+    "redirectUriMissing": "Not created yet",
+    "exposureTitle": "Exposed tools",
+    "exposureDescription": "Only the tools chosen here are visible to users. Neither users nor registrants can add to them.",
+    "toolsEmpty": "There is no tool list yet.",
+    "schema": "Schema {digest}",
+    "otherTitle": "Other coordinates",
+    "otherDescription": "A value that is not filled in yet reads as \"Not observed\" — a different fact from \"none\".",
+    "connectReturnUrl": "Consent return URL",
+    "gatewayTarget": "Gateway Target",
+    "gatewayTargetStatus": "Gateway Target status",
+    "scopeRevision": "Scope revision",
+    "endpointReleaseTrack": "Endpoint release track",
+    "catalog": "Catalog",
+    "observedTenants": "Observed workspace or tenant",
+    "tenantPolicy": "Allowed tenant policy",
+    "deleteButton": "Delete registration",
+    "deleteHint": "AWS resources stay behind after deletion. The confirmation dialog names what is left."
+  },
+  "register": {
+    "title": "Register a connector",
+    "description": "Checking the endpoint first prefills the permission list.",
+    "endpointLabel": "MCP endpoint",
+    "probeButton": "Check endpoint",
+    "probeFailed": "Could not check the endpoint.",
+    "verdictExternal": "This MCP needs user consent, so you can register it here.",
+    "verdictNotExternal": "This MCP opens without consent. Register it on the catalog registration screen.",
+    "verdictUnknown": "Could not tell whether consent is needed. Check the URL and the status again.",
+    "scopesRead": "Read {count, plural, =1 {1 permission} other {# permissions}}. The server checks once more at registration.",
+    "scopesUnread": "The permission list could not be read — the permission scope below stays \"Not observed\".",
+    "nameLabel": "Name",
+    "providerLabel": "provider",
+    "clientIdLabel": "client id",
+    "issuerLabel": "issuer",
+    "issuerHint": "Only providers without a dedicated config need this",
+    "authorizeLabel": "Authorization URL",
+    "tokenLabel": "Token URL",
+    "submit": "Register",
+    "submitting": "Registering…",
+    "created": "Registered connector \"{name}\".",
+    "createFailed": "Could not register the connector.",
+    "secretNotice": "The client secret is not stored here. It goes into the AWS credential store and only its location is recorded."
+  },
+  "repo": {
+    "title": "Repository connection",
+    "description": "Connect the Git repository that plugins are published to. Each publish is recorded as a commit in that repository.",
+    "status": {
+      "connected": "Connected",
+      "verified": "Verified",
+      "error": "Error"
+    },
+    "emptyTitle": "No repository is connected",
+    "emptyDescription": "Connect a GitHub repository below to start publishing.",
+    "current": "Current connection",
+    "provider": "Provider",
+    "repository": "Repository",
+    "connectedAt": "Connected at",
+    "verify": "Check connection",
+    "verifying": "Checking…",
+    "verifyOk": "Access is fine",
+    "verifyFailed": "Verification failed",
+    "change": "Change connection",
+    "form": {
+      "titleNew": "Connect a repository (GitHub)",
+      "titleAgain": "Reconnect the repository (GitHub)",
+      "repoUrl": "Repository URL",
+      "token": "Access token",
+      "tokenHint": "A fine-grained PAT with Contents write permission is required. The token is not shown again after it is saved.",
+      "connect": "Connect",
+      "connecting": "Connecting…",
+      "reconnect": "Reconnect",
+      "cancel": "Cancel",
+      "connectFailed": "Connection failed"
+    }
+  }
+}

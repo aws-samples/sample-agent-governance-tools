@@ -1,0 +1,313 @@
+{
+  "page": {
+    "title": "거버넌스 도구",
+    "tab": {
+      "registry": "도구 레지스트리",
+      "tiers": "등급별 구성",
+      "mcpDrift": "MCP 도구 · 민감도"
+    },
+    "loadError": "도구 목록을 불러오지 못했어요. API 서버(:9100)가 떠 있는지 확인해 주세요."
+  },
+  "registry": {
+    "filter": {
+      "area": "영역",
+      "status": "상태",
+      "all": "전체",
+      "statusActive": "활성",
+      "statusStaged": "준비",
+      "searchPlaceholder": "도구 검색"
+    },
+    "column": {
+      "tool": "도구",
+      "area": "영역",
+      "version": "버전",
+      "license": "라이선스",
+      "targetAssets": "대상 자산",
+      "status": "상태",
+      "appliedTiers": "적용등급",
+      "deploy": "배포"
+    },
+    "empty": "조건에 맞는 도구가 없어요.",
+    "deployed": "배포됨",
+    "notDeployed": "미배포",
+    "summary": "{total}개 도구 · 활성 {active} · 준비 {staged}."
+  },
+  "tiers": {
+    "intro": "각 등급에서 켤 도구를 정의해요. 필수=통과해야 승인 · 경고=실패해도 통과(기록) · —=미적용. 이 매트릭스가 자산 상세 판정의 게이트 파이프라인을 결정해요(SoT).",
+    "action": {
+      "simulating": "계산 중…",
+      "preview": "변경 영향 확인",
+      "saving": "저장 중…",
+      "save": "저장",
+      "saved": "저장됨"
+    },
+    "error": {
+      "save": "저장 중 오류가 발생했어요.",
+      "preview": "미리보기를 계산하지 못했어요."
+    },
+    "preview": {
+      "title": "변경 영향",
+      "subtitle": "저장 전 재판정 결과",
+      "affected": "{count}개 영향",
+      "noVerdictChange": "판정이 바뀌는 자산이 없어요.",
+      "byAssetType": "자산 유형별",
+      "samples": "변경 예시"
+    },
+    "column": {
+      "area": "영역",
+      "tool": "도구"
+    },
+    "footer": {
+      "writable": "셀을 바꾼 뒤 [저장]하세요. 통과정책·임계치는 후속 단계에서 추가돼요.",
+      "readOnly": "읽기 전용 — 등급 편집은 admin 권한이 필요해요."
+    }
+  },
+  "drift": {
+    "loadError": "도구 드리프트 상태를 불러오지 못했어요. API 서버(:9100)가 떠 있는지, admin 권한인지 확인해 주세요.",
+    "emptyAssets": "등록된 MCP 자산이 없어요.",
+    "legend": {
+      "title": "Target 변경은 전파 대기",
+      "propagation": "민감도 승인 기록은 남지만 배포된 Target 구성은 IA-68 전파 경로가 준비될 때까지 바뀌지 않아요. 배포형 미분류 도구는 어떤 Target에도 들어가지 않아 호출할 수 없어요.",
+      "connectedRemoval": "상류에서 사라진 연결형 도구는 Gateway Target을 명시 동기화하고 완료와 후속 부재를 확인해 정리해요. 연결형 신규 도구의 실제 호출 가능성은 확인 전까지 알 수 없고, 배포형 도구 제거는 IA-68에서 진행해요.",
+      "deployedMissing": "배포형 MISSING 도구는 Target에 남아 호출 가능성이 확인되지 않았고, per-agent 정책이 남은 Gateway에서는 정책 갱신도 막힐 수 있어요. IA-53 컷오버 상태를 확인한 뒤 IA-68에서 제거해요.",
+      "derivedTarget": "Target 열은 민감도 태그에서 계산한 읽기 전용 예상값이에요. 실제 Gateway 적용 여부는 정책 화면의 실물 대조 결과로 확인해요."
+    },
+    "stateMeaning": {
+      "DISCOVERED": "MCP 에 새로 나타났고 아직 민감도 태그가 없어요",
+      "ACTIVE": "태깅되고 원장에 반영됐어요",
+      "CHANGED": "스키마·설명이 바뀌었어요 (이전 태그로 계속 불려요)",
+      "MISSING": "상류 목록에서 사라졌고 Target 정리 상태를 확인 중이에요",
+      "RETIRED": "Target catalog 동기화와 후속 부재 확인 완료"
+    },
+    "callability": {
+      "reappearedUnverified": "상류 목록에 다시 나타났어요 · 실제 호출 가능성은 확인하지 못했어요",
+      "discoveredUnverified": "상류 목록에 나타났어요 · 실제 호출 가능성은 확인하지 못했어요",
+      "missingConnected": "상류 목록에서 사라졌어요 · Target 동기화 완료를 확인하지 못했어요",
+      "missingDeployed": "상류 목록에서 사라졌지만 배포된 Target에는 남아 있어요 · per-agent 정책이 남아 있으면 정책 갱신이 막혀요 · 제거는 IA-68",
+      "unverified": "실제 호출 가능성은 확인하지 못했어요",
+      "callable": "호출 가능",
+      "nobodyDiscovered": "아무도 못 불러요",
+      "nobodyRetired": "아무도 못 불러요 (Target 동기화 완료)",
+      "nobodyUntagged": "아무도 못 불러요 (민감도 미지정)"
+    },
+    "target": {
+      "syncPendingLabel": "동기화 미완료",
+      "syncPendingDetail": "연결형 Target을 명시 동기화하고 완료와 후속 부재를 다시 확인해요",
+      "previousSensitivityLabel": "직전 민감도 {sensitivity}",
+      "previousSensitivityUnknownLabel": "직전 민감도 확인 불가",
+      "missingDeployedDetail": "배포된 Target에는 남아 있어요 · per-agent 정책 잔존 시 정책 갱신 차단 위험 · 제거는 IA-68",
+      "connectedLabel": "분할 불가(연결형)",
+      "connectedRetiredDetail": "명시적 동기화 완료와 후속 상류 부재를 확인했어요",
+      "connectedDetail": "연결형 자산은 민감도별 Target으로 나누지 않아요",
+      "unknownLabel": "확인 불가",
+      "unknownDetail": "민감도를 확인하지 못해 Target을 계산할 수 없어요",
+      "noneLabel": "없음",
+      "noneDetail": "아무도 못 불러요",
+      "derivedDetail": "태그로 계산한 예상값 · 실제 적용 여부는 정책 화면에서 확인"
+    },
+    "quota": {
+      "loading": "Target 쿼터를 읽는 중…",
+      "observationFailed": "쿼터 관측 응답을 불러오지 못했어요",
+      "unknownLabel": "Target 쿼터 확인 불가",
+      "unknownDetail": "현재 사용량이나 적용 한도를 관측하지 못했어요",
+      "label": "Target {current} / {quota} ({percent}%)",
+      "thresholdReached": "{threshold}% 임계 도달 · 한도 상향 요청이 필요해요",
+      "thresholdNotReached": "{threshold}% 임계 미도달"
+    },
+    "nextAction": {
+      "awaitPropagation": "IA-68 전파 경로 대기",
+      "reassignSensitivity": "사라졌다 다시 나타났어요 — 민감도를 다시 정해주세요",
+      "assignSensitivity": "민감도를 정해주세요",
+      "recheckAuthorization": "인가 조건을 재확인해 주세요",
+      "recheckTargetSync": "Target 동기화를 다시 확인해요",
+      "cutoverThenRemove": "IA-53 컷오버 확인 · IA-68에서 Target 제거",
+      "none": "—"
+    },
+    "changeStatus": {
+      "PENDING_APPROVAL": "승인 대기",
+      "APPROVED_PENDING_PROPAGATION": "승인됨·전파 대기(IA-68)",
+      "APPLYING": "이동 중",
+      "APPLIED": "적용 완료",
+      "FAILED": "이동 실패",
+      "recoveryNeeded": "이동 복구 필요"
+    },
+    "diff": {
+      "added": "추가: {fields}",
+      "removed": "삭제: {fields}",
+      "requiredAdded": "필수로 바뀜: {fields}",
+      "requiredRemoved": "필수 아님으로 바뀜: {fields}"
+    },
+    "lastChecked": {
+      "never": "아직 확인한 적 없어요",
+      "unreadable": "마지막 확인 시각을 읽을 수 없어요",
+      "justNow": "마지막 확인 방금 전",
+      "minutes": "마지막 확인 {minutes}분 전",
+      "hours": "마지막 확인 {hours}시간 전",
+      "days": "마지막 확인 {days}일 전"
+    },
+    "banner": {
+      "summary": "신규 {discovered} · 변경 {changed} · 사라짐 {missing}",
+      "checkFailed": "MCP 조회 실패",
+      "unknownHeadline": "{asset} — 지금 상태를 확인하지 못했어요",
+      "unknownDetail": "{checked} · {reason} · 아래 상태는 마지막 관측 결과예요",
+      "neverCheckedHeadline": "{asset} — 등록 기록만 있어요",
+      "neverCheckedDetail": "{checked} · 아래는 등록 시점 목록이에요 · {summary}",
+      "driftHeadline": "{asset} — 목록이 어긋났어요",
+      "driftDetail": "{checked} · MCP 가 도구를 바꿨어요 · {summary}",
+      "okHeadline": "{asset} — 목록이 일치해요",
+      "okDetail": "{checked} · 도구 {count}개"
+    },
+    "source": {
+      "none": "없음",
+      "label": {
+        "descriptor": "descriptor",
+        "name_guess": "이름 추정",
+        "auto": "자동 분류",
+        "admin": "관리자 지정",
+        "unknown": "출처 미기록"
+      },
+      "meaning": {
+        "descriptor": "MCP 서버가 tools/list 에서 직접 선언했어요",
+        "name_guess": "도구 이름의 첫 낱말로 우리가 짐작했어요 — 확인이 필요해요",
+        "auto": "등록 시점 자동 분류가 채웠어요 — 확인이 필요해요",
+        "admin": "관리자가 확정했어요",
+        "unknown": "태그는 있는데 출처 기록이 없어요 — 확인이 필요해요"
+      }
+    },
+    "editability": {
+      "missing": "MCP 에서 사라진 도구예요 — 없는 도구의 민감도는 정할 수 없어요",
+      "retired": "정리(회수)된 도구예요"
+    },
+    "groups": {
+      "nobody": "아무도 못 불러요",
+      "all": "전체 등급",
+      "only": "{group} 만"
+    },
+    "impact": {
+      "unknown": "확인 불가 — {reason}",
+      "none": "0개 — 아직 아무도 쓰지 않아요",
+      "withNames": "{count}개 — {names}{more}",
+      "more": " 외 {count}개",
+      "countOnly": "{count}개"
+    },
+    "saveBlocked": {
+      "computing": "영향을 계산하는 중이에요",
+      "noOp": "지금 값과 같아요",
+      "reasonRequired": "위험도를 낮추는 변경이에요 — 사유를 5자 이상 적어 주세요"
+    },
+    "approvalBlocked": {
+      "computing": "영향을 계산하는 중이에요",
+      "agentsUnknownFallback": "영향받는 agent를 확인하지 못했어요",
+      "agentsUnknown": "영향 agent 확인 불가 — {reason}"
+    },
+    "history": {
+      "title": "민감도 변경 이력",
+      "untagged": "미분류",
+      "loading": "읽는 중…",
+      "loadFailedInline": "이력을 읽지 못했어요: {error}",
+      "loadFailed": "이력을 읽지 못했어요.",
+      "empty": "아직 관리자가 바꾼 기록이 없어요.",
+      "groupsGained": "· 얻은 등급 {groups}",
+      "reason": "사유: {reason}",
+      "impactedAgents": "영향 agent: {names}",
+      "stage": {
+        "requested": "요청",
+        "impact_changed": "영향 변경·재확인 필요",
+        "approved": "승인",
+        "retrying": "재시도",
+        "moved": "이동",
+        "failed": "실패",
+        "approvedPendingPropagation": "승인됨·전파 대기(IA-68)"
+      }
+    },
+    "asset": {
+      "historyOpen": "변경 이력 닫기",
+      "historyClosed": "변경 이력",
+      "resyncing": "읽는 중…",
+      "resync": "다시 읽기",
+      "resyncFailedInline": "다시 읽기 실패: {error}",
+      "resyncFailed": "다시 읽기에 실패했어요."
+    },
+    "column": {
+      "tool": "도구",
+      "state": "상태",
+      "sensitivity": "민감도",
+      "derivedTarget": "Target (파생)",
+      "callableTiers": "부를 수 있는 등급",
+      "source": "출처",
+      "nextAction": "다음 행동"
+    },
+    "row": {
+      "emptyLedger": "이 자산의 도구 원장이 비어 있어요. \"다시 읽기\" 로 채울 수 있어요.",
+      "descriptionChanged": "설명이 바뀌었어요",
+      "editSensitivity": "{tool} 민감도 변경",
+      "untagged": "— 미분류 —",
+      "change": "변경",
+      "previousSensitivity": "직전 {sensitivity}"
+    }
+  },
+  "dialog": {
+    "title": "민감도 확정",
+    "description": "<mono>{tool}</mono> · {asset} — 이 딱지가 어느 등급이 이 도구를 부를 수 있는지 결정해요.",
+    "cancel": "취소",
+    "sensitivityLabel": "민감도",
+    "untagged": "— 미분류 —",
+    "currentSource": "현재 출처: <src>{sourceLabel}</src> · 확정하면 <b>관리자 지정</b> 이 돼요",
+    "planError": "영향을 계산하지 못했어요: {error} — 확인하지 못한 채로는 저장하지 않아요.",
+    "previewFailed": "영향을 계산하지 못했어요.",
+    "saveFailed": "저장에 실패했어요.",
+    "saveFailedInline": "저장 실패: {error}",
+    "moveFailed": "이동에 실패했어요.",
+    "reasonLabel": "사유 (필수) — 위험도를 낮추는 변경이에요",
+    "reasonPlaceholder": "왜 낮춰도 안전한지 적어 주세요. 이 사유는 감사 이력에 남아요.",
+    "blocked": {
+      "awaitPropagationPath": "IA-68 전파 경로가 준비되기를 기다리고 있어요",
+      "awaitMove": "이동 처리가 끝나기를 기다리고 있어요",
+      "notRetryable": "재시도할 수 없는 실패예요"
+    },
+    "action": {
+      "busy": "처리 중…",
+      "approveThenWait": "승인 후 전파 대기",
+      "approvedPendingPropagation": "승인됨·전파 대기(IA-68)",
+      "retryStalledMove": "중단된 이동 재시도",
+      "retryMove": "이동 재시도",
+      "requestDowngrade": "하향 승인 요청",
+      "requestChange": "변경 요청"
+    },
+    "changeState": {
+      "requestId": "변경 요청 <mono>{id}</mono> · {status}",
+      "sensitivity": "민감도: {before} → {after}",
+      "target": "Target: {before} → {after}",
+      "untagged": "미분류",
+      "targetNone": "없음",
+      "agents": "영향 agent: {value}",
+      "agentCount": "{count}개",
+      "agentsUnknown": "확인 불가 · {reason}",
+      "retryHint": " · 좌표를 보존해 재시도할 수 있어요"
+    },
+    "plan": {
+      "title": "전파 후 예상 영향",
+      "callableTiers": "부를 수 있는 등급: <b>{before}</b> → <b>{after}</b>",
+      "groupsGained": "새로 부를 수 있게 되는 등급: <b>{groups}</b>",
+      "groupsLost": "못 부르게 되는 등급: <b>{groups}</b>",
+      "state": "상태: {before} → <b>{after}</b>",
+      "untaggedConsequence": "미분류로 두면 <badge>{consequence}</badge>",
+      "consequenceConnected": "실제 호출 가능성 확인 불가",
+      "consequenceDeployed": "아무도 못 불러요"
+    }
+  },
+  "badge": {
+    "untagged": "미분류"
+  },
+  "disclosure": {
+    "unobservedBadge": "등급 확인 못함",
+    "sourceLabel": "출처",
+    "source": {
+      "unknown": "이 등급의 출처를 확인하지 못했어요.",
+      "descriptor": "MCP가 직접 선언한 등급이에요.",
+      "nameGuess": "플랫폼이 도구 이름에서 짐작한 등급이에요 — MCP 저자가 선언한 값이 아니에요.",
+      "auto": "플랫폼이 등록 시점 자동 분류(LLM 또는 보수적 기본)로 정한 등급이에요 — MCP 저자가 선언한 값이 아니에요.",
+      "admin": "관리자가 확인하고 확정한 등급이에요."
+    }
+  }
+}

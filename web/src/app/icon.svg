@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Copyright Amazon.com, Inc. or its affiliates. SPDX-License-Identifier: MIT-0 -->
+  <rect width="32" height="32" rx="7" fill="#176b52"/>
+  <path d="M7 25 14 7h4l7 18h-5l-1.2-4H13l-1.2 4Zm7.4-8h3.2L16 12Z" fill="#fff"/>
+</svg>

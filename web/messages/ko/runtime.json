@@ -1,0 +1,67 @@
+{
+  "comingSoon": {
+    "domain": "런타임",
+    "breadcrumb": "런타임",
+    "summary": "MCP·agent를 구동해 공용 endpoint를 제공해요. 로컬에서 만든 agent를 배포하면 AgentCore Runtime에서 실행되고, 단일 게이트웨이를 통해 복사 가능한 endpoint가 나와요.",
+    "items": {
+      "deploy": "배포 — agent/MCP 컨테이너 구동 (ARM64, AgentCore Runtime)",
+      "gateway": "게이트웨이 — 단일 endpoint + tool 이름으로 라우팅, 인증·보안 일괄 적용",
+      "endpoint": "endpoint — 복사 가능한 공용 주소 제공 (다른 사람·시스템이 공통 사용)",
+      "routing": "agent형/app형 자동 분기 — 일반 앱은 별도 호스팅으로 라우팅"
+    },
+    "source": "Runtime + Gateway (단일 게이트웨이 target 집계)"
+  },
+  "redeploy": {
+    "shared": {
+      "cancel": "취소",
+      "starting": "시작 중…",
+      "submit": "재배포",
+      "versionBump": "현재 버전 <code>v{version}</code> → 새 버전으로 올라가요",
+      "rescanNotice": "업로드한 소스로 다시 빌드하고 거버넌스 스캔(시크릿·SAST·CVE)을 다시 통과해야 해요. 스캔에서 반려되면 카탈로그에서 반려 상태로 표시돼요.",
+      "fileCount": "{count}개 파일",
+      "skippedBinary": "비텍스트 파일은 제외됐어요: <code>{paths}</code>",
+      "startedTitle": "재배포를 시작했어요.",
+      "startedBody": "{name} · v{version} 으로 올라가요.",
+      "startFailed": "재배포를 시작하지 못했어요."
+    },
+    "agent": {
+      "title": "에이전트 재배포",
+      "description": "<code>{name}</code> 의 코드를 갱신해요. 이름과 endpoint는 그대로 유지되고, 리뷰·조회수도 남아요.",
+      "pickFolder": "📁 agent 소스 폴더 선택",
+      "needsEntry": "루트에 <code>main.py</code> 가 있어야 해요(codezip 진입점).",
+      "needsCard": "루트에 <code>agent-card.json</code> 이 있어야 해요."
+    },
+    "mcp": {
+      "title": "MCP 재배포",
+      "description": "<code>{name}</code> 의 코드를 갱신해요. 이름과 endpoint(Gateway URL)는 그대로 유지되고, 리뷰·조회수도 남아요.",
+      "pickFolder": "📁 MCP 소스 폴더 선택",
+      "needsEntry": "MCP 진입점이 필요해요 — <code>{hints}</code> 중 하나가 루트(또는 하위 폴더)에 있어야 해요."
+    }
+  },
+  "migrateHarness": {
+    "title": "Harness를 코드로 전환",
+    "description": "현재 DEFAULT Harness를 내보내고 같은 카탈로그 레코드를 zip Runtime으로 전환해요.",
+    "close": "닫기",
+    "exporting": "내보내는 중...",
+    "exportCode": "코드 내보내기",
+    "migrate": "zip 마이그레이션",
+    "buildTypeLegend": "빌드 형식",
+    "buildType": {
+      "codezip": "CodeZip",
+      "container": "Container (미지원)"
+    },
+    "phaseLabel": "상태",
+    "scanLabel": "보안 검사",
+    "scanPending": "진행 중",
+    "notesHeading": "EXPORT_NOTES.md 검토",
+    "notesHint": "환경 변수, 인증, 의존성, 도구 설정을 Runtime 배포 전에 확인해 주세요.",
+    "notesReviewed": "내보내기 노트를 검토했어요.",
+    "downloadZip": "ZIP 다운로드",
+    "exportDoneTitle": "코드 내보내기가 끝났어요.",
+    "exportDoneBody": "검사 결과와 EXPORT_NOTES.md를 확인해 주세요.",
+    "exportFailed": "코드 내보내기에 실패했어요.",
+    "downloadFailed": "ZIP을 내려받지 못했어요.",
+    "migrateStartedTitle": "zip Runtime 마이그레이션을 시작했어요.",
+    "migrateFailed": "마이그레이션을 시작하지 못했어요."
+  }
+}

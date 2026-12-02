@@ -1,0 +1,220 @@
+{
+  "assets": {
+    "title": "Asset inventory",
+    "subtitle": "All assets by ownership, status, and overlap. Invocations, cost, and quality are filled in once measurement is implemented.",
+    "refresh": "Refresh now",
+    "refreshing": "Refreshing…",
+    "loadError": "Could not load the inventory.",
+    "kpi": {
+      "total": "Total assets",
+      "noAssets": "No assets",
+      "unscanned": "Unscanned",
+      "unscannedNote": "Assets with no security scan run yet",
+      "overlapHigh": "Overlap high",
+      "overlapHighNote": "Owner consolidation review recommended",
+      "gatewayTargetMissing": "No Gateway target",
+      "gatewayTargetMissingNote": "MCP registered with no Gateway connection — cannot be called",
+      "invocations": "Total invocations",
+      "invocationsNote": "Wired once Evaluation telemetry is implemented"
+    },
+    "table": {
+      "title": "Asset inventory",
+      "hint": "Click a header to sort · click a row for review detail",
+      "empty": "No asset matches the filter",
+      "column": {
+        "name": "Asset",
+        "assetType": "Type",
+        "ownerTeam": "Owner team",
+        "ownerUser": "Owner",
+        "model": "Model",
+        "version": "Version",
+        "status": "Status",
+        "risk": "Risk",
+        "authorizationEnforcement": "Authorization enforcement",
+        "overlap": "Overlap",
+        "invocations": "Invocations",
+        "tokens": "Tokens",
+        "quality": "Quality"
+      },
+      "footer": {
+        "shown": "Showing {shown} of {total}",
+        "notMeasuredLegend": "= measurement not implemented (not a missing value)",
+        "missingOwnerLegend": "= owner information missing"
+      }
+    },
+    "filter": {
+      "all": "All",
+      "gap": "Gaps only"
+    },
+    "cell": {
+      "missing": "Empty",
+      "unscanned": "Unscanned",
+      "notApplicable": "Not applicable",
+      "authorization": {
+        "enforcing": "Enforcing",
+        "logOnly": "LOG ONLY",
+        "unmanaged": "Unmanaged",
+        "unknown": "Not observed",
+        "sourceTitle": "Observation source: {source}"
+      },
+      "gatewayTarget": {
+        "ready": "Connected",
+        "provisioning": "No target",
+        "unmanaged": "Unmanaged",
+        "unknown": "Not observed",
+        "provisioningTitle": "Registered, but the Gateway has no target — this asset cannot be called. It may be the remains of a failed registration.",
+        "descriptorTitle": "By Registry descriptor: {state}"
+      },
+      "overlap": {
+        "notReviewed": "Not reviewed",
+        "reviewing": "Reviewing",
+        "failed": "Review failed",
+        "none": "No overlap"
+      },
+      "ownerUnknown": "Name unavailable"
+    },
+    "panel": {
+      "overlapCandidates": {
+        "title": "Overlap candidates",
+        "empty": "No overlap candidate",
+        "detailLink": "Detail →"
+      },
+      "unused": {
+        "title": "Unused 90+ days",
+        "blockedBy": "Wired once usage telemetry is implemented"
+      },
+      "ownerChange": {
+        "title": "owner status change",
+        "hint": "HR system integration",
+        "blockedBy": "Wired once the internal HR system integration is implemented"
+      },
+      "topCost": {
+        "title": "Top cost assets",
+        "hint": "Per agent · tokens",
+        "blockedBy": "Wired once model cost visibility is implemented"
+      },
+      "anomaly": {
+        "title": "Anomalous usage detection",
+        "hint": "Sharp change from baseline",
+        "blockedBy": "Wired once invocation telemetry is implemented"
+      }
+    }
+  },
+  "measurement": {
+    "badge": "Measurement not implemented",
+    "badgeTitle": "Measurement is not implemented yet. The value is not missing — it is not being measured.",
+    "noData": "No data"
+  },
+  "authorization": {
+    "title": "Authorization ledger inventory",
+    "subtitle": "How agent identity, tool bindings, and Cedar policy line up with the real resources",
+    "refresh": "Refresh the authorization ledger",
+    "loading": "Loading the authorization ledger",
+    "loadError": "Could not load the authorization ledger inventory.",
+    "approveFailed": "Could not record the approval.",
+    "gate": {
+      "title": "Fail-closed transition approval gate",
+      "approvedBadge": "Approval recorded for the current observation",
+      "confirm": "Record this observation snapshot as the basis for approving the transition. The setting itself is not switched.",
+      "approve": "Approve the observation",
+      "approving": "Recording",
+      "unqualified": {
+        "label": "0 tools · not qualified to observe",
+        "detail": "Gateway inventory reports 0 ACTIVE tools. With no call target to check, IH-48 independent observation qualification cannot be confirmed, so this snapshot cannot be approved."
+      },
+      "registryIncomplete": {
+        "label": "Deployed agent evaluation incomplete",
+        "detail": "APPROVED Runtime agents that require authorization were not evaluated in the authorization inventory. The evaluation is incomplete, so it cannot be approved."
+      },
+      "unobservable": {
+        "label": "Cannot observe",
+        "detail": "The current state could not be observed, so the gate cannot be approved."
+      },
+      "notApplicable": {
+        "label": "No target",
+        "detailTargetsEmpty": "There is no APPROVED Runtime agent that needs an authorization ledger row. 0 targets alone is not grounds to approve the transition.",
+        "detail": "No agent is subject to authorization."
+      },
+      "impact": {
+        "label": "{count, number} affected",
+        "detail": "{affected, number} of {evaluated, number} evaluated have authorization_verdict=unknown and would be newly blocked by the fail-closed transition."
+      }
+    },
+    "approvalHistory": {
+      "unreadableLabel": "Approval basis unreadable",
+      "unreadableReasonFallback": "Read-failure reason not identified",
+      "observedLabel": "Approval basis confirmed"
+    },
+    "detailsUnavailable": {
+      "title": "Could not observe the detail data.",
+      "reasonFallback": "Observation-failure reason not identified"
+    },
+    "approvalCurrency": {
+      "current": "Matches the current observation",
+      "stale": "Expired · differs from the current observation"
+    },
+    "latestApproval": {
+      "prefix": "Last approval: {approver}",
+      "affected": "{count, number} affected at the time"
+    },
+    "summary": {
+      "title": "Totals",
+      "observed": "Observed",
+      "incomplete": "Observation incomplete",
+      "metric": {
+        "missingClientReference": "Reference to a client that does not exist",
+        "orphanClients": "Orphan Cognito client",
+        "catalogOrphans": "Catalog orphan",
+        "evaluated": "Transition evaluation targets",
+        "unknownAuthorization": "Authorization not observed"
+      }
+    },
+    "observation": {
+      "unknown": "Not observed",
+      "noEntries": "No entries"
+    },
+    "agents": {
+      "title": "Three axes per agent",
+      "count": "{count, plural, =0 {no agents} =1 {1 agent} other {# agents}}",
+      "empty": "No agent in the ledger",
+      "verdictColumn": "Comparison result",
+      "noClient": "No client",
+      "principal": "principal {value}",
+      "none": "None",
+      "exists": "Exists",
+      "absent": "Absent",
+      "catalogAbsent": "No record",
+      "claimPresent": "Aligned",
+      "claimAbsent": "None",
+      "cedar": {
+        "unknown": "Cedar not observed",
+        "inSync": "in sync {count}",
+        "stale": "stale {count}",
+        "drift": "drift {count}",
+        "missing": "missing {count}",
+        "empty": "No Cedar policy",
+        "summary": "Cedar {states}"
+      },
+      "verdict": {
+        "coherent": "Aligned",
+        "diverged": "Diverged",
+        "notApplicable": "No target",
+        "unknown": "Not observed"
+      }
+    },
+    "cleanup": {
+      "title": "Cleanup candidates",
+      "reportOnly": "Report only",
+      "empty": "No candidate",
+      "group": {
+        "agentArtifact": "Agent authorization artifact",
+        "orphanClients": "Orphan Cognito client",
+        "unmanagedPolicies": "Cedar policy not owned by the ledger"
+      },
+      "resourcePolicy": "{count, plural, =1 {1 policy} other {# policies}}",
+      "resourceFallback": "Ledger artifact",
+      "reasonCatalogRecordMissing": "No catalog record",
+      "noName": "No name"
+    }
+  }
+}

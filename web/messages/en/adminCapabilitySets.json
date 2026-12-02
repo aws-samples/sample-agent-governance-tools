@@ -1,0 +1,109 @@
+{
+  "page": {
+    "title": "Permission group definitions (not used for authorization)",
+    "description": "The capability labels and permission groups defined here are no longer used for tool authorization."
+  },
+  "notice": {
+    "title": "This screen no longer affects tool authorization (ADR-0099)",
+    "layers": "Tool authorization has two layers — <b>the agent's tool approval</b> (the «Tool authorization approval» screen) and <b>a person's or group's tool grant</b> (the «Tool callers» screen). Capability labels and permission groups were taken out of that decision. Widening or narrowing a ceiling here opens or blocks no tool.",
+    "whyKept": "The screen is kept because it is <b>the only screen that can create and edit</b> a <code>Connection</code> record — you need it to view or roll back existing records. The credential broker (STS broker) that reads this record's <code>role_arn</code> and <code>credential_mode</code> is <b>not used in any production path yet</b>."
+  },
+  "list": {
+    "loading": "Loading permission groups",
+    "loadError": "Could not load the permission groups.",
+    "sectionTitle": "Permission groups",
+    "sectionDescription": "One group is the unit assigned to a user or a tool.",
+    "ceilingCount": "Ceiling: {count, plural, =1 {1 capability} other {# capabilities}}"
+  },
+  "presets": {
+    "load": "Load example permission groups",
+    "loading": "Loading…",
+    "successTitle": "Loaded the example permission groups.",
+    "successDetail": "Added {created}, skipped {skipped} that already existed.",
+    "errorTitle": "Could not load the example permission groups."
+  },
+  "actions": {
+    "backToList": "Back to list",
+    "addGroup": "Add permission group"
+  },
+  "empty": {
+    "title": "No permission group is defined yet.",
+    "description": "Once you create the first group, you can pick it in the Agent × Tool matrix and in user grants.",
+    "action": "Add the first permission group"
+  },
+  "createForm": {
+    "title": "New permission group",
+    "idHint": "The server generates the group ID (an admin cannot choose it).",
+    "nameLabel": "Group name",
+    "namePlaceholder": "e.g. Invoice management",
+    "ceilingLabel": "Capability ceiling",
+    "ceilingHint": "Separate with commas or line breaks",
+    "ceilingHelp": "These are permission names an admin creates, not MCP tool names. Use the <mono>'{'domain'}'.'{'action'}'</mono> form (e.g. <mono>invoice.read</mono>). It must start with a lowercase letter, and the ceiling is this group's maximum allowed range.",
+    "nameRequired": "Enter a group name.",
+    "ceilingRequired": "Enter at least one capability for the ceiling.",
+    "saveFailed": "Could not save the permission group."
+  },
+  "editForm": {
+    "title": "Group settings",
+    "fieldsRequired": "Enter a group name and a capability ceiling.",
+    "foreignRecord": "<b>This record is not a permission group created by this screen</b> (kind=<mono>{kind}</mono>). It was registered as a business-system connection, so it carries connection details such as target. Here you only edit the name, status, and ceiling, and target is left untouched.",
+    "nameLabel": "Group name",
+    "statusLabel": "Status",
+    "ceilingLabel": "Capability ceiling",
+    "ceilingHint": "Separate with commas or line breaks",
+    "save": "Save group",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "saveFailed": "Could not update the permission group.",
+    "disabledNote": "Leaving the group Disabled makes every tool call that requires this group DENY (decision 6)."
+  },
+  "narrow": {
+    "title": "Narrowing the capability ceiling",
+    "description": "Capabilities dropped from the ceiling: {removed}\n\n{impact}\nContinue?",
+    "confirmLabel": "Narrow ceiling",
+    "impactUnknown": "⚠️ Could not check the impact (failed to load the grant list). Whether any grant is affected is unknown.",
+    "impactAffected": "{count, plural, =1 {1 active grant} other {# active grants}} using this capability will DENY from the next call (decision 8).",
+    "impactNone": "No active grant is affected. Still, if an asset policy requires this capability, that tool call will DENY."
+  },
+  "capabilities": {
+    "description": "The permissions this group actually grants within the ceiling.",
+    "loading": "Loading capabilities",
+    "loadError": "Could not load the capabilities.",
+    "empty": "No capability is defined yet.",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. invoice.read",
+    "statusLabel": "Status",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "What this permission means for the business",
+    "operationsLabel": "Operations (note only)",
+    "operationsHint": "Comma-separated · not used in the decision",
+    "deleteAria": "Delete {name}",
+    "delete": "Delete",
+    "save": "Save capabilities",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "saveFailed": "Could not save the capabilities.",
+    "nameRequired": "Enter a name for every capability.",
+    "nameDuplicate": "Capability names cannot be duplicated.",
+    "outsideCeiling": "{name} is not included in this group's ceiling.",
+    "conflict": "Someone else saved first, so the list was reloaded. Review your changes and save again.",
+    "grantedSummary": "Granted when this group is assigned: {granted} — every capability that is ACTIVE and within the ceiling.",
+    "grantedNone": "none"
+  },
+  "resync": {
+    "title": "Drift check (read only)",
+    "noDrift": "No drift",
+    "hasDrift": "Drift found",
+    "description": "Changing the group does not propagate to existing grants or asset policies. This layer is out of the tool authorization decision (ADR-0099), so drift does not block any tool — this check is for auditing legacy rows. The bulk update action was removed (ADR-0112).",
+    "collapse": "Collapse",
+    "expand": "Check drift",
+    "refresh": "Refresh",
+    "checking": "Checking…",
+    "notRequested": "Not checked yet. This check reads the whole catalog plus the policy list of every asset, so it makes many requests — run it only when you need it.",
+    "observingAria": "Checking drift",
+    "unreadable": "Could not load the drift state. Try again.",
+    "refreshFailed": "Could not reload the drift state.",
+    "inSync": "Existing grants and policies match the current group.",
+    "driftSummary": "{grants} grants / {policies} policies differ from this group."
+  }
+}

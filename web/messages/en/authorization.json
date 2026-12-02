@@ -1,0 +1,955 @@
+{
+  "chain": {
+    "layer": {
+      "toolBinding": {
+        "title": "binding",
+        "hint": "Is this agent approved to call this operation (the asset version check happens here too)"
+      },
+      "humanGrant": {
+        "title": "Person grant",
+        "hint": "Can the grant subject (person or group) call this tool"
+      }
+    },
+    "assetBadge": {
+      "registryUnobserved": {
+        "label": "Registry not observed",
+        "detail": "The registry lookup failed, so we could not confirm whether the asset exists. This is not read as absence."
+      },
+      "approvalUnobserved": {
+        "label": "Approval state unknown",
+        "detail": "Check the current approval state again once the registry lookup recovers."
+      },
+      "registryFound": {
+        "label": "Found in registry",
+        "detail": "This asset was found in the registry."
+      },
+      "registryMissing": {
+        "label": "Not found in registry",
+        "detail": "The registry lookup succeeded and this asset was not found."
+      },
+      "approvalAssetMissing": {
+        "label": "Approval state unknown",
+        "detail": "The asset was not found in the registry, so the current approval state cannot be read."
+      },
+      "approved": {
+        "label": "Asset approved",
+        "detail": "The asset is currently APPROVED."
+      },
+      "notApproved": {
+        "label": "Not currently approved",
+        "detail": "The asset is not currently APPROVED. It may be in another state, including a transient one such as CREATING or UPDATING."
+      }
+    },
+    "layerMessage": {
+      "satisfied": "Satisfied.",
+      "deferredToRowExpand": "Not checked yet — neither a pass nor a denial. Expand the row to check it.",
+      "bindingRequested": "The request is still waiting for approval. You can approve it on this screen.",
+      "bindingRejected": "This request was rejected. It has to be requested again.",
+      "bindingRevoked": "This binding has a revoke request. Allow it again on the Agent × Tool screen.",
+      "duplicateGatewayAction": "{count} approved rows point at the same Gateway tool name (asset versions {versions}). The enforcement point denies both in this case — revoke the older-version binding.",
+      "assetVersionMismatch": "This asset moved to v{currentVersion} but this approval points at v{bindingVersion}. Adding more rows does not help — re-registration does not inherit approval (ADR-0090), so it has to be requested again on the current version.",
+      "assetVersionUnknown": "The current version of this asset was not observed — that is grey, not a pass (ADR-0037 §4). Approval stays closed until the version row is filled.",
+      "humanGrantMissing": "The grant subject has no permission to call this tool. You can grant it on this screen.",
+      "subjectGroupsUnobserved": "The requester groups could not be read, so the group permission was not decided. This cannot be read as a pass.",
+      "requesterNotInDirectory": "Requester «{principalId}» is not in the user directory (a system-created request or a deleted account). Pick the person who should receive the permission."
+    },
+    "action": {
+      "approveChain": "Approve and grant",
+      "grantHuman": "Grant",
+      "rerequest": "It has to be requested again on the current version",
+      "versionUnknown": "Cannot approve because the current asset version was not observed",
+      "assetNotApproved": "Cannot approve because this asset is not currently APPROVED. It may be in a transient state such as creating or updating, so check again once the asset is approved",
+      "assetObservationUnknown": "The registry did not report whether this asset exists or is approved. This is not read as absence or as not approved — check again once the lookup recovers",
+      "revokeOrphan": "The MCP asset this request points at was not found in the registry. It cannot be cleaned up here, so an operator has to check the ledger and clean it up directly",
+      "none": "Nothing to do on this screen"
+    },
+    "requesterUnknown": "(unknown)",
+    "grantPrincipalNotPicked": "Not picked",
+    "assetLabel": {
+      "registryUnobserved": "{assetId} (registry not observed)",
+      "registryMissing": "{assetId} (not in the registry)"
+    },
+    "agentLabel": {
+      "nameUnknown": "{agentId} (name not read from the registry)"
+    },
+    "agentColumnNote": {
+      "nameUnknown": "Name not read from the registry"
+    },
+    "blastRadius": {
+      "groupOpen": "Opens the «{tool}» tool to the «{group}» group.",
+      "groupMembers": "The {count} people in this group now, plus everyone who joins it later, can call it.",
+      "groupNoMembers": "Nobody is in this group right now, but everyone who joins it later can call it.",
+      "principalOpen": "Opens the «{tool}» tool to this one person.",
+      "singleTool": "This permission reaches only this one tool — no other tool is opened.",
+      "groupRevoke": "Revocation is automatic — remove the person from the group and calls are blocked within 900 seconds (delegation TTL ≤ 900s).",
+      "principalRevoke": "Revoking blocks the next call immediately."
+    },
+    "column": {
+      "agentName": "Agent",
+      "assetName": "MCP",
+      "operationId": "Tool",
+      "requestJustification": "Justification",
+      "requestedByName": "Requester",
+      "requestedByEmail": "Email",
+      "requestedAt": "Requested",
+      "approvedAt": "Approved",
+      "progress": "Progress",
+      "requester": "Requester"
+    },
+    "outcome": {
+      "approved": "approved",
+      "created": "created",
+      "reactivated": "reactivated",
+      "unchanged": "unchanged",
+      "failed": "failed"
+    },
+    "result": {
+      "provisioning": "The shared Gateway policy is activating. The ledger change and the new revision were saved but are not marked complete yet. Press again in a moment — the current state is observed again and only the remaining steps run.",
+      "failedHead": "Stopped at the «{step}» step",
+      "httpStatus": "(HTTP {status})",
+      "doneSoFar": "Done up to here — {done}.",
+      "retryHint": "Fix the cause and press again; only the remaining steps run.",
+      "emptyCompleted": "It reported completion but the step record is empty. Reload the table and check.",
+      "emptyNotStarted": "No step was started. Reload the table and check.",
+      "completed": "Approval completed ({done}).",
+      "grantRadius": "The person grant opened only this one tool for {subject}."
+    },
+    "grantSubjectGroup": "«{id}» group"
+  },
+  "toolAccess": {
+    "group": {
+      "user": "All members",
+      "admin": "Admins only"
+    },
+    "subjectLabelGroup": "{label} ({id})",
+    "status": {
+      "active": {
+        "label": "Callable"
+      },
+      "revoked": {
+        "label": "Revoked",
+        "note": "The row stays as history and calls are blocked."
+      },
+      "expired": {
+        "label": "Expired",
+        "note": "The expiry time has passed. Calls are blocked."
+      },
+      "unknown": {
+        "label": "Needs a check",
+        "note": "This state was not understood — it cannot be read as a pass."
+      }
+    },
+    "revoke": "Revoke",
+    "revokeConfirm": {
+      "title": "Revoke?",
+      "whenGroup": "A group revocation blocks calls within 900 seconds at the latest (delegation TTL ≤ 900s).",
+      "whenPrincipal": "The next call is blocked immediately.",
+      "body": "Revoke the «{tool}» call permission for {subject}? The row is not deleted; it stays as revoke history (REVOKED). {when}"
+    },
+    "principalGrantNote": "A personal grant opens the tool to that one person only. If the permission can be managed by group, the group side is easier to revoke.",
+    "listUnknown": "The person permission list was not fully observed. The rows shown may be partial, and an empty list cannot be read as no permission. Please look it up again.",
+    "nobodyCanCall": "Nobody can call this tool right now. Check registration status and revoked or expired grants, then explicitly grant access to the users or departments that need it.",
+    "page": {
+      "title": "Tool callers",
+      "description": "Manage the groups and users that can call one tool.",
+      "helpLabel": "What this screen does",
+      "help1": "To call a tool, <strong>the caller</strong> needs the permission for that tool. Once approved MCP registration succeeds, only the verified registrant receives personal READ access automatically. Configure access for other users or departments separately here. Reapproval and redeployment do not restore revoked or expired grants.",
+      "help2": "Agent-side approval is a different screen — «Tool authorization» handles whether this agent may call this tool. Both axes have to be in place for a call to work."
+    },
+    "toolsLoading": "Loading tools",
+    "toolsLoadError": "Could not load the tool list.",
+    "noAssets": {
+      "title": "No MCP tools are registered.",
+      "description": "Register an MCP asset and its tools appear here."
+    },
+    "assetSelectLabel": "MCP asset",
+    "toolListLabel": "Tools",
+    "noToolsInLedger": "The ledger knows no tools for this asset.",
+    "missingUpstream": "Missing upstream",
+    "pickTool": {
+      "title": "Pick a tool.",
+      "description": "Pick a tool on the left to see the groups and users that can call it."
+    },
+    "targetMode": {
+      "deployed": "Deployed",
+      "connected": "Connected"
+    },
+    "directoryUnobserved": "The user directory could not be read, so names and emails are empty. That is indistinguishable from «not a person», so confirm the subject once more before revoking.",
+    "grantsLoading": "Loading callers",
+    "grantsLoadError": "Could not load the callers for this tool.",
+    "table": {
+      "subject": "Subject",
+      "status": "Status",
+      "grantedBy": "Granted by",
+      "updatedAt": "Updated"
+    },
+    "subjectKind": {
+      "group": "Group",
+      "principal": "User"
+    },
+    "addPanel": {
+      "title": "Add a caller",
+      "helpLabel": "About adding",
+      "help": "Adding the same subject again does not add a row (idempotent). Adding back a revoked subject makes it callable again.",
+      "modeGroup": "Group",
+      "modePrincipal": "User",
+      "groupLabel": "Group",
+      "groupHelpLabel": "About the selectable groups",
+      "groupHelp": "Agora uses only the <code>user</code> and <code>admin</code> groups for authorization. Other Cognito groups do not reach the call-time decision, so granting to them does nothing.",
+      "oneRowPerGroup": "A group permission is <strong>one row</strong>. It is not created per person.",
+      "principalPickerHint": "Search by email or name and select one or more users.",
+      "radiusLabel": "What this permission reaches",
+      "radiusHelpLabel": "About the blast radius",
+      "radiusHelp": "One grant opens exactly <strong>one tool</strong> — the key is <code>(subject, asset_id, operation_id)</code>. The remaining radius is the <strong>person axis</strong>: grant it to a group and current members plus everyone who joins later can call it.",
+      "pickUserFirst": "Pick the user who receives the permission first.",
+      "submit": "Open call permission",
+      "processing": "Working…",
+      "refresh": "Reload",
+      "groupScopeLabel": "Group permission scope",
+      "groupScope": "This tool permission applies to current and future group members. It applies to the same tool whichever agent they use.",
+      "userScopeLabel": "User permission scope",
+      "userScope": "This tool permission applies only to the users you select. It applies to the same tool whichever agent they use."
+    },
+    "feedback": {
+      "whoGroup": "the «{group}» group",
+      "whoPrincipal": "{label}",
+      "howReactivated": "the revoked permission was restored",
+      "howOpened": "it is now callable",
+      "added": "For {who}, «{tool}»: {how}.",
+      "alreadyRevoked": "The «{tool}» permission for {subject} was already revoked.",
+      "revoked": "Revoked the «{tool}» permission for {subject}. The row stays as revoke history."
+    },
+    "requestFailed": "Could not process the request.",
+    "multiUser": {
+      "searchLabel": "Search users by email or name",
+      "searchPlaceholder": "Email or name",
+      "resultsLabel": "User search results",
+      "selectedLabel": "Selected users",
+      "selectedCount": "{count, plural, =1 {1 user selected} other {# users selected}}",
+      "remove": "Remove {label} from selection",
+      "disabledUser": "Disabled account",
+      "loadMore": "More search results",
+      "submit": "{count, plural, =1 {Grant tool access to 1 user} other {Grant tool access to # users}}",
+      "summary": "«{tool}» permission: granted to {succeeded} of {total} users",
+      "result": {
+        "succeeded": "Granted",
+        "failed": "Failed",
+        "unknown": "Outcome unconfirmed",
+        "not_sent": "Not submitted"
+      },
+      "retryHint": "Only users without a confirmed success remain selected. An unconfirmed request may have saved the permission; reload before retrying."
+    },
+    "linkedAssetMissing": "The linked MCP asset is not in this list. The first asset is selected instead; pick the target yourself.",
+    "history": {
+      "selectorTitle": "Choose MCP and tool",
+      "title": "Permissions",
+      "hint": "Users shows direct grants. Permissions granted to groups are shown in the Groups tab.",
+      "user": "User name (email)",
+      "group": "Group name",
+      "approver": "Approved by",
+      "approvedAt": "Approval date",
+      "revokedAt": "Revocation date",
+      "tabs": {
+        "principal": "Users",
+        "group": "Groups"
+      },
+      "search": "Search name, email or ID",
+      "revokeSelected": "Revoke {count} selected",
+      "selectAll": "Select all revocable permissions in this table",
+      "sortSelection": "Sort by selection",
+      "selectSubject": "Select {subject}",
+      "unrecorded": "Not recorded",
+      "timezone": "Dates shown in Korea Standard Time (KST)",
+      "directoryUnknown": "Directory lookup incomplete. Subjects without a name or email are shown by ID.",
+      "unknown": "Permission list unconfirmed",
+      "noMatches": "No matching permissions",
+      "empty": {
+        "principal": "No direct user grants",
+        "group": "No group grants"
+      },
+      "status": {
+        "ok": "Active",
+        "revoked": "Revoked",
+        "expired": "Expired",
+        "unknown": "Needs a check"
+      },
+      "confirmTitle": "Revoke {count} selected permissions",
+      "confirmDescription": "Tool: «{tool}». The selected grants will remain as revocation history (REVOKED).",
+      "otherAccess": "Only the selected grants are revoked. Other direct grants or group permissions may still allow calls.",
+      "groupDelay": "Authorization uses current department membership. Individual grants remain separate.",
+      "summary": "«{tool}»: revocation confirmed for {confirmed} of {total} grants",
+      "result": {
+        "revoked": "Revoked",
+        "already_revoked": "Already revoked",
+        "rejected": "Request rejected",
+        "unknown": "Outcome unconfirmed",
+        "not_sent": "Not submitted"
+      },
+      "retryHint": "Only unresolved grants remain selected. Unconfirmed writes may have saved; reload before retrying the remaining selection.",
+      "refreshFailed": "Could not reload after revocation. Results below reflect mutation responses; reload the table."
+    },
+    "redesign": {
+      "mcpSearchLabel": "Search MCP and tool",
+      "mcpSearchPlaceholder": "MCP or tool name",
+      "mcpSectionTitle": "MCP / tool",
+      "searchNoResults": "No matches",
+      "registeredAtUnobserved": "The registration date was not observed, so the registration order is unknown. The initial selection is provisional — confirm the target MCP and tool yourself.",
+      "tabs": {
+        "group": "Groups",
+        "principal": "Users",
+        "agent": "Agents"
+      },
+      "groupPlatformOnlyNote": "Applies to current members of managed departments. user/admin are platform roles.",
+      "listSearchLabel": "Search list",
+      "listSearchPlaceholder": "Name, email or ID",
+      "agentListSearchPlaceholder": "Agent name or owner",
+      "totalCount": "{count} total",
+      "totalUnknown": "Total unconfirmed",
+      "prevPage": "Previous",
+      "nextPage": "Next",
+      "pageIndicator": "{page} / {pageCount}",
+      "grantSelected": "Grant {count} selected",
+      "grantProcessing": "Working…",
+      "clearSelection": "Clear selection",
+      "selectedCount": "{count} selected",
+      "revokeSelected": "Revoke",
+      "revokeConfirmTitle": "Revoke permission",
+      "revokeConfirmQuestion": "Revoke the permission?",
+      "cancel": "Cancel",
+      "revoke": "Revoke",
+      "agent": {
+        "listTitle": "Agent permissions",
+        "listUnknown": "The list of agents approved for this tool was not observed. An empty list cannot be read as no approved agents.",
+        "loadError": "Could not load the agents for this tool.",
+        "empty": "No agent is approved for or has requested this tool.",
+        "columnAgent": "Agent / version",
+        "columnOwner": "Creator",
+        "columnStatus": "Status",
+        "status": {
+          "active": "Approved",
+          "pending": "Pending approval",
+          "revoked": "Revoked",
+          "rejected": "Rejected",
+          "unknown": "Needs a check"
+        },
+        "ownerUnknown": "Creator unknown",
+        "nameUnknown": "Name unknown",
+        "addTitle": "Approve this tool for an agent",
+        "addDescription": "Only agents that declared this tool as a dependency can be approved. Undeclared tools are not granted.",
+        "candidatesLoading": "Loading approval candidates",
+        "candidatesLoadError": "Could not load approval candidates.",
+        "noCandidates": "No agent is available to newly approve for this tool.",
+        "undeclared": "Tool not declared · declare the dependency and redeploy",
+        "alreadyApproved": "Already approved",
+        "approveSelected": "Approve {count} selected",
+        "approveProcessing": "Approving…",
+        "summary": "«{tool}»: {succeeded} processed · {alreadyApproved} already approved · {pendingPolicy} approved, policy pending · {blocked} blocked before submission · {unresolved} unresolved · {total} selected",
+        "pendingPolicyHint": "Approval is saved. Gateway policy activation is still in progress. Click Approve again shortly to resume policy application without creating another approval.",
+        "revokeSummary": "«{tool}»: revoked {confirmed} of {total}",
+        "result": {
+          "revoked": "Revoked",
+          "rejected_request": "Request rejected",
+          "failed": "Failed",
+          "unknown": "Outcome unconfirmed",
+          "not_sent": "Not submitted"
+        },
+        "retryHint": "Only unresolved items remain selected. Unconfirmed outcomes may have saved; reload before retrying.",
+        "justificationHint": "A justification is required for new or reopened write-tool requests; pending requests keep their original reason.",
+        "blocked": {
+          "not_declared": "{agent}: No permission request was sent because this MCP or tool is not declared by the Agent. Add the MCP and tool in Agent Initializr, redeploy the Agent, then approve it.",
+          "justification_required": "{agent}: A new write-tool permission request requires a justification. Enter a reason and try again."
+        }
+      },
+      "agentToolBindings": "Manage tool bindings by agent"
+    },
+    "multiGroup": {
+      "searchLabel": "Search groups",
+      "resultsLabel": "Group search results"
+    },
+    "groupHint": "Choose an existing platform group."
+  },
+  "toolAuthorization": {
+    "page": {
+      "title": "Tool authorization",
+      "description": "Grant users and agents the tool permissions requested on the Initializr screen.",
+      "helpLabel": "What this screen does",
+      "help1": "Two things have to be in place for a call to work — <strong>is the agent approved to call this tool</strong> (binding), and <strong>is the caller entitled to call this tool</strong> (person grant). A request creates only the first of the two.",
+      "help2": "Pressing Approve fills both at once. The only thing an admin decides is «who this tool is opened to»."
+    },
+    "filter": {
+      "actionable": "To do only",
+      "all": "All",
+      "requested": "Approval requests"
+    },
+    "refresh": "Reload",
+    "counts": {
+      "returned": "{returned} of {total}",
+      "skippedReadyRead": "{count} READ requests hidden because the binding is satisfied",
+      "skippedHelpLabel": "About the hidden count",
+      "skippedHelp": "The person grant is not checked in this list. Press «All» and expand a row to check the person and group permission on the exact key.",
+      "paged": "Showing {returned} of {total} matching requests",
+      "total": "{total} total"
+    },
+    "directoryUnobserved": "The user directory could not be read, so requester names and emails are empty. That is indistinguishable from «a requester that is not a person», so pick the grant subject yourself.",
+    "truncated": "There are more than {limit} requests, so only part of them is shown (ledger total {total}). Reload after processing them.",
+    "loading": "Loading authorization requests",
+    "loadError": "Could not load the authorization requests.",
+    "empty": {
+      "actionableTitle": "No authorization requests to process.",
+      "actionableDescription": "Requests that cannot be called yet and write-tool requests appear here.",
+      "allTitle": "No authorization requests.",
+      "allDescription": "Requests appear here when an agent asks for an MCP operation permission.",
+      "requestedTitle": "No pending permission requests match these filters.",
+      "requestedDescription": "This view shows tool permission requests awaiting approval. Change the filters or select All.",
+      "searchTitle": "No requests match your search",
+      "searchDescription": "Change the agent name, requester or requested date range, or clear the search."
+    },
+    "progressHelpLabel": "About the progress column",
+    "progressHelp": "Invocation requires both the agent's tool approval and the original requester's permission. Requests on the current page are checked for both steps. Gray means unobserved, neither a pass nor a denial. <strong>After approval, green and Granted appear only when a fresh read confirms both permissions.</strong>",
+    "tone": {
+      "ok": "Satisfied",
+      "todo": "Needed",
+      "blocked": "Blocked",
+      "unknown": "Needs a check"
+    },
+    "row": {
+      "registryUnobserved": "Registry not observed",
+      "registryMissing": "Not in the registry",
+      "systemGenerated": "System created",
+      "collapse": "Collapse",
+      "details": "Details",
+      "actions": "Actions"
+    },
+    "panel": {
+      "subjectNoteLead": "The «person grant» decision above is based on",
+      "subjectNoteRequester": "the requester",
+      "subjectNoteGroups": " and the groups that person belongs to ({groups})",
+      "subjectNoteTail": ".",
+      "subjectNoteGroupWarning": "It is not a separate check of the «{group}» group picked below — check that group permission on the «Tool callers» screen.",
+      "requesterPrefix": "requester",
+      "grantTitle": "Person grant — who should be able to use it?",
+      "grantHelpLabel": "About the person grant",
+      "grantHelp": "To call this tool, the <strong>person</strong> making the call needs the permission for it. An agent holding a tool does not mean anyone may call it — this is the only per-person check. To see it by tool instead, manage the same permission on the «Tool callers» screen.",
+      "modePrincipal": "To a person",
+      "modeGroup": "To a group",
+      "groupLabel": "Group",
+      "groupHelpLabel": "About the selectable groups",
+      "groupHelp": "Applies to current members of managed departments. user/admin are platform roles.",
+      "oneRowPerGroup": "A group permission is <strong>one row</strong>. It is not created per person.",
+      "radiusLabel": "What this permission reaches",
+      "radiusHelpLabel": "About the blast radius",
+      "radiusHelp": "One grant opens exactly <strong>one tool</strong> — the key is <code>(subject, asset_id, operation_id)</code>, so it does not spread to another asset (ADR-0099 decision 2). The remaining radius is the <strong>person axis</strong>: grant it to a group and current members plus everyone who joins later can call it.",
+      "radiusUnknown": "Checking which tool this opens.",
+      "processing": "Working…",
+      "pickPersonFirst": "Pick the person who receives the permission first.",
+      "togetherLabel": "Created together: binding approval · person grant",
+      "togetherHelpLabel": "About what is filled at once",
+      "togetherHelp": "Both cells are filled at once. If it fails midway you are told how far it got — fix the cause and press again, and only the rest runs (idempotent).",
+      "manageGrantsLink": "Manage this tool's callers",
+      "manageGrantsHint": "The granted people and groups, extra grants, and per-subject revoke live on the tool-axis screen."
+    },
+    "grantFeedback": {
+      "whoGroup": "The «{group}» group",
+      "whoSubject": "The grant subject",
+      "unchanged": "{who} can already call «{tool}».",
+      "opened": "Opened «{tool}» to {who}. This permission reaches only this one tool."
+    },
+    "requestFailed": "Could not process the request.",
+    "observation": {
+      "complete": "Granted",
+      "loading": "Checking permissions",
+      "retry": "Recheck permissions",
+      "failed": "Could not verify the requester's permissions. Please retry.",
+      "readbackPending": "The processing response was received. Permissions are verified by reading them again.",
+      "readbackIncomplete": "The processing response was received, but satisfied permissions have not been confirmed."
+    },
+    "search": {
+      "agentName": "Agent name",
+      "scopeLabel": "Search scope",
+      "requester": "Requester name or email",
+      "requestedFrom": "Requested from (KST)",
+      "requestedTo": "Requested to (KST)",
+      "requestedFromCalendar": "Choose requested start date",
+      "requestedToCalendar": "Choose requested end date",
+      "invalid": "Enter a valid date in YYYY-MM-DD format.",
+      "reversed": "The end date must be on or after the start date.",
+      "submit": "Search",
+      "clear": "Clear search"
+    },
+    "sort": {
+      "label": "Sort by",
+      "asc": "Ascending ↑",
+      "desc": "Descending ↓"
+    },
+    "pagination": {
+      "label": "Authorization request pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {pages} · {total} requests"
+    },
+    "registryUnobserved": "Some agent or MCP details could not be checked. Name searches may omit those requests. Reload to check again.",
+    "requesterUnverifiable": "This request cannot be processed here because its saved requester could not be confirmed in the directory. It is not replaced with an arbitrary requester — the original requester has to be confirmed."
+  },
+  "principalPicker": {
+    "subjectLabel": "Grant subject",
+    "isDefault": "The requester",
+    "resetToRequester": "Reset to the requester",
+    "emptyHintDefault": "Search by email to pick the grant subject.",
+    "noDefaultHintDefault": "The requester is not a person, so there is no default — pick one yourself.",
+    "searchLabel": "Search the grant subject by email",
+    "searchEmpty": "Enter an email.",
+    "searchNoResults": "No user with that email.",
+    "searchFailed": "Could not look up the user.",
+    "searching": "Searching",
+    "search": "Search",
+    "select": "Select"
+  },
+  "grants": {
+    "page": {
+      "title": "User permissions (global list and revoke)",
+      "description": "Shows every grant row with no filter — current rows that point at one subject and one tool can appear alongside old rows that point at no asset. Granting is not possible here, and revoking changes the real call decision."
+    },
+    "revokeIsLive": {
+      "title": "Revoke changes the real tool call decision",
+      "notice": "Revoking leaves this row as REVOKED, and the Gateway REQUEST interceptor reads the same key on every call and denies anything that is not ACTIVE. From the next call this row is no longer a basis for allowing — this is not old-data cleanup. The decision is the «union of the person key and the group key», so if another axis still holds a valid permission for the same tool, calls keep going through on that path."
+    },
+    "createGoneNotice": "The grant and reissue routes are gone with 410 (they belonged to the capability-label era). Grant new permissions per tool on «Tool callers», and do agent-side approval on «Tool authorization».",
+    "createDisabledLabel": "Grant (gone)",
+    "filteredEmptyHint": "Try clearing the search text. The «legacy permission group» filter is an axis that exists only on old rows that point at no asset, so with no old rows every option returns nothing.",
+    "legacyRowBadge": "Legacy row (not in the decision)",
+    "searchLabel": "Search by subject or target tool",
+    "searchPlaceholder": "Search name · email · group · asset id · tool name",
+    "groupFilterLabel": "Legacy permission group filter",
+    "groupFilterAll": "All legacy permission groups",
+    "usersLoadError": "Could not load user details, so UIDs are shown.",
+    "loading": "Loading user permissions",
+    "loadError": "Could not load the user permissions.",
+    "empty": {
+      "title": "No grant rows.",
+      "description": "Per-tool granting is done on the «Tool callers» screen."
+    },
+    "filteredEmptyTitle": "No rows match.",
+    "table": {
+      "subject": "Subject (whose permission)",
+      "target": "Target (which tool)",
+      "revoke": "Revoke"
+    },
+    "subject": {
+      "group": "{label} ({id})",
+      "groupScope": "Group scope — it applies to every member of this group.",
+      "unrecorded": "Subject not recorded",
+      "unrecordedDetail": "principal_id and subject_group are both empty — it attaches to no subject."
+    },
+    "target": {
+      "label": "{mcp} · {tool}",
+      "assetIdNote": "Asset id {assetId}",
+      "unnamedNote": "The asset name could not be resolved — this id is not in the asset list (it may have been purged). The first part is the asset id, the second is the tool name.",
+      "unobservedNote": "The asset list has not been read yet, so the name could not be resolved. The first part is the asset id, the second is the tool name.",
+      "notRequestedNote": "This screen does not look up asset names — names show when you pick a user under «User management». The first part is the asset id, the second is the tool name.",
+      "legacyNote": "{missing} is empty, so the GRANT#'<'asset'>'#'<'operation'>' key cannot be built — the interceptor exact-key lookup never sees it."
+    },
+    "legacyGroupPrefix": "Legacy permission group {name}",
+    "expiresAt": "Expires {when}",
+    "noExpiry": "No expiry",
+    "revoke": {
+      "dialogTitle": "Revoke permission",
+      "confirmLabel": "Revoke",
+      "confirm": "Revoke the «{target}» call permission for {subject}? The row is not deleted; it stays as revoke history (REVOKED), and from the next call it is no longer a basis for allowing. If another axis (person or group) still holds a valid permission for the same tool, calls keep going through on that path — check that axis too.",
+      "busy": "Revoking…",
+      "failed": "Could not revoke the permission.",
+      "legacyBlocked": "Legacy rows cannot be revoked — the server cannot rebuild the key for this row, and it already takes no part in the decision."
+    }
+  },
+  "agentTools": {
+    "candidate": {
+      "assetNotFound": "The MCP asset could not be found.",
+      "assetNotApproved": "The MCP has to be approved first.",
+      "gatewayNotConnected": "The MCP Gateway connection is needed first.",
+      "listMissing": "Restore the dependency asset and check again.",
+      "listUnknownReasonFallback": "not observed",
+      "listUnknown": "Operation sensitivity was not observed. Reason: {reason}",
+      "listEmpty": "There is no operation to list.",
+      "notApproved": "Not approved",
+      "notConnected": "Not connected"
+    },
+    "justification": {
+      "none": "No justification (registered earlier)"
+    },
+    "bindingError": {
+      "fallback": "Could not save the tool binding state.",
+      "missingServerReason": "The server gave no reason."
+    },
+    "deployOutcome": {
+      "deployedActive": "The policy was deployed and is ACTIVE.",
+      "deployInProgress": "The policy deployment is in progress. Check again in a moment.",
+      "deployFailed": "The policy deployment failed. Check the validation findings.",
+      "skippedNoIdentity": "The deployment was skipped because the agent has no identity.",
+      "skippedNoToolAccess": "No policy was created because there is no approved tool access.",
+      "skippedNoDeployer": "The M2 policy engine is not configured, so the compile result was left PENDING.",
+      "skippedPerAgentDeprecated": "Per-agent Cedar policies are deprecated (ADR-0093) — this is by design, not missing configuration. Tool authorization is decided by the agent tool binding and the person or group tool grant in the ledger.",
+      "unknown": "This screen has no wording for this deployment outcome ({outcome}) yet. Check the server response."
+    },
+    "queue": {
+      "title": "Tool binding approval queue",
+      "description": "Review per-agent MCP operation requests and approve or reject them.",
+      "loading": "Loading approval requests",
+      "loadError": "Could not load the tool binding requests.",
+      "emptyTitle": "No tool binding requests to review.",
+      "emptyDescription": "Per-agent tool requests in the REQUESTED state appear here.",
+      "policyOk": "The tool binding approval and the policy deployment are done.",
+      "policyCheck": "The tool binding was approved but the policy deployment result needs a check.",
+      "requesterPrefix": "Requested by {who}",
+      "justificationLabel": "Justification",
+      "actionFailed": "Could not process the approval request.",
+      "limitNote": "Requests from the first {limit} agents were loaded."
+    },
+    "confirm": {
+      "approveTitle": "Approve this tool binding?",
+      "approveDescription": "Justification: {justification}",
+      "approveLabel": "Approve"
+    },
+    "action": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "revoke": "Revoke",
+      "allow": "Allow",
+      "processing": "Working…"
+    },
+    "matrix": {
+      "title": "Agent × Tool",
+      "description": "Manage per-agent MCP operation bindings. New requests reach the policy after an admin approves them.",
+      "agentsLoading": "Loading agents",
+      "agentsLoadError": "Could not load the agents.",
+      "noAgentsTitle": "No agents to manage.",
+      "noAgentsDescription": "Once an approved agent is in the catalog you can manage its tool permissions here.",
+      "agentFieldLabel": "Agent",
+      "agentOption": "{name} (v{version})",
+      "limitNote": "Showing the first {limit} agents.",
+      "deployFailed": "Could not deploy the policy."
+    },
+    "identity": {
+      "title": "IAM identity",
+      "description": "The read-only identity used for Gateway calls and as the Cedar policy principal.",
+      "loading": "Loading the IAM identity",
+      "notIssuedTitle": "IAM identity not issued",
+      "notIssuedDescription": "It is created after the agent is deployed or an external IAM role enroll completes.",
+      "loadError": "Could not load the IAM identity.",
+      "typeLabel": "Identity type",
+      "typeManaged": "Managed runtime role",
+      "typeExternal": "External IAM role",
+      "workloadIdentity": "Workload identity",
+      "runtimeRoleArn": "Runtime role ARN",
+      "externalSourceRoleArn": "External source role ARN",
+      "gatewayRoleArn": "Gateway role ARN",
+      "cedarPrincipal": "Cedar principal",
+      "verifiedAt": "Verified at",
+      "unset": "Not set"
+    },
+    "perAgentDeprecated": {
+      "title": "Per-agent Cedar policies are deprecated (ADR-0093)",
+      "defaultReason": "The path that created one Cedar policy per agent is gone. The shared policy is provisioned as Gateway infrastructure.",
+      "body": "Tool authorization has two layers — <b>the agent tool approval</b> and <b>the person or group tool grant</b>. Change them under Tool binding below. The deployment ledger shown here is a pre-deprecation record, so it is <b>read only</b>, and drift is no longer observed."
+    },
+    "reconciliation": {
+      "loading": "Loading the policy reconciliation",
+      "loadError": "Could not load the policy reconciliation.",
+      "notDeployed": "Not deployed",
+      "needsCheck": "Needs a check",
+      "inSync": "in sync",
+      "drift": "drift",
+      "noToolAccess": "no tool access",
+      "revision": "revision {revision}",
+      "revisionLag": "revision lag {lag}",
+      "deployedAt": "Deployed at {when}",
+      "notActiveYet": "The policy is not confirmed ACTIVE yet.",
+      "noRevision": "No policy revision has been deployed yet."
+    },
+    "cedar": {
+      "heading": "Cedar policy",
+      "headingDeprecated": "Cedar policy (deprecated · read only)",
+      "deprecatedNote": "Everything below is a deployment record left from before the deprecation — read it for rollback and audit only. Change tool authorization under <link>Tool binding</link>. The button on the right <b>creates no policy</b> — pressing it only returns the by-design refusal.",
+      "activeNote": "The policy is managed under <link>Tool binding</link>, and the Cedar document is read only.",
+      "deploying": "Deploying…",
+      "redeploy": "Redeploy",
+      "sync": "Sync",
+      "noPolicyDeprecated": "This agent has no pre-deprecation deployment record. Per-agent Cedar policies will not be created from now on either.",
+      "noPolicy": "No policy deployed yet",
+      "findings": "Validation findings"
+    },
+    "bindingSection": {
+      "title": "Tool binding",
+      "description": "Review the MCP operations the agent declared and allow or revoke them.",
+      "loading": "Loading tool bindings",
+      "loadError": "Could not load the tool bindings.",
+      "emptyTitle": "This agent declares no MCP dependency.",
+      "emptyDescription": "Declare an MCP asset in the agent dependency policy and its operations appear automatically."
+    },
+    "permissionGroup": {
+      "fieldLabel": "Permission group",
+      "fieldHint": "For the record · not used in the tool authorization decision",
+      "current": "Current {group}",
+      "justificationLabel": "Justification",
+      "justificationHint": "ReadWrite and FullAccess require a justification",
+      "justificationPlaceholder": "Write why the elevated permission is needed.",
+      "note": "Cedar only enumerates tool names. Who may call them is decided by the <b>agent tool approval</b> and <b>person or group tool grant</b> rows in the ledger, and the permission group is not part of that decision. This value is kept for the record only (ADR-0093 · ADR-0099).",
+      "save": "Save permission group",
+      "saving": "Saving…",
+      "saveFailed": "Could not save the permission group.",
+      "savedOk": "The permission group was saved and the policy was recompiled.",
+      "savedWithOutcome": "The permission group was saved, but {outcome}",
+      "labels": {
+        "ReadOnly": "ReadOnly · read only",
+        "ReadCreate": "ReadCreate · read and create",
+        "ReadWrite": "ReadWrite · read and write",
+        "FullAccess": "FullAccess · full access"
+      }
+    },
+    "bindingState": {
+      "NONE": "Not set",
+      "REQUESTED": "Requested",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "row": {
+      "revokeRequested": "Revoke requested",
+      "proposedByRequester": "This operation was proposed by the requester. Review whether to approve it.",
+      "justificationLabel": "Justification",
+      "justificationFieldLabel": "Justification",
+      "justificationPlaceholder": "Write why this operation permission is needed."
+    },
+    "invoke": {
+      "title": "Invoke entitlement",
+      "description": "Manage additional users and groups as an allowlist.",
+      "loading": "Loading the invoke entitlement",
+      "loadError": "Could not load the invoke entitlement.",
+      "userFieldLabel": "Additional users",
+      "userFieldHint": "Search by name or email",
+      "searchEmpty": "Enter a name or email.",
+      "searchNoResults": "No results.",
+      "searchFailed": "Could not search users.",
+      "searching": "Searching",
+      "search": "Search",
+      "add": "Add",
+      "userLoading": "Loading user details",
+      "userUnknown": "Unresolvable user",
+      "emptyPrincipals": "No additional users are allowed.",
+      "groupsLabel": "Allowed groups",
+      "emptyGroups": "No additional groups are allowed.",
+      "save": "Save invoke entitlement",
+      "saving": "Saving…",
+      "saveFailed": "Could not save the invoke entitlement.",
+      "defaultEffect": "default effect {effect}",
+      "removeChip": "Remove {label}",
+      "remove": "Remove"
+    },
+    "scopeNotice": {
+      "title": "This screen covers the agent's tool binding only.",
+      "body": "Approving here does not mean a person can actually call the tool. The caller's own person-or-group grant is separate, and this screen does not check it.",
+      "followUp": "Check the grant under Tool authorization by expanding the same request row.",
+      "linkLabel": "Check the grant in Tool authorization"
+    }
+  },
+  "assetPolicies": {
+    "heading": {
+      "title": "Asset permission policy (unused by authorization · read only)",
+      "description": "Look up the per-operation capability requirements defined earlier. This value is not used in the tool authorization decision."
+    },
+    "deprecated": {
+      "title": "This layer is deprecated — it is read only (ADR-0099)",
+      "body1": "The capability label left the call authorization decision. Changing a value here opens or blocks no tool, so the edit and approve actions were removed. The remaining rows are a record for looking up existing data and for rollback.",
+      "body2": "Tool authorization has two layers — <b>the agent tool approval</b> and <b>the person or group tool grant</b>. If your tool permission is blocked, ask an Agora admin to check those two layers."
+    },
+    "assetIdRequired": "Enter an asset ID.",
+    "assetIdLabel": "Asset ID",
+    "assetIdPlaceholder": "Asset record ID",
+    "submit": "Look up the policy",
+    "pickAsset": {
+      "title": "Pick an asset to look up.",
+      "description": "Enter an asset record ID to see the per-operation permission policy defined earlier."
+    },
+    "loading": "Loading the asset policy",
+    "loadError": "Could not load the asset policy. Check the asset ID.",
+    "selectedAsset": "Asset",
+    "empty": {
+      "title": "No asset policy is defined.",
+      "description": "This layer is deprecated, so there is nothing new to create."
+    }
+  },
+  "myAccess": {
+    "title": "My access",
+    "description": "Review the business-system permissions your agents and MCPs inherit when they call.",
+    "grantsTitle": "Granted permissions",
+    "grantsNote": "Permission changes and revocations apply from the next call.",
+    "loading": "Loading my permissions",
+    "loadError": "Could not load my permissions.",
+    "emptyTitle": "No access permission is granted.",
+    "emptyDescription": "Ask an Agora admin if you need a business-system permission.",
+    "noExpiry": "No expiry"
+  },
+  "user": {
+    "unnamed": "Unnamed user"
+  },
+  "agentCalls": {
+    "tabsLabel": "Authorization target",
+    "mcpTab": "MCP tools",
+    "agentTab": "Agent calls",
+    "title": "Agent call approvals",
+    "description": "Search agent call requests and review pending approvals.",
+    "requestedAt": "Requested on",
+    "requestedAtUnknown": "Request date unknown",
+    "callerUnknown": "Calling agent name unavailable",
+    "emptySearch": "No agent call requests match these filters.",
+    "datesUnknown": "{count} legacy requests have no recorded request date and were excluded from the date search.",
+    "pendingScope": "Search scope: pending approval requests",
+    "manageCalls": "Manage approved and revoked agent calls",
+    "emptyPending": "No pending approval requests match these filters.",
+    "search": "Search calling agents",
+    "searchPlaceholder": "Search by agent name",
+    "caller": "Calling agent",
+    "chooseCaller": "Select the calling agent",
+    "refreshAgents": "Refresh agents",
+    "submit": "Search",
+    "reset": "Reset search",
+    "resultsFor": "Call relationships for {name}",
+    "total": "{count} results",
+    "target": "Target agent",
+    "actions": "Actions",
+    "pagination": "Agent call relationship pages",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {page} of {pages}",
+    "loading": "Checking…",
+    "catalogFailed": "The agent catalog could not be verified. Refresh it and try again.",
+    "noAgents": "No calling agents match the entered name.",
+    "callerMissing": "The selected agent is not in the current catalog. Refresh the catalog or select another agent.",
+    "selectHint": "Select a calling agent, then click Search.",
+    "requesterUnknown": "Requester name unavailable",
+    "statusFilter": "Approval status",
+    "refresh": "Refresh approvals",
+    "loadFailed": "Call relationships could not be verified. Refresh approvals.",
+    "targetUnknown": "Target name unavailable",
+    "targetMissing": "The target agent could not be found in the current catalog, so new approval is unavailable.",
+    "requester": "Requested by",
+    "humanAccess": "Manage users' access to the target agent",
+    "details": "Identifiers",
+    "targetId": "Target agent ID",
+    "revision": "Target runtime revision",
+    "approveTitle": "Approve agent call",
+    "approveDescription": "Approve {caller} → {target} for the displayed runtime revision. This does not grant user access or MCP permissions.",
+    "approvedNotice": "Read back the approval for {name} and confirmed it is approved.",
+    "forbidden": "Approval permission could not be verified. Check the administrator account and current state.",
+    "conflict": "Another change or deployment state prevented the update. Refresh approvals and check the target runtime revision.",
+    "decisionUnobserved": "The approval state after the change could not be verified. Refresh approvals before making another change."
+  },
+  "agentAccess": {
+    "title": "Agent access",
+    "description": "Select an agent and manage its allowed callers.",
+    "agentsLoading": "Loading agents",
+    "agentsLoadError": "Could not load the agent list.",
+    "noAgentsTitle": "No agents yet.",
+    "noAgentsDescription": "Register an agent first, then manage its invoke access here.",
+    "agentSearchLabel": "Search agents",
+    "agentSearchHint": "Search by name, description, or owner",
+    "agentSearchPlaceholder": "Agent name or owner",
+    "agentSearchNoResults": "No matches.",
+    "agentSearchNoResultsHint": "Clear the search to see all agents.",
+    "agentFieldLabel": "Select agent",
+    "agentOption": "{name} · v{version}",
+    "limitNote": "Showing the most recent {limit} agents.",
+    "loading": "Loading invoke access",
+    "loadError": "Could not load invoke access.",
+    "ownerLabel": "Owner",
+    "ownerEmailLabel": "Email",
+    "ownerUnknown": "Owner unknown",
+    "ownerFixed": "Owner · cannot revoke",
+    "tab": {
+      "users": "Users",
+      "groups": "Groups"
+    },
+    "groupPlatformOnlyNote": "Applies to members of the current user/admin platform groups.",
+    "list": {
+      "usersTitle": "Allowed users",
+      "groupsTitle": "Allowed groups",
+      "emptyTitle": "Nothing to show.",
+      "emptyDescription": "Add users or groups from the allow panel.",
+      "title": "Registered callers"
+    },
+    "listSearchLabel": "Search list",
+    "listSearchUsersPlaceholder": "Search by name or email",
+    "listSearchGroupsPlaceholder": "Search group name",
+    "totalCount": "{count} total",
+    "row": {
+      "owner": "Owner",
+      "user": "User",
+      "group": "Group"
+    },
+    "revoke": "Revoke",
+    "cancel": "Cancel",
+    "revokeConfirmTitle": "Revoke this access?",
+    "revokeConfirmTarget": "Target: {target}",
+    "revoked": "Selected additional allowances were revoked. Owner and other group allowances remain.",
+    "revokedButGroupRemains": "The direct allowance was revoked, but invoke access remains through group membership ({groups}).",
+    "revokeUnreflected": "The revoke is not reflected yet. Please recheck the list.",
+    "saveFailed": "Could not save.",
+    "added": "Added.",
+    "addUnreflected": "The addition is not reflected yet. Your selection is kept.",
+    "prevPage": "Prev",
+    "nextPage": "Next",
+    "pageIndicator": "{page} / {pageCount}",
+    "userLoading": "Loading user info",
+    "userUnknown": "Unknown user",
+    "removeChip": "Remove {label}",
+    "add": {
+      "usersTitle": "Add allowed users",
+      "usersDescription": "Search by name or email and add several at once.",
+      "groupsTitle": "Add allowed groups",
+      "groupsDescription": "Applies to members of the current user/admin platform groups.",
+      "userSearchLabel": "Search users",
+      "searchEmpty": "Enter a name or email.",
+      "searchNoResults": "No matches.",
+      "searchFailed": "Could not search users.",
+      "searching": "Searching",
+      "search": "Search",
+      "resultsLabel": "Search results",
+      "ownerAlready": "Owner",
+      "alreadyAllowed": "Already allowed",
+      "submit": "Add",
+      "saving": "Saving…",
+      "removeChip": "Remove",
+      "submitCount": "Allow {count, plural, one {# selection} other {# selections}}"
+    },
+    "retry": "Check again",
+    "retryDirectory": "Reload user information",
+    "directoryFailed": "Could not verify user information. Names and group paths are unobserved.",
+    "saveUnknown": "The save result is unknown. Check again before adding or revoking access.",
+    "reloaded": "The current registered entries were reloaded.",
+    "linkedAgentMissing": "The linked agent could not be found. Select an agent from the list.",
+    "listSearchPlaceholder": "Registered user or group name, or email",
+    "source": {
+      "owner": "Owner allowance",
+      "direct": "Direct allowance",
+      "group": "Group allowance · all members",
+      "inherited": "Group allowance: {groups}"
+    },
+    "members": {
+      "open": "Members and access",
+      "title": "Group members · {group}",
+      "unobserved": "Group membership and access paths could not be verified.",
+      "directAndGroup": "Direct and group allowances",
+      "empty": "No group members were returned.",
+      "manageUsers": "Manage users"
+    }
+  },
+  "departments": {
+    "historical": "Historical group grant",
+    "unknown": "Group information unavailable",
+    "hint": "Applies to current members of managed departments. user/admin are platform roles.",
+    "loadError": "Could not verify the department directory. Refresh and retry.",
+    "loading": "Loading departments…",
+    "members": "View members",
+    "membersTitle": "Members of {group}",
+    "membersUnknown": "Could not verify current members.",
+    "membersEmpty": "No current members.",
+    "unnamedUser": "User name unavailable"
+  }
+}

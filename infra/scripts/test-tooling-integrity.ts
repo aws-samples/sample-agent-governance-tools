@@ -1,0 +1,30 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import * as fs from 'node:fs';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import { assembleToolingBundle, toolingIntegrityCommand } from '../lib/runtime-deploy/tooling-bundle';
+const bundle = assembleToolingBundle();
+const scratch = fs.mkdtempSync(path.join(os.tmpdir(), 'agora-tooling-integrity-test-'));
+try {
+  const destination = path.join(scratch, 'bundle');
+  fs.cpSync(bundle.stagingDir, destination, { recursive: true });
+  const command = toolingIntegrityCommand(bundle, destination);
+  const run = () => spawnSync('/bin/sh', ['-c', command.replace(/^python /, 'python3 ')], { encoding: 'utf8' });
+  assert.equal(run().status, 0, 'exact reviewed bundle passes');
+  const verifier = path.join(destination, 'agora/shared/source_snapshot.py');
+  const original = fs.readFileSync(verifier);
+  fs.appendFileSync(verifier, '\nraise RuntimeError("tampered")\n');
+  assert.notEqual(run().status, 0, 'tampering rejected despite unchanged VERSION');
+  fs.writeFileSync(verifier, original);
+  const injected = path.join(destination, 'sitecustomize.py');
+  fs.writeFileSync(injected, 'raise RuntimeError("untrusted import")\n');
+  assert.notEqual(run().status, 0, 'unexpected executable file rejected');
+  fs.unlinkSync(injected);
+  fs.unlinkSync(verifier);
+  assert.notEqual(run().status, 0, 'missing file rejected');
+  fs.symlinkSync(path.join(bundle.stagingDir, 'agora/shared/source_snapshot.py'), verifier);
+  assert.notEqual(run().status, 0, 'symlink substitution rejected');
+  assert.match(command, /python -I -S/);
+  console.log('Tooling integrity: reviewed bytes accepted; tamper, extra, missing and symlink rejected');
+} finally { fs.rmSync(scratch, {recursive:true,force:true}); }

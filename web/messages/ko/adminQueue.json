@@ -1,0 +1,327 @@
+{
+  "page": {
+    "loading": "불러오는 중..."
+  },
+  "tier": {
+    "minimal": "최소",
+    "standard": "표준",
+    "strong": "강화"
+  },
+  "registryStatus": {
+    "DRAFT": "초안",
+    "PENDING_APPROVAL": "심사중",
+    "APPROVED": "승인",
+    "REJECTED": "반려",
+    "DEPRECATED": "폐기"
+  },
+  "enforcement": {
+    "required": "필수",
+    "warn": "경고",
+    "off": "—"
+  },
+  "area": {
+    "secret": "시크릿 스캔",
+    "sast": "SAST/악성패턴",
+    "mcp_poison": "MCP tool poisoning",
+    "sbom_cve": "SBOM+CVE",
+    "signing": "코드서명",
+    "pii": "PII 정적스캔",
+    "llm_redteam": "LLM 레드팀",
+    "license": "라이선스 검사",
+    "iac": "IaC 보안",
+    "container": "컨테이너 스캔",
+    "dependency": "의존성 감사",
+    "custom": "커스텀"
+  },
+  "risk": {
+    "unscanned": "미스캔"
+  },
+  "verdict": {
+    "unscanned": "미스캔",
+    "none": "미설정",
+    "pending": "검토중",
+    "auto-approve": "자동 APPROVE",
+    "auto-reject": "자동 REJECT",
+    "approved": "승인",
+    "approved-override": "승인됨 (override)",
+    "rejected": "반려",
+    "deprecated": "폐기"
+  },
+  "gate": {
+    "state": {
+      "pending": "대기중",
+      "running": "진행중",
+      "pass": "PASS",
+      "fail": "FAIL",
+      "not_run": "미실행",
+      "not_applicable": "해당 없음",
+      "unknown": "미해석"
+    },
+    "overrideTitle": "스캔 게이트는 미통과였지만 관리자가 사유를 남기고 승인했어요(soft override, 감사에 기록됨)."
+  },
+  "queue": {
+    "title": "승인 큐",
+    "searchPlaceholder": "자산 검색",
+    "loadError": "큐를 불러오지 못했어요. API 서버(:9100)가 떠 있는지 확인해 주세요.",
+    "emptyAll": "검토 대기 자산이 없어요.",
+    "emptyFiltered": "조건에 맞는 자산이 없어요.",
+    "counts": "전체 {total}건 · 검토중 {pending}건.",
+    "scanning": "스캔 진행 중…",
+    "filter": {
+      "tier": "등급",
+      "risk": "위험",
+      "scan": "스캔",
+      "all": "전체",
+      "riskHigh": "HIGH",
+      "riskMedium": "MED",
+      "riskLow": "LOW",
+      "riskNone": "NONE",
+      "riskUnscanned": "미스캔",
+      "scanned": "스캔됨",
+      "unscanned": "미스캔"
+    },
+    "column": {
+      "asset": "자산",
+      "type": "타입",
+      "status": "상태",
+      "targetTier": "목표등급",
+      "progress": "진행상태",
+      "risk": "위험",
+      "threats": "검출 위협",
+      "registeredAt": "등록일자",
+      "scan": "스캔"
+    },
+    "ownerUnknown": "이름 확인 불가"
+  },
+  "review": {
+    "back": "승인 큐로",
+    "title": "자산 상세 판정",
+    "loadError": "게이트 정보를 불러오지 못했어요.",
+    "decide": {
+      "rejectReasonRequired": "반려 사유를 입력해 주세요.",
+      "rejected": "반려 처리됐어요.",
+      "rejectedToast": "반려 처리했어요.",
+      "approved": "승인 처리됐어요.",
+      "approvedToast": "승인 처리했어요.",
+      "failed": "판정 실패",
+      "failedToast": "판정을 처리하지 못했어요."
+    },
+    "rescan": {
+      "failed": "재시도 실패",
+      "failedToast": "게이트 재시도에 실패했어요."
+    },
+    "scan": {
+      "heading": "보안 스캔",
+      "running": "스캔 진행 중…",
+      "passedOfTotal": "{passed}/{total} 통과",
+      "noRequiredGates": "요구 게이트 없음",
+      "areaRetrying": "{area} 재시도 중…",
+      "done": "스캔 완료",
+      "notScanned": "미스캔",
+      "logTitle": "{area} 로그 보기"
+    },
+    "pipeline": {
+      "heading": "게이트 파이프라인",
+      "gateTier": "게이트 스캔 등급",
+      "gateTierSource": "(자산 타입 설정)",
+      "tierNote": "이 값은 위협리포트 라벨에만 쓰여요. 게이트 판정·승인 큐 필터·자동승인은 자산 «타입» 설정을 따라요.",
+      "noGates": "이 등급이 요구하는 게이트가 없어요.",
+      "notApplicableTitle": "이 자산엔 이 도구의 검사 대상이 없어요(소스 없는 자산의 소스 기반 도구).",
+      "notApplicable": "해당 없음",
+      "retrying": "재시도 중…",
+      "retry": "재시도",
+      "retryNeedsRole": "재시도는 reviewer/admin 권한이 필요해요.",
+      "column": {
+        "stage": "단계",
+        "tool": "도구",
+        "enforcement": "적용",
+        "state": "상태",
+        "findings": "검출",
+        "retry": "재시도"
+      }
+    },
+    "threatReportTier": {
+      "label": "위협리포트 라벨",
+      "saveError": "위협리포트 라벨을 저장하지 못했어요.",
+      "adminOnly": "변경은 admin 권한이 필요해요."
+    },
+    "findings": {
+      "heading": "검출 위협 ({count})"
+    },
+    "decision": {
+      "heading": "결정",
+      "overrideNotice": "필수 게이트가 통과되지 않았어요. 이 상태로 승인하려면 사유가 필요해요(soft override, 감사에 기록).",
+      "reasonPlaceholderOverride": "승인 사유 (필수) / 반려 사유",
+      "reasonPlaceholder": "반려 사유 (반려 시 필수)",
+      "reject": "반려 REJECT",
+      "approve": "승인 APPROVE",
+      "needsRole": "판정은 reviewer/admin 권한이 필요해요."
+    },
+    "overlap": {
+      "heading": "중복검토",
+      "reviewing": "검토 중",
+      "reviewingBusy": "검토 중…",
+      "run": "중복검토 수행",
+      "notReviewed": "중복검토 안 함",
+      "failed": "검토 실패",
+      "none": "중복 없음",
+      "candidates": "중복 후보 {count}건",
+      "compared": "{count}건과 비교",
+      "runError": "중복검토에 실패했어요.",
+      "notReviewedHint": "아직 중복검토를 수행하지 않았어요.",
+      "emptyCandidates": "비교한 자산에서 중복 후보를 찾지 못했어요.",
+      "unknownType": "유형 미상",
+      "score": "{score}점",
+      "reasonsLabel": "근거",
+      "noReasons": "근거 정보 없음",
+      "needsRole": "중복검토 수행은 reviewer/admin 권한이 필요해요.",
+      "band": {
+        "high": "높음",
+        "medium": "중간",
+        "low": "낮음"
+      }
+    },
+    "llm": {
+      "failTitle": "LLM 의견 — 위협 {count}건",
+      "severityCount": "{severity} {count}건",
+      "warnBody": "경고 게이트라 자동 반려는 아니지만, 그냥 통과시키지도 않았어요 — 판단을 위해 심사로 넘겼어요. 위 ‘검출 위협’의 근거를 보고 결정해 주세요.",
+      "requiredBody": "필수 게이트가 위협을 검출해 자동 반려 대상이에요. 승인하려면 사유가 필요해요(감사 기록).",
+      "passTitle": "LLM 의견 — 위협 없음",
+      "passBody": "자산 설명·도구 정의를 검사했고 위협 신호를 찾지 못했어요.",
+      "notRunTitle": "LLM 의견 — 미실행",
+      "notRunBody": "아직 판정이 없어요. 스캔을 실행하면 자산 설명·도구 정의 기반 위협 판정이 채워져요."
+    },
+    "meta": {
+      "heading": "자산 정보",
+      "name": "이름",
+      "type": "타입",
+      "owner": "등록자",
+      "assetStatus": "자산 상태",
+      "version": "버전",
+      "tags": "태그",
+      "endpoint": "Endpoint",
+      "copied": "복사됨 ✓",
+      "copy": "복사"
+    },
+    "readAccess": {
+      "configurationRequired": "자산은 승인됐지만 READ 권한 준비가 완료되지 않았어요. 등록자와 회수·만료 이력을 확인하고, 필요한 권한을 관리자가 명시적으로 설정해 주세요. 권한 준비 후 다시 승인해 확인할 수 있어요.",
+      "unknown": "자산은 승인됐지만 READ 권한 준비 결과를 확인하지 못했어요. 권한이 부여됐다고 볼 수 없어요. 관리자에게 등록자 정보와 권한 조회·저장 상태 확인을 요청한 뒤 다시 승인해 주세요.",
+      "inspect": "도구 권한 확인"
+    }
+  },
+  "responsibility": {
+    "heading": "담당자 연락처",
+    "loadingAria": "담당자 정보 조회 중",
+    "conflict": "책임자 정보가 동시에 변경됐어요. 최신 값을 조회한 뒤 다시 시도하세요.",
+    "reloadFailed": "최신 담당자 정보를 조회하지 못했어요.",
+    "saveComplete": "담당자 연락 계약을 완료했어요.",
+    "saveIncomplete": "연락처는 반영됐지만 아직 보완이 필요해요. {remaining}",
+    "saveIncompleteUnknown": "계약 완료 상태를 확인하지 못했어요.",
+    "loadFailed": "담당자 정보를 조회하지 못했어요.",
+    "notice": "이 변경은 운영 연락 인계이며 자산 소유권이나 인가 권한을 이전하지 않아요.",
+    "remainingHeading": "현재 남은 문제",
+    "remainingUnknown": "미완료 상태지만 상세 사유를 확인하지 못했어요. 최신 값을 다시 조회해 주세요.",
+    "reloadErrorPrefix": "최신 값 조회 실패: {reason}",
+    "ownerLabel": "1차 담당자",
+    "ownerDescription": "운영 문의의 첫 연락 대상이에요.",
+    "reasonLabel": "변경 사유 *",
+    "reasonPlaceholder": "예: 온콜 로테이션 변경에 따른 운영 인계",
+    "adminOnly": "담당자 변경과 이력 조회는 admin 전용이에요.",
+    "reloading": "조회 중…",
+    "reloadLatest": "최신 값 재조회",
+    "saving": "저장 중…",
+    "save": "담당자 저장",
+    "saveFailed": "담당자 정보를 저장하지 못했어요.",
+    "change": "변경",
+    "searchPlaceholder": "이름 또는 email 검색 (2자 이상)",
+    "searching": "검색 중…",
+    "searchFailed": "회원을 검색하지 못했어요: {reason}",
+    "unknownError": "알 수 없는 오류",
+    "noResults": "검색 결과가 없어요.",
+    "onlyExcluded": "다른 회원을 검색해 주세요.",
+    "tooManyResults": "결과가 많아 {limit}명까지만 보여줘요. 검색어를 더 좁혀 주세요.",
+    "directoryTruncated": "회원 디렉터리 전체를 확인하지 못했어요. 검색 결과에 없는 회원이 있을 수 있어요.",
+    "historyHeading": "변경 이력",
+    "historyDescription": "변경 시각, 주체, 사유와 이전·이후 연락처를 확인해요.",
+    "historyClose": "이력 닫기",
+    "historyOpen": "이력 보기",
+    "historyLoading": "이력을 읽는 중…",
+    "historyFailed": "이력을 읽지 못했어요: {reason}",
+    "retryFetch": "다시 조회",
+    "historyEmpty": "아직 담당자 변경 이력이 없어요.",
+    "changedBy": "변경자 {actor}",
+    "changeReason": "사유: {reason}",
+    "before": "이전",
+    "after": "이후",
+    "ownerShort": "1차 {contact}",
+    "unset": "미지정",
+    "unknownActor": "알 수 없음",
+    "summary": {
+      "errorLabel": "조회 실패",
+      "errorDetail": "현재 값을 확인하지 못했어요. 펼쳐서 오류를 확인하세요.",
+      "loadingLabel": "조회 중",
+      "loadingDetail": "현재 담당자 상태를 확인하고 있어요.",
+      "completeLabel": "완료",
+      "incompleteLabel": "보완 필요",
+      "contacts": "담당자 {owner}"
+    },
+    "blocking": {
+      "owner_contact_required": "1차 담당자가 지정되지 않았어요.",
+      "owner_contact_invalid": "1차 담당자 email 형식이 올바르지 않아요.",
+      "unknown": "확인 필요: {reason}"
+    },
+    "problem": {
+      "ownerRequired": "1차 담당자를 회원 검색으로 선택해 주세요.",
+      "ownerInvalid": "1차 담당자는 유효한 email 이어야 해요.",
+      "reasonRequired": "변경 사유를 입력해 주세요.",
+      "reasonTooLong": "변경 사유는 1000자 이하여야 해요."
+    }
+  },
+  "gateLog": {
+    "title": "{gate} 로그",
+    "findings": "검출 ({count})",
+    "executionLog": "실행 로그",
+    "loading": "불러오는 중…",
+    "state": {
+      "pass": "통과",
+      "fail": "실패",
+      "running": "진행 중",
+      "pending": "대기",
+      "not_run": "미실행",
+      "not_applicable": "해당 없음",
+      "unknown": "미해석"
+    },
+    "status": {
+      "empty": "아직 로그가 없어요. 스캐너가 실행되면 채워져요.",
+      "not_run": "아직 스캔하지 않았어요.",
+      "unavailable": "로그를 불러오지 못했어요(로그 그룹 없음 또는 조회 실패).",
+      "fallback": "로그가 없어요."
+    }
+  },
+  "scanButton": {
+    "failed": "스캔 실패",
+    "running": "스캔 중…",
+    "notApplicable": "스캔 대상 아님",
+    "rescan": "재스캔",
+    "run": "스캔 실행"
+  },
+  "threatReport": {
+    "failed": "다운로드 실패",
+    "generating": "생성 중…",
+    "download": "위협리포트.md ⭳"
+  },
+  "owner": {
+    "detail": {
+      "emailOwner": "이메일 등록자",
+      "resolving": "사용자 디렉터리 해석 중",
+      "unresolved": "미해석 · 사용자 디렉터리에서 확인할 수 없음"
+    }
+  },
+  "scanApplicability": {
+    "initializr": "Initializr 배포 — 소스 스캔 대상 아님",
+    "sourceUnknown": "소스 출처를 관측하지 못해 스캔 적용 여부를 확인할 수 없음",
+    "assetUnknown": "자산 정보를 관측하지 못해 스캔 적용 여부를 확인할 수 없음",
+    "notApplicable": "소스 스캔 대상 아님",
+    "unknown": "스캔 적용 여부 미해석"
+  }
+}

@@ -1,0 +1,407 @@
+{
+  "action": {
+    "cancel": "Cancel",
+    "add": "Add",
+    "save": "Save",
+    "close": "Close",
+    "remove": "Remove"
+  },
+  "mcpEmptySelection": "With no operation selected, this MCP is left out of the deployment.",
+  "models": {
+    "note": {
+      "sonnet-5": "Newest · balanced",
+      "opus-4-8": "Highest capability · complex reasoning",
+      "sonnet-4-6": "Fast · general purpose",
+      "haiku-4-5": "Lightest · lowest cost"
+    }
+  },
+  "phase": {
+    "QUEUED": "Request accepted",
+    "BUILDING": "Building code",
+    "DEPLOYING": "Deploying runtime",
+    "PROVISIONING": "Building authorization logic",
+    "VERIFYING": "Tool verification",
+    "READY": "Done"
+  },
+  "verification": {
+    "denialEvidenceUnobserved": "Denial evidence not observed (unknown)",
+    "unapprovedToolAllowed": "An unapproved tool call was allowed"
+  },
+  "builtinObservation": {
+    "divergedLabel": "Built-in tool observation settings do not match",
+    "divergedDetail": "The control plane settings differ from the deployment declaration.",
+    "unknownLabel": "Built-in tool spans not observed",
+    "unknownDetail": "Read {count} resource settings · metrics are split by Resource ID only after first use"
+  },
+  "harnessStatus": {
+    "cleanupFailure": "Resource cleanup failed: {message}"
+  },
+  "operation": {
+    "deployAutoApproved": "Auto-approved on deploy",
+    "deployApprovalRequired": "Approval required after deploy",
+    "localDownloadExcluded": "Not included in the local download"
+  },
+  "memoryValidation": {
+    "retentionRange": "Retention must be between {min} and {max} days.",
+    "strategyRequired": "Select at least one long-term strategy."
+  },
+  "controls": {
+    "infoAria": "About {title}"
+  },
+  "explore": {
+    "previewLabel": "Preview of the generated project",
+    "loading": "Loading the configuration…",
+    "copied": "Copied"
+  },
+  "strands": {
+    "lead": "Agora turns the settings you pick here into Strands code and deploys it to AgentCore Runtime.",
+    "temperatureNote": {
+      "sonnet-5": "temperature not supported",
+      "opus-4-8": "temperature not supported",
+      "sonnet-4-6": "temperature fixed at 0.2",
+      "haiku-4-5": "temperature fixed at 0.2"
+    },
+    "section": {
+      "model": "Model",
+      "agentInfo": "Agent details",
+      "catalogTools": "Agora catalog tools",
+      "memory": "Memory",
+      "context": "Context management",
+      "limits": "Execution limits"
+    },
+    "name": {
+      "label": "Name",
+      "checking": "Checking…",
+      "recheck": "Check again",
+      "checkFailed": "Could not check whether this name is available.",
+      "unavailable": "This name is not available."
+    },
+    "description": {
+      "label": "Description (what does this agent do?)",
+      "placeholder": "Describe what this agent does. Agora drafts the system prompt from this description."
+    },
+    "tools": {
+      "count": "{count, plural, =0 {none} =1 {1 tool} other {# tools}}",
+      "add": "+ Add tool",
+      "empty": "Add a skill or an MCP operation from the catalog.",
+      "edit": "Edit tools",
+      "removeOperationAria": "Remove {operation}"
+    },
+    "memory": {
+      "modeDisabled": "Disabled",
+      "modeDisabledSub": "Default",
+      "modeManaged": "AWS managed",
+      "modeManagedSub": "Billed",
+      "managedLocalWarning": "<b>Memory cannot be exercised locally</b> — if you download and run it locally the conversation still works, but memory is left out (`AGORA_MEMORY_ID` and the session ID exist only on a deployment). Like write MCP tools, <b>register it in the catalog and deploy</b> to exercise it in the Playground.",
+      "disabledHint": "With memory on, a conversation carries across sessions. Memory only works on a deployed agent, though — a local run leaves it out.",
+      "strategiesLegend": "Long-term strategies",
+      "retentionLabel": "Retention",
+      "retentionDisplay": "{days} days"
+    },
+    "context": {
+      "sliding": "Sliding window",
+      "slidingSub": "Keep the last N",
+      "none": "Unmanaged",
+      "noneSub": "No truncation",
+      "windowLabel": "Messages to keep (window_size)"
+    },
+    "prompt": {
+      "editable": "Editable",
+      "generating": "Generating…",
+      "regenerate": "Regenerate",
+      "generate": "Generate",
+      "placeholder": "Press Generate and the agent drafts a prompt from your description and tools. You can edit the draft afterwards.",
+      "overlayTitle": "Generating the system prompt",
+      "overlayHint": "This calls a model, so it takes about 15 seconds. Do not change the description or tools until it finishes.",
+      "failedTitle": "Could not generate the system prompt.",
+      "failedFallback": "Try again in a moment."
+    },
+    "actions": {
+      "preview": "Preview generated code",
+      "download": "Download code",
+      "deploy": "Deploy to runtime",
+      "deploying": "Deploying…"
+    },
+    "blocked": {
+      "name": "Enter a name.",
+      "description": "Enter a description.",
+      "systemPrompt": "Generate a system prompt or write one yourself.",
+      "nameUnchecked": "Move focus out of the name field to check availability.",
+      "justification": "The access justification is empty."
+    },
+    "summary": {
+      "operations": "{count, plural, =0 {no operations} =1 {1 operation} other {# operations}}",
+      "skills": "{count, plural, =0 {no skills} =1 {1 skill} other {# skills}}",
+      "memoryManaged": "Managed memory",
+      "memoryNone": "No memory"
+    },
+    "deploy": {
+      "errorWithHint": "{message} You can track progress in My Requests.",
+      "failedFallback": "Deployment failed.",
+      "failedTitle": "Could not finish the runtime deployment."
+    },
+    "missingReasons": "Operations still missing a justification: {operations}",
+    "exploreLoadFailed": "Could not load the generated code."
+  },
+  "strandsInfo": {
+    "memory": {
+      "title": "Memory",
+      "caption": "Decide which conversations and facts survive beyond a session.",
+      "items": {
+        "disabled": {
+          "term": "Disabled (DISABLED)",
+          "desc": "No Memory resource is created, so there is no charge. This is the default: nothing is kept once the session ends."
+        },
+        "managed": {
+          "term": "AWS managed (MANAGED)",
+          "desc": "A billed option that creates an AgentCore Memory resource for this agent. Turn events inside a session act as short-term memory, and enabling a long-term strategy also keeps memory across sessions."
+        },
+        "strategies": {
+          "term": "Long-term strategies",
+          "desc": "The official AgentCore Memory contract takes an array, so several strategies can run together."
+        },
+        "semantic": {
+          "term": "SEMANTIC",
+          "desc": "Extracts facts and knowledge from the conversation, stores them as vectors, and uses them for retrieval-style recall."
+        },
+        "summarization": {
+          "term": "SUMMARIZATION",
+          "desc": "Builds conversation summaries so a long conversation keeps its context."
+        },
+        "retention": {
+          "term": "Retention",
+          "desc": "How long Memory events live before expiring, between 3 and 365 days."
+        }
+      }
+    },
+    "context": {
+      "title": "Context management",
+      "caption": "Memory decides what survives across sessions; context management decides what goes into the model on this request.",
+      "items": {
+        "sliding": {
+          "term": "Sliding window",
+          "desc": "Passes only the most recent window_size messages to the model and drops older ones. Predictable and cheap, but older context is gone."
+        },
+        "none": {
+          "term": "Unmanaged",
+          "desc": "The conversation is never truncated. A long conversation can hit the model context limit."
+        }
+      }
+    },
+    "limits": {
+      "title": "Execution limits",
+      "caption": "Caps the response and the agent loop so runaway execution and cost are contained.",
+      "items": {
+        "maxTokens": {
+          "term": "max tokens",
+          "desc": "The most tokens one response can generate. Set it too low and answers get cut off mid-sentence."
+        },
+        "maxIterations": {
+          "term": "max iterations",
+          "desc": "The cap on agent loop iterations, that is, tool call round trips. Work that needs several tools in sequence ends unfinished if this is below the number of round trips it needs."
+        }
+      }
+    }
+  },
+  "strandsTools": {
+    "title": "Add catalog tools",
+    "description": "For an MCP, pick only the operations you use. A skill is added as a whole asset.",
+    "searchPlaceholder": "Search by name or description",
+    "noResults": "No results.",
+    "operationsUnavailable": "The operation list is not available in the catalog.",
+    "operationsLoadFailed": "Could not load the operation list.",
+    "selectedCount": "{count, plural, =0 {none} =1 {1 selected} other {# selected}}",
+    "reasonSaved": "Reason recorded",
+    "deselect": "Clear selection",
+    "reasonTitle": "Reason for using {operation}",
+    "reasonDescription": "An operation other than READ needs a justification of at least {min} characters.",
+    "reasonPlaceholder": "Describe the business purpose that needs this operation.",
+    "reasonCounter": "{length}/{min} characters minimum"
+  },
+  "download": {
+    "successWithCredential": "Downloaded the code and the dev credential.",
+    "successCodeOnly": "Downloaded the code without a credential.",
+    "excludedTitle": "Some tools were left out of the ZIP.",
+    "excludedDescription": "Excluded {count} non-READ tools: {operations}. A local run can only carry read tools — use write tools from the deployed agent.",
+    "failedTitle": "Could not download the code.",
+    "credentialFailedTitle": "Could not issue a dev credential.",
+    "credentialModalTitle": "Could not issue a dev credential",
+    "credentialFallbackReason": "Could not issue a dev credential.",
+    "codeOnlyAction": "Download code only, without a credential",
+    "codeOnlyBusy": "Downloading…",
+    "codeOnlyNote": "With code only, the ZIP carries no `.env` and no dev credential. Finish the auth steps in the README and `.env.example` before a local run, or MCP calls will not go through.",
+    "governanceLink": "Check permissions in Governance",
+    "progressTitle": "Preparing your download",
+    "progressHint": "Your download request is being processed. Please wait."
+  },
+  "harness": {
+    "lead": "Set the model, tools, and memory, and Agora deploys to <b>Managed Harness</b> with no code build. If you later need code-level extensions such as hooks or workflows, <b>export that version as code</b> and extend it.",
+    "descriptionDefault": "A research assistant agent. It answers with evidence gathered from web search and document parsing.",
+    "section": {
+      "model": "Model",
+      "agentInfo": "Agent details",
+      "memory": "Memory",
+      "limits": "Execution limits",
+      "context": "Context management"
+    },
+    "name": {
+      "label": "Name",
+      "checking": "Checking…"
+    },
+    "description": {
+      "label": "Description (what does this agent do?)",
+      "placeholder": "Describe what this agent does. Agora generates the system prompt from this description."
+    },
+    "memory": {
+      "none": "Disabled",
+      "noneSub": "Stateless",
+      "managed": "AWS managed",
+      "managedSub": "Short and long term",
+      "existing": "Existing resource",
+      "existingSub": "Memory ARN",
+      "strategiesLabel": "Strategies",
+      "retention": "30-day retention"
+    },
+    "context": {
+      "sliding": "Sliding window",
+      "slidingSub": "Keep the last {count}",
+      "none": "Unmanaged",
+      "noneSub": "No truncation",
+      "windowLabel": "Messages to keep"
+    },
+    "tools": {
+      "count": "{count, plural, =0 {none} =1 {1 tool} other {# tools}}",
+      "empty": "No tools added yet. Use <b>ADD TOOLS</b> to add a skill, MCP, or agent.",
+      "removeAria": "Remove {name}"
+    },
+    "prompt": {
+      "heading": "system prompt (generated)",
+      "pending": "Generating the prompt. EXPLORE and DEPLOY become available once it finishes.",
+      "ready": "The draft refreshes when you change the model, tools, or description. You can edit it after generation."
+    },
+    "deployBusy": "Deploying…",
+    "compatibilityPending": "Checking execution compatibility.",
+    "footerPending": "Generating the prompt…",
+    "footerSummary": "{model} · {count, plural, =0 {no tools} =1 {1 tool} other {# tools}}",
+    "devIdentityExpiry": "A dev credential expires after 7 days. Once it expires, download it again from the portal to reissue it.",
+    "exportNote": "If you need code-level extensions such as hooks or workflows after deploying, go to the asset detail page and <b>export this Harness as Strands code</b> to keep building.",
+    "deployErrorLabel": "Deployment error:",
+    "deployStartedTitle": "The deployment request went through.",
+    "deployStartedBody": "The build and deployment take a few minutes. You can track progress on the <link>My Requests</link> screen.",
+    "exploreLoadFailed": "Could not load the configuration.",
+    "toast": {
+      "scaffoldDownloaded": "Downloaded the scaffold.",
+      "scaffoldFailed": "Could not build the scaffold.",
+      "deployAcceptedTitle": "Deployment request accepted.",
+      "deployAcceptedBody": "The build and deployment take a few minutes. You can track progress in My Requests.",
+      "nameTakenTitle": "An agent with this name already exists.",
+      "nameTakenBody": "Pick a different name.",
+      "deployFailedFallback": "Deployment failed.",
+      "deployStartFailed": "Could not start the deployment."
+    }
+  },
+  "harnessInfo": {
+    "memory": {
+      "title": "Memory",
+      "caption": "Decide how the agent remembers the conversation and the user context.",
+      "items": {
+        "none": {
+          "term": "Disabled (stateless)",
+          "desc": "Every call is independent. Nothing from an earlier turn is remembered, so context does not carry even inside one session."
+        },
+        "managed": {
+          "term": "AWS managed",
+          "desc": "AgentCore manages short-term (session) and long-term (user) memory for you. Strategies decide what gets remembered — SEMANTIC is meaning-based recall, SUMMARIZATION summarizes older turns. Entries are cleaned up once retention passes."
+        },
+        "existing": {
+          "term": "Existing resource",
+          "desc": "Reuses an AgentCore Memory resource you already created, by ARN."
+        }
+      }
+    },
+    "limits": {
+      "title": "Execution limits",
+      "caption": "The cap on resources one call may use. It stops infinite loops and runaway cost.",
+      "items": {
+        "maxIterations": {
+          "term": "max iterations",
+          "desc": "How many times one request may run the model → tool call → model loop."
+        },
+        "maxTokens": {
+          "term": "max tokens",
+          "desc": "The cap on response tokens the model may generate in one call."
+        },
+        "timeout": {
+          "term": "timeout (s)",
+          "desc": "The longest one call may run, in seconds. It is aborted past that."
+        }
+      }
+    },
+    "context": {
+      "title": "Context management",
+      "caption": "Decide how to manage the context handed to the model as a conversation grows.",
+      "items": {
+        "sliding": {
+          "term": "Sliding window",
+          "desc": "Keeps only the last N messages as context and drops older ones. Fast, and it saves tokens."
+        },
+        "none": {
+          "term": "Unmanaged",
+          "desc": "The conversation is never truncated. A long conversation can reach the model context limit."
+        }
+      }
+    }
+  },
+  "harnessPhase": {
+    "QUEUED": "Request accepted",
+    "VALIDATING": "Validating configuration",
+    "RESOLVING_ASSETS": "Resolving catalog assets",
+    "CREATING_HARNESS": "Creating the Harness",
+    "UPDATING_HARNESS": "Updating the Harness",
+    "WAITING_READY": "Waiting for the Harness",
+    "CREATING_CANDIDATE_ENDPOINT": "Creating the candidate endpoint",
+    "VERIFYING": "Tool verification",
+    "REGISTERING": "Registering in the catalog",
+    "READY": "Deployment done"
+  },
+  "harnessDeploy": {
+    "heading": "Managed Harness deployment",
+    "promptPending": "Generating the system prompt. You can deploy once it finishes.",
+    "ready": "Only the model, system prompt, approved MCP tools, and execution limits are registered.",
+    "failedFallback": "The Harness deployment did not finish.",
+    "verifyHeading": "Tool verification result",
+    "registeredTitle": "The Harness is registered.",
+    "assetLink": "Catalog asset detail",
+    "requestsLink": "My Requests",
+    "errorLead": "Could not continue the Harness deployment. Try again in a moment, or deploy as a Code Agent.",
+    "pollFailed": "Could not read the deployment status.",
+    "startFailed": "Could not start the Harness deployment."
+  },
+  "compatibility": {
+    "heading": "Execution compatibility",
+    "pending": "Checking the current configuration.",
+    "recommended": "Recommended mode: {mode}",
+    "waiting": "Waiting for the compatibility result.",
+    "modeHarness": "Managed Harness",
+    "modeCode": "Code Agent",
+    "checkFailed": "Could not check compatibility.",
+    "errorLead": "The compatibility check failed. You can continue as a Code Agent. {error}",
+    "findingHint": "Export as a Code Agent and this configuration extends as it is.",
+    "findingHintWithFeature": "{feature}: export as a Code Agent and this configuration extends as it is.",
+    "exploreCode": "View code configuration",
+    "finding": {
+      "CODE_REQUIRED": "This feature is outside the standard execution scope of Managed Harness.",
+      "ASSET_NOT_RESOLVED": "The execution details for the selected asset were not found in the catalog.",
+      "ASSET_NOT_APPROVED": "An unapproved asset cannot be connected to Managed Harness.",
+      "OPERATION_NOT_RESOLVED": "The selected operation was not found on an approved MCP asset."
+    }
+  },
+  "harnessTools": {
+    "title": "Add tools",
+    "tabAll": "All",
+    "searchPlaceholder": "Search by name or description (for example web, github, review)",
+    "emptyCatalog": "No approved tools yet. They appear here once assets are listed in the catalog.",
+    "noResults": "No results.",
+    "selectedCount": "{count, plural, =0 {none selected} =1 {1 selected} other {# selected}}"
+  }
+}

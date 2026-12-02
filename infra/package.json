@@ -1,0 +1,27 @@
+{
+  "name": "agora-infra",
+  "version": "0.1.0",
+  "private": true,
+  "bin": {
+    "agora": "bin/agora.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "check:cognito": "ts-node scripts/check-cognito-domains.ts",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "aws-cdk": "2.1146.1",
+    "cdk-nag": "3.0.2",
+    "ts-node": "10.9.2",
+    "typescript": "5.9.3"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.277.0",
+    "constructs": "10.8.1"
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "11.0.1"
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "portal": {
+    "adminConsole": "Admin console"
+  },
+  "readiness": {
+    "title": "Readiness overview",
+    "description": "This is a compatibility placeholder. Tool call authorization is decided by two layers: ④ and ⑦.",
+    "planned": {
+      "deprecated": "Retired (ADR-0099) — the capability and connection based readiness design (not a basis for new work)",
+      "toolBinding": "Current ④ — agent tool binding approval and asset version match",
+      "grant": "Current ⑦ — human and group (asset, operation) grant state"
+    }
+  },
+  "policyInventory": {
+    "header": {
+      "title": "Cedar policies",
+      "subtitle": "Compares the ledger record of the Gateway shared policy against a live read-back.",
+      "polling": "Checking cutover state every 5 seconds",
+      "refresh": "Refresh policy inventory"
+    },
+    "loading": "Loading policy inventory",
+    "error": {
+      "title": "Could not load the policy inventory",
+      "body": "The live state was not observed, so it is not treated as healthy.",
+      "retry": "Retry"
+    },
+    "empty": {
+      "title": "No shared policy cutover record",
+      "body": "No Gateway shared policy ledger revision has been observed yet."
+    },
+    "unobserved": {
+      "title": "Could not observe the policy ledger and the live state",
+      "body": "No observable shared policy information."
+    },
+    "phase": {
+      "CREATING": "Creating the policy",
+      "AWAITING_ACTIVE": "Waiting for ACTIVE",
+      "DELETING_LEGACY": "Removing the previous policy",
+      "VERIFYING_CALL": "Verifying a real call",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "UNKNOWN": "Not observed"
+    },
+    "tone": {
+      "pass": "Live matches",
+      "progress": "Cutover in progress",
+      "warning": "Needs a check",
+      "unknown": "Not observed"
+    },
+    "summary": {
+      "heading": "Current cutover",
+      "gateway": "Gateway",
+      "sharedPolicies": "Shared policies",
+      "sharedPolicyCount": "{count, plural, =1 {1 policy} other {# policies}} / 1 expected",
+      "liveMissing": "Missing in live",
+      "unmanaged": "Live policies outside the ledger",
+      "count": "{count}",
+      "unobservable": "Not observable"
+    },
+    "callVerification": {
+      "heading": "Independent call verification",
+      "body": "A real allowed Gateway call and a denied negative control call must each be observed. Denials come from one place, the REQUEST interceptor.",
+      "positive": "Allowed call",
+      "negative": "Denial negative control",
+      "evidenceSource": "Evidence source:",
+      "observed": "Observed",
+      "notObserved": "Not observed"
+    },
+    "evidence": {
+      "positiveCallId": "Allowed call ID",
+      "negativeCallId": "Denied call ID",
+      "positiveTargetEvent": "Allowed target event",
+      "negativeDecisionEvent": "Denied decision event",
+      "observationWindow": "Observation window",
+      "negativeControlKind": "Negative control kind",
+      "unobserved": "Not observed"
+    },
+    "negativeControl": {
+      "toolBindingAbsent": "A control that called a tool with no ④ agent tool binding and confirmed the call was denied",
+      "humanGrantAbsent": "A control with the ④ binding present but no ⑦ human or group grant, confirming the call was denied",
+      "unknownKind": "Unrecognized negative control kind, so it does not count as verified: {kind}",
+      "notRecorded": "No negative control kind was recorded"
+    },
+    "findings": {
+      "heading": "Reasons a check is needed",
+      "notSingleCoarseGate": "The shared policy set is not exactly one coarse gate: {keys}. The Cedar danger backstop was removed by ADR-0099 decision 8.",
+      "noPolicies": "no policies",
+      "coarseGateHasTargets": "The coarse gate carries no Target: {policyKey} holds {count, plural, =1 {1 Target} other {# Targets}}."
+    },
+    "policyTable": {
+      "heading": "Shared policy comparison",
+      "subtitle": "The left side is the ledger checkpoint, the right side an independent live read-back.",
+      "count": "{count, plural, =1 {1 policy} other {# policies}}",
+      "columnPolicy": "Policy",
+      "columnLedger": "Ledger checkpoint",
+      "columnLive": "Live read-back",
+      "columnSize": "Size",
+      "policyIdMissing": "policyId not recorded",
+      "ledgerStatus": "Ledger record {status}",
+      "expectedHash": "Expected hash",
+      "deployedHash": "Hash at deploy",
+      "notRecorded": "Not recorded",
+      "targetsOnCoarseGate": "{count, plural, =1 {1 Target} other {# Targets}} — the coarse gate carries no Target",
+      "cedarToggle": "Show the Cedar the ledger expects (not the live statement)"
+    },
+    "live": {
+      "in_sync": "Matches",
+      "drift": "Differs",
+      "missing": "Missing",
+      "unknown": "Not observable"
+    },
+    "additional": {
+      "heading": "Additional live policies",
+      "subtitle": "Policies outside the latest shared revision. Only policies recorded as preserved IDs in the cutover ledger are exempt.",
+      "columnPolicyId": "policyId",
+      "columnClassification": "Classification",
+      "columnLiveStatus": "Live status",
+      "columnLedgerRevision": "Ledger revision",
+      "columnReason": "Classification reason",
+      "preserved": "Preserved",
+      "notRecorded": "Not recorded"
+    },
+    "history": {
+      "heading": "Cutover ledger history",
+      "columnRevision": "revision",
+      "columnPhase": "phase",
+      "columnPolicyCount": "Policies",
+      "columnDeleteConfirmed": "Deletion confirmed",
+      "columnUpdatedAt": "Updated at"
+    },
+    "timestampMissing": "Time not recorded"
+  },
+  "purge": {
+    "preserved": {
+      "title": "Deletion not confirmed — the asset is still there",
+      "description": "Some items could not be cleaned up, so the asset record was preserved. Check the list below and delete again — the earlier steps are safe to repeat."
+    },
+    "deletedWithLeftovers": {
+      "title": "Deleted — some resources need a check",
+      "description": "The asset was deleted, but the resources below could not be cleaned up right now (permissions, retention policy, and so on)."
+    },
+    "success": {
+      "title": "Deleted.",
+      "detail": "Removed every version of {assetName} and its catalog data."
+    }
+  },
+  "tool": {
+    "area": {
+      "secret": "Secret scan",
+      "sast": "SAST / malicious patterns",
+      "mcp_poison": "MCP tool poisoning",
+      "sbom_cve": "SBOM+CVE",
+      "signing": "Code signing",
+      "pii": "PII static scan",
+      "llm_redteam": "LLM red team",
+      "license": "License check",
+      "iac": "IaC security",
+      "container": "Container scan",
+      "dependency": "Dependency audit",
+      "custom": "Custom"
+    },
+    "execKind": {
+      "offline": "Offline binary",
+      "cli": "CLI",
+      "service": "Service (REST)"
+    },
+    "assetType": {
+      "mcp": "MCP",
+      "agent": "agent",
+      "skill": "skill"
+    },
+    "tier": {
+      "minimal": "Minimal",
+      "standard": "Standard",
+      "strong": "Strong"
+    },
+    "enforcement": {
+      "off": "—",
+      "warn": "Warn",
+      "required": "Required"
+    },
+    "status": {
+      "active": "Active",
+      "staged": "Staged"
+    },
+    "gateState": {
+      "pending": "Pending",
+      "running": "Running",
+      "pass": "PASS",
+      "fail": "FAIL",
+      "not_run": "Not run",
+      "not_applicable": "Not applicable",
+      "unknown": "Unresolved"
+    },
+    "verdict": {
+      "unscanned": "Not scanned",
+      "none": "Not set",
+      "pending": "In review",
+      "auto-approve": "Auto APPROVE",
+      "auto-reject": "Auto REJECT",
+      "approved": "Approved",
+      "approved-override": "Approved (override)",
+      "rejected": "Rejected",
+      "deprecated": "Deprecated"
+    },
+    "compute": {
+      "lambda": "Lambda",
+      "fargate": "Fargate"
+    },
+    "registryStatus": {
+      "DRAFT": "Draft",
+      "PENDING_APPROVAL": "In review",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "DEPRECATED": "Deprecated"
+    }
+  }
+}

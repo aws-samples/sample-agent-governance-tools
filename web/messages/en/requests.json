@@ -1,0 +1,106 @@
+{
+  "list": {
+    "title": "My requests",
+    "subtitle": "Progress of your publish and deploy requests. A deploy runs to completion in the background even after you leave.",
+    "awaitingNew": "Your code is uploading and the deploy is starting. This list refreshes on its own once the request appears — it runs to completion in the background even after you leave this screen.",
+    "loadError": "Could not load the request list.",
+    "loading": "Loading…",
+    "empty": "No requests yet. <link>Go publish something</link>",
+    "pageGone": "The requests on this page were deleted. Go back to the previous page.",
+    "contextStrategy": "Actual context strategy",
+    "reviewLabel": "Review",
+    "reviewNotStarted": "Not started",
+    "publishLabel": "Publish"
+  },
+  "kind": {
+    "deploy-mcp": "MCP (deployed)",
+    "deploy-agent": "Agent (deployed)",
+    "tool-request": "Tool access request",
+    "skill": "Skill",
+    "mcp-connect": "MCP (connect)",
+    "agent-json": "Agent (JSON)",
+    "agent-domain": "Agent (domain)"
+  },
+  "elapsed": {
+    "seconds": "Updated {seconds, plural, =1 {1 second} other {# seconds}} ago",
+    "minutes": "Updated {minutes, plural, =1 {1 minute} other {# minutes}} {seconds, plural, =1 {1 second} other {# seconds}} ago"
+  },
+  "poke": {
+    "title": "Force the deploy forward by one step (stands in for the poller)",
+    "busy": "Working…",
+    "label": "Retry",
+    "failedTitle": "Could not refresh the progress.",
+    "failedDetail": "Try again in a moment."
+  },
+  "pager": {
+    "range": "{from}-{to} of {total}",
+    "rangeEmpty": "0 of {total}",
+    "prev": "Previous",
+    "page": "Page {page}",
+    "next": "Next"
+  },
+  "publishStatus": {
+    "deleted": "Deleted",
+    "published": "Published",
+    "needsReview": "Needs review",
+    "publishFailed": "Publish failed",
+    "pendingApproval": "Pending approval"
+  },
+  "error": {
+    "noReason": "No failure reason was recorded — contact an administrator."
+  },
+  "bundles": {
+    "title": "Bundles",
+    "new": "+ New bundle",
+    "subtitle": "A bundle groups approved assets. You can build your own and request an organization deployment.",
+    "loadError": "Could not load the bundle list.",
+    "loading": "Loading…",
+    "empty": "No bundles yet.",
+    "memberCount": "{count, plural, =0 {No assets} =1 {1 asset} other {# assets}}"
+  },
+  "bundleDetail": {
+    "back": "← Bundles",
+    "loadError": "Could not load the bundle.",
+    "loading": "Loading…",
+    "membersTitle": "Included assets ({available}/{total} available)",
+    "detail": "Details",
+    "unavailable": "Unavailable ({status})"
+  },
+  "bundleNew": {
+    "back": "← Bundles",
+    "title": "New bundle",
+    "subtitle": "Group approved assets and request a deployment to your organization.",
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Frontend development tools",
+    "nameHint": "Converted to lowercase with hyphens. Up to 64 characters.",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Describe what this bundle does in one line",
+    "surfacesLabel": "Deployment target",
+    "busy": "Creating…",
+    "submit": "Create",
+    "selectedCount": "{count, plural, =0 {No assets} =1 {1 asset} other {# assets}} selected",
+    "createdTitle": "Bundle created.",
+    "createdDetail": "Opening the details for {name}.",
+    "failedTitle": "Could not create the bundle.",
+    "failedFallback": "Could not create"
+  },
+  "deployRequest": {
+    "status": {
+      "pending": "Pending review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "busy": "Requesting…",
+    "retry": "Request again",
+    "submit": "Request deployment",
+    "acceptedTitle": "Deployment request received.",
+    "acceptedDetail": "It reaches the marketplace after an admin review.",
+    "forbidden": "You can only request a bundle you created",
+    "failedFallback": "The request failed",
+    "failedTitle": "Could not submit the deployment request."
+  },
+  "status": {
+    "buildReadbackRequired": "Execution confirmation required"
+  },
+  "buildReadbackRequiredError": "The build result needs confirmation. Automatic retries are paused to prevent duplicate execution. Share the request ID with an administrator."
+}

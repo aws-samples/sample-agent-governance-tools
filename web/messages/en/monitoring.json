@@ -1,0 +1,134 @@
+{
+  "title": "Monitoring",
+  "subtitle": "Check the deployment, reconciliation, and instrumentation state of the agent fleet.",
+  "refresh": "Refresh monitoring data",
+  "loadError": "Could not load monitoring data.",
+  "unobserved": "Unobserved",
+  "truncated": "Incomplete population · {count} observed",
+  "tile": {
+    "coherenceAnomalies": "Reconciliation anomalies",
+    "authorizationDenials": "Authorization denials",
+    "divergedSuffix": "diverged",
+    "filterOn": "Clear the {label} filter and show every agent",
+    "filterOff": "Show only agents under {label}",
+    "filterActive": "Filter on · press again for all"
+  },
+  "filter": {
+    "all": "All",
+    "diverged": "Reconciliation anomalies",
+    "authorization": "Authorization denials",
+    "cost": "Cost",
+    "errors": "Errors",
+    "instrumentation": "No instrumentation"
+  },
+  "table": {
+    "heading": "Agent fleet",
+    "count": "{filter} · {count, plural, =1 {1 agent} other {# agents}}",
+    "resetTitle": "Clear the {filter} filter and show every agent",
+    "resetLabel": "Show all",
+    "column": {
+      "name": "Agent",
+      "registry": "Status",
+      "reconciliation": "Reconciliation",
+      "instrumentation": "Instrumentation",
+      "invocations": "Invocations",
+      "tokens": "Tokens",
+      "p95_latency": "p95 latency",
+      "error_rate": "Error rate"
+    },
+    "sortAsc": "Sort ascending",
+    "sortDesc": "Switch to descending",
+    "sortClear": "Clear the sort and restore the original order",
+    "emptyUnavailable": "The aggregate is unobserved, so the matching agents cannot be identified.",
+    "empty": "No agent matches this filter."
+  },
+  "row": {
+    "ownerUnobserved": "Owner unobserved",
+    "registryLabel": "Registry",
+    "deploymentLabel": "Deploy job",
+    "deploymentUnobserved": "Unobserved",
+    "scanLabel": "Scan",
+    "declaredLabel": "Declared",
+    "observedLabel": "Observed",
+    "toolsUnobserved": "Unobserved",
+    "toolCount": "{count, plural, =1 {1 tool} other {# tools}}",
+    "selfValidationWarning": "Self-validation warning"
+  },
+  "instrumentation": {
+    "enabled": "Present",
+    "not_configured": "Absent",
+    "unknown": "Unobserved",
+    "guidance": "Redeploy to produce metrics"
+  },
+  "sort": {
+    "asc": "ascending",
+    "desc": "descending",
+    "summary": "{column} {direction} · unobserved rows stay last regardless of direction"
+  },
+  "reconciliation": {
+    "coherent": "Coherent",
+    "diverged": "Diverged",
+    "unobserved": "Unobserved",
+    "unobservedWithReason": "Unobserved — {reason}",
+    "reason": {
+      "unknown_authorization": "Authorization axis unobserved",
+      "not_applicable": "No tools",
+      "builtin_reachability_unprobed": "Built-in tool reachability unprobed",
+      "verify_missing": "No verify result",
+      "report_invalid": "Verify report error",
+      "invalid_tool_identifier": "Invalid tool identifier",
+      "verify_unknown": "Verify reason unconfirmed",
+      "self_validation": "Self-validation",
+      "deployment_version_mismatch": "Deployment version mismatch",
+      "verdict_conflict": "Verify verdict conflict",
+      "declaration_unresolvable": "Declaration unresolvable"
+    }
+  },
+  "governance": {
+    "unobserved": "Unobserved",
+    "unobservedWithReason": "Unobserved — {reason}",
+    "reason": {
+      "scan_version_mismatch": "Scan version mismatch",
+      "scan_version_unknown": "Scan version unconfirmed"
+    }
+  },
+  "metric": {
+    "unobserved": "Unobserved",
+    "noData": "No observation data",
+    "asOfUnobserved": "Timestamp unobserved",
+    "coverageUnknown": "aws/spans arrival coverage unconfirmed",
+    "coverage": "aws/spans observed arrival rate {percent}%",
+    "detailCoverage": "Observed arrival rate {percent}%",
+    "detailCoverageUnknown": "Based on the spans received · completeness unconfirmed",
+    "reason": {
+      "no_instrumentation": "No instrumentation",
+      "no_aggregate": "No aggregate",
+      "cost_contract_unavailable": "Cost contract undefined",
+      "population_incomplete": "Incomplete population",
+      "not_sampled": "Not sampled",
+      "sampling_unknown": "Arrival coverage unconfirmed",
+      "pipeline_lag": "Ingest lag",
+      "ingest_stalled": "Ingest stopped",
+      "traffic_unobserved": "Call presence unobserved",
+      "pipeline_timestamps_unobserved": "Ingest and span timestamps unobserved",
+      "not_applicable": "Not applicable"
+    }
+  },
+  "pipeline": {
+    "unobserved": "Unobserved",
+    "freshness": "Last ingest {ingested} · newest span {newestSpan}",
+    "noTraffic": "There were no calls in this window.",
+    "stalled": "Ingest has stopped.",
+    "stalledWithTraffic": "Ingest has stopped · the audit ledger shows {count} calls.",
+    "trafficUnobserved": "Could not confirm whether there were calls · the ingest state cannot be judged.",
+    "failureEvidenceUnobserved": "Could not read the ingest failure evidence · resolution unconfirmed",
+    "replayPartial": "DLQ replay partly complete · {recovered}/{expected} recovered · {failed} remaining",
+    "failedDlqOnly": "Ingest failed · {count, plural, =1 {1 DLQ message} other {# DLQ messages}} awaiting recovery",
+    "failedPendingDlq": "{count, plural, =1 {1 DLQ message} other {# DLQ messages}}",
+    "failedPendingLedger": "{count, plural, =1 {1 span in the failure ledger} other {# spans in the failure ledger}}",
+    "failedPending": "Ingest failed · {pending} awaiting replay",
+    "failedNoEvidence": "Ingest failed · the DLQ and the failure ledger are both empty, so there is no replay evidence.",
+    "gapIntervalUnknown": "Timestamps unconfirmed",
+    "gap": "Ingest window · spans are missing for {interval}, so the numbers in this table are not the full population · no replay evidence remains, so this footnote stays."
+  }
+}

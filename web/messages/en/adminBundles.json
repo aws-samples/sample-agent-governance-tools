@@ -1,0 +1,113 @@
+{
+  "list": {
+    "title": "Bundle management",
+    "subtitle": "Create and manage bundles that group assets for deployment to a surface.",
+    "new": "New bundle",
+    "loadError": "Could not load the bundle list. Check that the API server (:9100) is running.",
+    "emptyTitle": "No bundles yet",
+    "emptyDesc": "Group assets together and create your first bundle."
+  },
+  "form": {
+    "back": "List",
+    "titleCreate": "New bundle",
+    "titleEdit": "Edit bundle",
+    "subtitle": "Configure a bundle that groups assets for deployment to a surface.",
+    "cardTitle": "Basic configuration",
+    "basicTitle": "Basic information",
+    "basicDesc": "Enter the bundle name, description, and classification.",
+    "nameLabel": "Bundle name",
+    "namePlaceholder": "e.g. Frontend review kit",
+    "descriptionLabel": "Description",
+    "descriptionPlaceholder": "Describe what this bundle does in a line or two.",
+    "categoryLabel": "Category",
+    "categoryPlaceholder": "e.g. Developer productivity",
+    "tagsLabel": "Tags",
+    "tagsHint": "Comma separated",
+    "surfacesTitle": "Deployment surfaces",
+    "surfacesDesc": "Choose which clients this bundle is registered with.",
+    "membersTitle": "Member assets",
+    "membersDesc": "Choose the assets to include in this bundle. Only APPROVED assets are listed.",
+    "membersSelected": "<strong>{count, plural, =0 {No assets} =1 {1 asset} other {# assets}}</strong> selected",
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "nameRequired": "Enter a name."
+  },
+  "surface": {
+    "claudeCodeHint": "CLI · IDE",
+    "claudeDesktopHint": "Desktop app"
+  },
+  "card": {
+    "noDescription": "No description",
+    "noSurface": "No surface",
+    "handoff": "Registration guide",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "toast": {
+    "saved": "Saved.",
+    "created": "Bundle created.",
+    "saveFailedTitle": "Could not save.",
+    "deleted": "Deleted.",
+    "deleteFailedTitle": "Could not delete."
+  },
+  "error": {
+    "loadBundle": "Could not load the bundle.",
+    "save": "Save failed.",
+    "delete": "Delete failed."
+  },
+  "delete": {
+    "title": "Delete bundle",
+    "description": "Delete \"{name}\"? This cannot be undone.",
+    "confirm": "Delete"
+  },
+  "picker": {
+    "selected": "{count} selected",
+    "none": "None selected",
+    "loadError": "Could not load the {label} list.",
+    "empty": "No {label} registered"
+  },
+  "publish": {
+    "button": "Publish",
+    "busy": "Publishing…",
+    "toastTitle": "Published to the marketplace.",
+    "toastDetail": "commit {sha} · v{version}",
+    "toastDetailSkipped": "commit {sha} · v{version} · {count, plural, =1 {1 skipped} other {# skipped}}",
+    "toastFailedTitle": "Could not publish.",
+    "errorConnectRepo": "Connect a repo first (Connection screen)",
+    "errorFailed": "Publish failed"
+  },
+  "review": {
+    "pendingTitle": "{count, plural, =1 {1 pending review} other {# pending reviews}}",
+    "resultTitle": "Review result",
+    "desc": "Approving opens a PR on the connected repo. After that, register the marketplace in the organization console.",
+    "rowMeta": "Requested by {owner} · {count, plural, =1 {1 asset} other {# assets}} · {surfaces}",
+    "ownerUnknown": "(unknown)",
+    "noSurfaces": "No target",
+    "approve": "Approve",
+    "approving": "Approving…",
+    "reject": "Reject",
+    "rejecting": "Processing…",
+    "noteLabel": "Review note",
+    "notePlaceholder": "Review note (optional)",
+    "publishedInline": "Published · v{version}",
+    "openPr": "Open PR",
+    "rejectedInline": "Rejected.",
+    "publishFailedInline": "Publish failed: {reason}",
+    "toastPublished": "Published.",
+    "toastRejected": "Rejected.",
+    "toastApprovedNotPublished": "Approved, but publishing failed.",
+    "toastFailed": "Could not process the review.",
+    "errorFailed": "Could not process the review"
+  },
+  "handoff": {
+    "title": "Organization console registration guide",
+    "loading": "Loading…",
+    "loadError": "Could not load the guide.",
+    "repoNotConnected": "(not connected)",
+    "stepsTitle": "Steps",
+    "requirementsTitle": "Prerequisites",
+    "openConsole": "Open the organization console",
+    "close": "Close"
+  }
+}

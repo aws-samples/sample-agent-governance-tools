@@ -1,0 +1,93 @@
+{
+  "page": {
+    "title": "Gateway 정책 · Cedar",
+    "description": "Gateway 마다 실제로 등록된 Cedar 정책을 그대로 읽어요. 원장에 없는 정책도 여기서는 보여요."
+  },
+  "action": {
+    "refresh": "새로고침",
+    "refreshing": "읽는 중",
+    "cancel": "그만"
+  },
+  "stat": {
+    "gateways": "Gateway",
+    "policies": "정책",
+    "stale": "낡음",
+    "unknown": "관측 불가"
+  },
+  "tone": {
+    "ok": "정상",
+    "stale": "낡음",
+    "unrestricted": "action 제한 없음",
+    "unknown": "관측 불가"
+  },
+  "ownership": {
+    "agora-agent": "Agora · agent별",
+    "agora-shared": "Agora · 공유",
+    "agora-domain-rule": "Agora · 도메인 규칙",
+    "external": "외부 · 수동"
+  },
+  "legend": {
+    "summary": "배지 읽는 법",
+    "stale": "<b>낡음</b> — 정책이 참조하는 action 이 Gateway 에 없어요. 기대값은 정책이 아니라 Gateway 의 Target·도구 목록에서 만들어요.",
+    "unrestricted": "<b>action 제한 없음</b> — <code>action,</code> 만 써서 도구를 열거하지 않아요. 낡을 수가 없는 대신 굵어요.",
+    "unknown": "<b>관측 불가</b> — 문장이나 상태를 못 읽었어요. 정상이라는 뜻이 아니에요.",
+    "ownership": "<b>소유자는 이름으로 추정해요.</b> <code>Agent_…_'<'해시8'>'_r'<'n'>'</code> · <code>Gateway_…_r'<'n'>'</code> 규약에 맞으면 Agora 산출물로 봐요. 규약 이전에 만든 Agora 정책은 \"외부 · 수동\" 으로 보여요.",
+    "principal": "<b>principal</b> — 가리키는 봇이 사라졌는지는 서버가 조회하지 않아요. id 를 보고 판단해 주세요."
+  },
+  "state": {
+    "loading": "읽는 중이에요.",
+    "errorTitle": "정책을 읽지 못했어요.",
+    "errorUnknown": "알 수 없는 오류예요.",
+    "emptyGateways": "Gateway 가 없어요."
+  },
+  "gateway": {
+    "modeUnknown": "모드 관측 불가",
+    "policyCount": "정책 {count}장",
+    "staleCount": "낡음 {count}",
+    "engine": "engine {id}",
+    "engineNone": "(없음)",
+    "targets": "Target {names}",
+    "actionsNotObserved": "Gateway Target 을 읽지 못해 <b>낡음 판정을 하지 않았어요.</b> 아래 정책이 깨끗하다는 뜻이 아니에요.",
+    "noPolicies": "이 엔진에 등록된 정책이 없어요.",
+    "noEngine": "policy engine 이 붙어 있지 않아요. Cedar 판정 없이 인증만으로 통과해요."
+  },
+  "policy": {
+    "actionUnrestricted": "action 을 제한하지 않아요 (굵은 문)",
+    "actionCount": "action {count}개",
+    "principalLine": "principal {type} · {subjects}",
+    "principalNone": "개체 지목 없음 (타입 전체)",
+    "principalTypeUnknown": "?",
+    "staleActions": "Gateway 에 없는 action: {actions}",
+    "readError": "읽기 실패: {message}",
+    "editCedar": "Cedar 수정",
+    "delete": "삭제",
+    "cedarUnreadable": "(문장을 읽지 못했어요)"
+  },
+  "message": {
+    "saved": "저장했어요. 상태 {status}.",
+    "saveRejected": "반영되지 않았어요 ({status}). {reason}",
+    "saveFailed": "저장하지 못했어요.",
+    "deleted": "삭제했어요. 목록에서 사라진 것까지 확인했어요.",
+    "deleteFailed": "삭제하지 못했어요."
+  },
+  "confirm": {
+    "title": "이 정책을 지울까요?",
+    "body": "삭제는 즉시 반영되지 않아요. 0.8~3.1초 동안 계속 허용될 수 있어요.",
+    "compiled": "이 정책은 <b>Agora 가 원장에서 컴파일한 것</b>이라, 해당 agent 를 다시 배포하면 되살아나요.",
+    "delete": "지워요",
+    "deleting": "지우는 중"
+  },
+  "edit": {
+    "overwriteWarning": "이 정책은 원장에서 컴파일돼요. 손으로 고치면 <b>다음 배포가 덮어써요</b>, 그 사이에는 원장과 라이브가 어긋나요. 영구 변경은 원장(Agent × Tool)에서 해야 해요.",
+    "sizeHint": "{bytes} B / 10,000 B · 검증은 비동기예요. 저장 호출이 성공해도 종료 상태를 확인할 때까지 통과가 아니에요.",
+    "save": "저장하고 검증",
+    "saving": "검증 중"
+  },
+  "diagnostic": {
+    "gatewayList": "Gateway 목록을 읽지 못했어요: ",
+    "gatewayRead": "get_gateway 실패: ",
+    "targetsRead": "Gateway Target 을 읽지 못해 낡음 판정을 못 했어요: ",
+    "policiesRead": "정책 목록을 읽지 못했어요: ",
+    "noEngine": "policy engine 이 붙어 있지 않아요."
+  }
+}

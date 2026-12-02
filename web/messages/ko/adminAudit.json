@@ -1,0 +1,227 @@
+{
+  "row": {
+    "nameUnresolved": "이름 미확인",
+    "teamUnregistered": "부서 미등록"
+  },
+  "agentKind": {
+    "managed": "관리형",
+    "external": "외부",
+    "unrecorded": "미기록"
+  },
+  "eventType": {
+    "AGENT_INVOKE": "Agent 호출",
+    "AUDIT_PAYLOAD_VIEWED": "도구 원문 열람",
+    "AUTHORIZATION_DECISION": "인가 판정",
+    "SECURITY_REJECTION": "보안 차단",
+    "AGENT_POLICY_DEPLOYMENT": "정책 배포",
+    "AGENT_TOOL_BINDING_REQUESTED": "도구 신청",
+    "AGENT_TOOL_BINDING_APPROVED": "도구 승인",
+    "AGENT_TOOL_BINDING_REJECTED": "도구 거부",
+    "AGENT_TOOL_BINDING_REVOKED": "도구 회수",
+    "WORKLOAD_IDENTITY_REVOKED": "workload 신원 회수",
+    "FAIL_CLOSED_AUTHORIZATION_GATE_APPROVED": "fail-closed 게이트 승인",
+    "ASSET_CAPABILITY_ASSET_PURGE_DELETED": "자산 정리 (승인 삭제)",
+    "ASSET_CAPABILITY_REREGISTRATION_DELETED": "재등록 정리 (승인 삭제)",
+    "ASSET_CAPABILITY_ASSET_PURGE_CLEANUP_UNKNOWN": "자산 정리 결과 미관측",
+    "ASSET_CAPABILITY_REREGISTRATION_CLEANUP_UNKNOWN": "재등록 정리 결과 미관측",
+    "unknown": "이벤트 종류 미확인 ({eventType})",
+    "unrecorded": "이벤트 종류 미기록"
+  },
+  "operation": {
+    "agentInvoke": "Agent 호출",
+    "policyDeploy": "정책 배포",
+    "auditPayloadView": "도구 원문 열람",
+    "unknown": "동작 미확인"
+  },
+  "outcome": {
+    "success": "실행 성공",
+    "failure": "실행 실패",
+    "unrecorded": "실행 결과 미기록"
+  },
+  "toolUsageReason": {
+    "invalid_or_excess_tool_names": "agent 가 보고한 도구 이름 중 MCP 형식(`대상___동작`)이 아니거나 개수 상한을 넘은 것을 버렸어요. 그래서 아래 목록은 하한이에요.",
+    "invocation_failed": "이 호출이 실패해서 어떤 도구를 불렀는지 기록되지 않았어요.",
+    "tool_names_not_declared": "Registry 에 선언되지 않은 도구 이름을 버렸어요.",
+    "agent_usage_not_reported": "agent 가 사용량을 보고하지 않았어요 (구 scaffold 재배포가 필요해요).",
+    "agent_usage_invalid": "agent 가 보고한 사용량 형식이 올바르지 않았어요.",
+    "usage_recording_failed": "사용량 기록이 실패했어요.",
+    "tool_usage_throttled": "사용량 원장 조회가 제한돼 확인하지 못했어요.",
+    "tool_usage_access_denied": "사용량 원장을 읽을 권한이 없어 확인하지 못했어요.",
+    "tool_usage_unavailable": "사용량 원장을 읽지 못했어요.",
+    "tool_usage_incomplete": "사용량 원장 일부를 읽지 못했어요.",
+    "invocation_id_missing": "감사 행에 invocation_id 가 없어 짝을 찾지 못했어요.",
+    "unknown": "확인되지 않은 이유 ({reason})",
+    "unrecorded": "이유가 기록되지 않았어요."
+  },
+  "toolCell": {
+    "notApplicable": "해당 없음",
+    "unobserved": "미관측",
+    "notRecorded": "기록 없음",
+    "noTools": "도구 미사용",
+    "detail": {
+      "noSummaryInResponse": "이 응답에는 도구 요약이 없어요 (서버가 아직 내려주지 않아요).",
+      "noUsageRecord": "이 호출에는 사용량 기록이 없어요.",
+      "discarded": "버린 이름 {count}개.",
+      "noMcpToolsReported": "이 호출에서는 MCP 도구를 부르지 않았다고 보고했어요.",
+      "excludedBuiltin": "MCP 도구가 아닌 {names} 는 이 열에서 빼요 (내장 도구)."
+    }
+  },
+  "coverage": {
+    "index_backfilling": "감사 인덱스를 백필하는 중이라 현재 기간의 이벤트 수를 확정할 수 없어요.",
+    "index_missing": "감사 인덱스가 아직 배포되지 않아 현재 기간의 이벤트 수를 확인할 수 없어요.",
+    "index_disappeared": "조회 중 감사 인덱스가 사라져 관측 범위를 확정할 수 없어요.",
+    "backfill_not_run": "과거 감사 이벤트 백필이 아직 실행되지 않아 현재 기간의 이벤트 수를 확정할 수 없어요.",
+    "backfill_in_progress": "과거 감사 이벤트를 다시 백필하는 중이라 현재 기간의 이벤트 수를 확정할 수 없어요.",
+    "backfill_failed": "과거 감사 이벤트 백필이 실패해 현재 기간의 이벤트 수를 확정할 수 없어요.",
+    "range_before_backfill": "선택한 구간은 감사 백필 관측 범위 밖이에요.",
+    "range_partially_backfilled": "선택한 구간 일부가 감사 백필 관측 범위 밖이에요.",
+    "coverage_access_denied": "감사 인덱스 상태를 확인할 권한이 없어 관측 범위를 확정할 수 없어요.",
+    "coverage_throttled": "감사 인덱스 상태 확인이 제한되어 관측 범위를 확정할 수 없어요.",
+    "coverage_unavailable": "감사 인덱스 상태를 관측할 수 없어 현재 기간의 이벤트 수를 확정할 수 없어요.",
+    "query_access_denied": "감사 이벤트를 조회할 권한이 없어 현재 결과를 완전한 목록으로 확정할 수 없어요.",
+    "query_throttled": "감사 이벤트 조회가 제한되어 현재 결과를 완전한 목록으로 확정할 수 없어요."
+  },
+  "csv": {
+    "observed": "관측됨"
+  },
+  "calls": {
+    "title": "호출 감사 로그",
+    "subtitle": "Agent 호출과 정책 배포 감사 이력을 시간순으로 조회해요.",
+    "loadingAria": "호출 감사 로그 불러오는 중",
+    "shownCount": "{count}건 표시",
+    "loadMore": "더 보기",
+    "loadingMore": "불러오는 중",
+    "export": {
+      "button": "CSV 내보내기",
+      "preparing": "CSV 준비 {pages}페이지 · {rows}건",
+      "limit": "최대 {pages}페이지 · {rows}건",
+      "done": "CSV {rows}건을 내보냈어요.",
+      "truncated": "CSV가 {pages}페이지 · {rows}건에서 잘렸어요.",
+      "coverageUnknown": "관측 범위가 확인되지 않아 CSV를 내보내지 않았어요.",
+      "failed": "CSV 내보내기에 실패했어요."
+    },
+    "filter": {
+      "from": "시작 (KST)",
+      "to": "종료 (KST)",
+      "decision": "판정",
+      "decisionAll": "전체",
+      "agent": "Agent",
+      "principal": "호출 주체",
+      "submit": "조회",
+      "badDateTime": "KST 일시 형식이 올바르지 않아요.",
+      "rangeOrder": "시작 시각은 종료 시각보다 빨라야 해요."
+    },
+    "banner": {
+      "notBackfilled": "{time} (KST) 이전 감사 이벤트는 미백필 상태예요.",
+      "usersJoinFailed": "사용자 정보를 결합하지 못해 principal sub와 '이름 미확인'으로 표시해요.",
+      "agentsJoinFailed": "Agent 정보를 결합하지 못해 Agent ID와 '이름 미확인'으로 표시해요."
+    },
+    "state": {
+      "loadFailed": "호출 감사 로그를 불러오지 못했어요.",
+      "coverageChecking": "감사 범위를 확인하는 중이에요. 인덱스 상태가 확인된 뒤 다시 조회해 주세요.",
+      "empty": "선택한 조건에 해당하는 감사 이벤트가 없어요.",
+      "continuation": "현재 페이지에는 필터와 일치하는 이벤트가 없어요. 다음 페이지가 남아 있어요.",
+      "nextPageFailed": "다음 페이지를 불러오지 못했어요. 다시 시도해 주세요."
+    },
+    "table": {
+      "timestamp": "일시 (KST)",
+      "eventType": "이벤트 종류",
+      "principal": "호출 주체",
+      "agent": "Agent",
+      "operation": "동작",
+      "tools": "도구 (agent 자기보고)",
+      "decision": "인가 판정",
+      "outcome": "실행·사유",
+      "operationKind": {
+        "admin": "관리자 작업",
+        "agent": "Agent 작업",
+        "other": "기타 작업"
+      },
+      "errorCount": "(오류 {count})",
+      "workloadUnrecorded": "이 행에는 workload_id 가 기록되지 않아 종류를 판정할 수 없어요.",
+      "viewToolCalls": "도구 호출 보기",
+      "result": "결과",
+      "reason": "사유"
+    }
+  },
+  "detail": {
+    "back": "호출 감사 로그로 돌아가기",
+    "title": "도구 호출 상세",
+    "subtitle": "이 감사 행이 부른 도구 호출을 Agora 가 관측한 로그에서 보여줘요. 인자·결과는 기본으로 마스킹돼요.",
+    "loadingAria": "도구 호출 불러오는 중",
+    "missingCoordinates": "이 페이지는 목록에서 event_id 와 함께 열어야 해요 — 좌표가 없어 조회할 수 없어요.",
+    "loadFailed": "도구 호출을 불러오지 못했어요.",
+    "windowNote": "{note} — 같은 세션 다른 턴이 섞일 수 있어요",
+    "sessionChip": "세션 {sessionId}",
+    "sessionSourceTitle": "좌표 출처: {source}",
+    "moreAvailable": "조회가 일찍 멈췄어요 — 목록이 잘렸을 수 있어요",
+    "companionSpans": "인자·결과 없는 도구 호출 span {count}건 관측",
+    "sessionMismatchSpans": "세션 속성이 달라 제외한 span {count}건",
+    "reveal": "원문 보기",
+    "backToMasked": "마스킹으로 돌아가기",
+    "revealAudited": "원문 보기는 감사에 기록돼요.",
+    "revealActive": "지금 마스킹되지 않은 원문을 보고 있어요.",
+    "noItems": "표시할 도구 호출 항목이 없어요. 위 상태 라벨을 확인해 주세요.",
+    "card": {
+      "unnamedTool": "(이름 미기록)",
+      "kindExecute": "실행",
+      "kindCall": "호출",
+      "arguments": "인자",
+      "result": "결과",
+      "revealed": "원문 (마스킹 안 됨)",
+      "nothingMasked": "가린 곳 없음 (개인정보 없음을 뜻하지 않아요)",
+      "maskedIndicator": "치환 {count}곳 / {bytes} bytes"
+    },
+    "status": {
+      "observed": {
+        "label": "도구 호출 관측됨",
+        "detail": "이 세션·시각 창에서 관측한 도구 호출이에요. 완전한 목록이라는 보장은 없어요 (하한)."
+      },
+      "empty": {
+        "label": "이 창에서 관측된 도구 호출이 없어요",
+        "detail": "관측된 호출이 없다는 뜻이지 도구를 안 썼다는 뜻이 아니에요 (하한)."
+      },
+      "unavailable": {
+        "label": "도구 호출을 관측하지 못했어요"
+      },
+      "noSession": {
+        "labelUnreadable": "세션 좌표를 읽지 못했어요",
+        "labelAbsent": "세션 좌표가 없어 로그를 이을 수 없어요",
+        "detailFallback": "이 감사 행에 세션 좌표가 없어 로그를 이을 수 없어요. 도구 미사용이 아니에요."
+      },
+      "retentionExpired": {
+        "label": "보존 기간(30일)이 지나 원문 로그가 만료됐어요",
+        "detail": "보존 기간이 지나 원문 로그가 만료됐어요 — 도구 미사용이 아니에요."
+      },
+      "unreadable": {
+        "label": "감사 이벤트를 읽지 못했어요",
+        "detail": "이 감사 이벤트 레코드가 손상돼 읽지 못했어요."
+      },
+      "unknown": "확인되지 않은 상태 ({status})",
+      "unrecorded": "상태가 기록되지 않았어요"
+    },
+    "reason": {
+      "access_denied": "로그를 읽을 권한이 없어 도구 호출을 관측하지 못했어요.",
+      "log_group_missing": "로그 그룹을 찾지 못해 도구 호출을 관측하지 못했어요.",
+      "throttled": "로그 조회가 제한되어 도구 호출을 관측하지 못했어요.",
+      "invalid_query": "로그 조회 요청이 올바르지 않아 도구 호출을 관측하지 못했어요.",
+      "read_failed": "로그를 읽지 못해 도구 호출을 관측하지 못했어요.",
+      "session_id_missing": "세션 좌표가 없어 도구 호출을 관측하지 못했어요.",
+      "audit_timestamp_unparseable": "감사 행의 시각을 해석하지 못해 조회 창을 잡지 못했어요.",
+      "payload_spans_missing": "도구 호출은 관측했지만 인자·결과를 담은 span 을 읽지 못했어요 — 도구 미사용이 아니에요.",
+      "session_attribute_mismatch": "로그의 세션 속성이 달라 이 세션 것으로 확정할 수 없었어요 — 도구 미사용이 아니에요.",
+      "no_session_recorded": "이 감사 행에 세션 좌표가 기록되지 않았어요 (옛 행).",
+      "usage_sidecar_unreadable": "세션 좌표를 담은 사용량 행을 읽지 못했어요 — 좌표가 없다는 뜻이 아니에요.",
+      "stream_scope_empty": "조회할 로그 스트림을 좁히지 못해 읽지 않았어요.",
+      "stream_scope_too_wide": "로그 스트림이 너무 많아 조회를 좁히지 못했어요.",
+      "unknown_tool": "이 도구의 로그 그룹 규약을 알 수 없어요.",
+      "unknown": "확인되지 않은 이유 ({reason})",
+      "unrecorded": "이유가 기록되지 않았어요."
+    },
+    "denial": {
+      "tool_pending_approval": "이 도구는 아직 승인 대기 중이라 호출이 막혔어요.",
+      "tool_not_approved": "이 도구는 승인되지 않아 호출이 막혔어요.",
+      "human_grant_missing": "호출한 사람에게 이 도구 권한(grant)이 없어요."
+    }
+  }
+}

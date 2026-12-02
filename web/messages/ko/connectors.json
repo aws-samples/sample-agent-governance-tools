@@ -1,0 +1,262 @@
+{
+  "state": {
+    "connected": "연결됨",
+    "authorizationRequired": "동의가 필요해요",
+    "reauthorizationRequired": "다시 동의해야 해요",
+    "policyBlocked": "정책이 막고 있어요",
+    "unknown": "미관측",
+    "unrecognized": "미관측 (모르는 상태: {state})"
+  },
+  "stateHint": {
+    "authorizationRequired": "사용자가 AWS 동의 화면에서 외부 계정 연결을 끝내야 해요.",
+    "reauthorizationRequired": "외부 자격이 만료되거나 철회됐어요. 같은 동의 화면을 다시 거치면 돼요.",
+    "policyBlocked": "외부 SaaS 쪽 정책이 이 연결을 거부해요. 조직 관리자와 확인이 필요해요.",
+    "unknown": "지금 상태를 읽지 못했어요. 아래 사유와 관측 시각을 함께 봐 주세요."
+  },
+  "reason": {
+    "consentPortalUnconfigured": "동의 화면(AWS consent portal)이 아직 만들어지지 않았어요. 그래서 연결 상태를 읽을 수 없어요.",
+    "consentPortalObservationFailed": "동의 화면 상태를 읽다가 실패했어요. 잠시 뒤 다시 시도해 주세요.",
+    "consentPortalNotActive": "동의 화면이 아직 준비 중이에요. 준비가 끝나면 주소가 생겨요.",
+    "connectionEvidenceUnavailable": "동의 화면은 살아 있는데, 사용자별 연결 여부를 읽는 경로가 아직 없어요.",
+    "consentPortalReasonAbsent": "상태를 읽지 못했고 그 이유도 전달되지 않았어요."
+  },
+  "banner": {
+    "unconfigured": {
+      "title": "동의 화면이 아직 없어요",
+      "detailFallback": "동의 화면 좌표가 설정되지 않았어요.",
+      "body": "{detail} 커넥터를 등록해도 사용자가 동의할 곳이 없어서, 지금은 등록을 받지 않아요."
+    },
+    "notReady": {
+      "title": "동의 화면이 아직 준비되지 않았어요",
+      "detailFallback": "동의 화면이 준비 중이에요.",
+      "body": "{detail} 준비가 끝나기 전에는 복귀 주소가 없어서, 지금은 등록을 받지 않아요.",
+      "status": "(지금 상태: {status})"
+    },
+    "unreadable": {
+      "title": "동의 화면 상태를 읽지 못했어요",
+      "detailFallback": "지금 상태를 읽지 못했어요.",
+      "body": "{detail} 지금 보이는 연결 상태는 관측값이 아니에요."
+    }
+  },
+  "observed": {
+    "unknown": "관측 시각을 모르겠어요",
+    "at": "{at} 기준"
+  },
+  "notice": {
+    "connectionCache": "동의 화면의 연결 목록은 최대 5분 늦게 반영돼요. 방금 만든 커넥터가 안 보이는 건 정상이에요.",
+    "secondLogin": "AWS 동의 화면에서 한 번 더 로그인해요. 자산마다 처음 한 번만이에요.",
+    "toolListing": "외부 서비스가 도구를 추가해도 여기 목록은 저절로 늘지 않아요. 동기화를 눌러야 반영돼요.",
+    "userVisibleToolsEmpty": "사용자에게 보이는 도구가 아직 없어요. 동의를 끝내고 도구 목록을 동기화해야 나타나요.",
+    "callbackUrl": "이 주소를 외부 서비스의 OAuth 앱 redirect URI 에 등록해야 해요. 자산마다 한 번씩 필요해요.",
+    "connectReturnUrl": "동의를 끝낸 사용자가 돌아오는 주소예요. 외부 앱에 등록하는 redirect URI 와 다른 값이에요."
+  },
+  "scope": {
+    "providerFallback": "이 서비스",
+    "notExpressible": {
+      "headline": "읽기 전용으로 좁힐 수 없어요",
+      "body": "이 커넥터는 읽기 전용으로 좁힐 수 없어요. 동의하면 회원님의 {provider} 권한 전체가 범위예요."
+    },
+    "expressible": {
+      "headline": "고른 권한만 요청해요",
+      "bodySelected": "동의하면 아래 권한만 요청해요. 그 밖의 {provider} 권한은 요청하지 않아요.",
+      "bodyEmpty": "요청할 권한을 아직 고르지 않았어요. 고른 것만 {provider} 에 요청해요."
+    },
+    "unknown": {
+      "headline": "권한 범위를 아직 못 읽었어요",
+      "body": "{provider} 가 알려주는 권한 목록을 읽지 못했어요. 좁힐 수 있는지도 아직 모르겠어요."
+    }
+  },
+  "scopeSource": {
+    "probed": "이 권한 목록은 외부 서비스에서 직접 읽은 값이에요.",
+    "unobserved": "이 권한 목록을 아직 읽지 못했어요. 「endpoint 확인」 을 다시 눌러 주세요.",
+    "unknown": "이 권한 목록의 출처를 모르겠어요. 관측값으로 읽지 말아 주세요."
+  },
+  "failure": {
+    "connectionRequired": {
+      "title": "연결이 필요해요",
+      "body": "이 도구는 회원님의 외부 계정으로 동작해요. 아직 그 계정을 연결하지 않았어요.",
+      "remedy": "동의 화면에서 외부 계정 연결을 끝내면 바로 쓸 수 있어요."
+    },
+    "authorizationMissing": {
+      "title": "권한이 없어요",
+      "body": "이 도구를 부를 자격이 회원님께 아직 부여되지 않았어요. 계정 연결과는 별개예요.",
+      "remedy": "관리자에게 이 도구의 사용 권한을 요청해 주세요."
+    }
+  },
+  "pending": {
+    "unreadable": "동의 대기 (시작 시각을 읽지 못했어요)",
+    "minutes": "동의 대기 {count}분",
+    "hours": "동의 대기 {count}시간",
+    "days": "동의 대기 {count}일"
+  },
+  "sync": {
+    "never": "아직 동기화하지 않았어요",
+    "last": "마지막 동기화 {at}",
+    "disabledReason": "동의를 끝내면 Gateway 가 도구 목록을 가져와요. 그 경로는 아직 준비 중이라 지금은 누를 수 없어요.",
+    "now": "지금 동기화"
+  },
+  "toolSource": {
+    "adminDeclared": "관리자 입력",
+    "gatewaySync": "동기화로 확인",
+    "unknown": "모르는 출처 ({source})"
+  },
+  "exposure": {
+    "findings": "아직 동기화로 확인되지 않은 도구 {count}개는 사용자에게 보이지 않아요: {names}"
+  },
+  "catalogAsset": {
+    "created": "카탈로그 자산 있음",
+    "notCreated": "카탈로그 자산 미생성"
+  },
+  "value": {
+    "empty": "빈 값",
+    "notObserved": "미관측",
+    "notSet": "미설정",
+    "notProvided": "미기재"
+  },
+  "role": {
+    "assetOwnerContact": {
+      "label": "자산 책임자",
+      "hint": "연락 대상이에요. 이 값이 권한을 주지는 않아요."
+    },
+    "oauthAppOwner": {
+      "label": "외부 앱 소유자",
+      "hint": "외부 서비스에 OAuth 앱을 만든 조직·담당자예요."
+    },
+    "secretRotationOwner": {
+      "label": "비밀값 교체 책임자",
+      "hint": "client secret 을 주기적으로 바꾸는 사람이에요."
+    }
+  },
+  "remaining": {
+    "oauth2CredentialProvider": "외부 자격 provider",
+    "gatewayTarget": "Gateway 대상",
+    "clientSecret": "저장된 비밀값",
+    "unknown": "모르는 자원 ({kind})"
+  },
+  "delete": {
+    "confirmNone": "커넥터 「{name}」의 등록 정보를 지울까요? 지워도 외부 서비스 쪽 설정은 그대로예요.",
+    "confirmRemaining": "커넥터 「{name}」의 등록 정보를 지울까요? AWS 자원은 지우지 않아요 — 아래는 그대로 남아요: {listed}. 필요하면 따로 정리해 주세요."
+  },
+  "provider": {
+    "needsEndpoints": "이 provider 는 issuer 와 인증·토큰 주소를 직접 넣어야 해요.",
+    "awsHosted": "이 provider 는 AWS 가 주소를 갖고 있어요. client id 와 비밀값만 넣으면 돼요."
+  },
+  "page": {
+    "title": "외부 커넥터",
+    "description": "사용자 동의가 필요한 외부 MCP(Notion·Slack 등)를 관리자만 등록해요.",
+    "help": {
+      "label": "이 화면이 하는 일",
+      "p1": "외부 서비스의 도구를 회원 «자기 계정» 으로 쓰게 하려면, 관리자가 그 서비스에 OAuth 앱을 만들고 비밀값과 권한 범위를 정해야 해요. 그 작업을 여기서 해요.",
+      "p2": "여기서 고른 도구가 사용자에게 보이는 도구가 돼요. 사용자와 등록자는 그 목록을 늘릴 수 없어요.",
+      "p3": "<b>동의는 권한이 아니에요.</b> 회원이 외부 계정을 연결해도, 그 도구를 부를 권한이 따로 부여되지 않으면 호출은 거부돼요. 권한은 «도구 호출 주체» 화면에서 줘요."
+    }
+  },
+  "connection": {
+    "label": "연결 상태"
+  },
+  "list": {
+    "title": "등록된 커넥터",
+    "description": "상태와 관측 시각을 함께 봐 주세요.",
+    "emptyTitle": "등록된 커넥터가 없어요.",
+    "emptyDescription": "아래에서 endpoint 를 확인한 뒤 등록할 수 있어요.",
+    "loading": "커넥터 목록 불러오는 중",
+    "loadError": "커넥터 목록을 불러오지 못했어요."
+  },
+  "action": {
+    "deleteConfirmTitle": "커넥터 등록 정보를 지울까요?",
+    "deleteConfirmLabel": "등록 정보 지우기",
+    "deleteFailed": "커넥터를 지우지 못했어요.",
+    "exposureUnknown": "이 이름은 커넥터 도구 목록에 없어서 반영하지 않았어요: {names}",
+    "exposureSaved": "노출 도구를 저장했어요.",
+    "exposureSaveFailed": "노출 도구를 저장하지 못했어요."
+  },
+  "detail": {
+    "pickTitle": "커넥터를 골라 주세요.",
+    "pickDescription": "왼쪽 목록에서 커넥터를 고르면 상세가 열려요.",
+    "noDescription": "설명이 없어요.",
+    "credentialTitle": "외부 자격 설정",
+    "providerSource": "provider 출처",
+    "providerVendor": "provider vendor",
+    "providerVendorManual": "직접 입력",
+    "clientId": "client id",
+    "secretLocation": "비밀값 위치",
+    "secretNotStored": "아직 저장되지 않았어요",
+    "issuer": "issuer",
+    "authorizationEndpoint": "인증 주소",
+    "tokenEndpoint": "토큰 주소",
+    "redirectUriTitle": "외부 앱에 등록할 redirect URI",
+    "redirectUriMissing": "아직 만들어지지 않았어요",
+    "exposureTitle": "노출 도구",
+    "exposureDescription": "여기서 고른 도구만 사용자에게 보여요. 사용자와 등록자는 늘릴 수 없어요.",
+    "toolsEmpty": "도구 목록이 아직 없어요.",
+    "schema": "스키마 {digest}",
+    "otherTitle": "그 밖의 좌표",
+    "otherDescription": "아직 채우지 않은 값은 「미관측」 으로 보여요 — 「없음」 과 다른 사실이에요.",
+    "connectReturnUrl": "동의 복귀 주소",
+    "gatewayTarget": "Gateway 대상",
+    "gatewayTargetStatus": "Gateway 대상 상태",
+    "scopeRevision": "권한 리비전",
+    "endpointReleaseTrack": "endpoint 출시 트랙",
+    "catalog": "카탈로그",
+    "observedTenants": "관측된 workspace·tenant",
+    "tenantPolicy": "허용 tenant 정책",
+    "deleteButton": "등록 정보 지우기",
+    "deleteHint": "지워도 AWS 자원은 남아요. 남는 것은 확인 창에서 이름으로 알려드려요."
+  },
+  "register": {
+    "title": "커넥터 등록",
+    "description": "endpoint 를 먼저 확인하면 권한 목록을 미리 채워요.",
+    "endpointLabel": "MCP endpoint",
+    "probeButton": "endpoint 확인",
+    "probeFailed": "endpoint 를 확인하지 못했어요.",
+    "verdictExternal": "사용자 동의가 필요한 MCP 예요. 여기서 등록할 수 있어요.",
+    "verdictNotExternal": "동의 없이 열리는 MCP 예요. 카탈로그 등록 화면에서 등록해 주세요.",
+    "verdictUnknown": "동의가 필요한지 확인하지 못했어요. 주소와 상태를 다시 봐 주세요.",
+    "scopesRead": "권한 {count}개를 읽었어요. 등록할 때 서버가 한 번 더 확인해요.",
+    "scopesUnread": "권한 목록은 읽지 못했어요 — 아래 권한 범위는 「미관측」 으로 남아요.",
+    "nameLabel": "이름",
+    "providerLabel": "provider",
+    "clientIdLabel": "client id",
+    "issuerLabel": "issuer",
+    "issuerHint": "전용 설정이 없는 provider 만 필요해요",
+    "authorizeLabel": "인증 주소",
+    "tokenLabel": "토큰 주소",
+    "submit": "등록",
+    "submitting": "등록 중…",
+    "created": "커넥터 「{name}」을 등록했어요.",
+    "createFailed": "커넥터를 등록하지 못했어요.",
+    "secretNotice": "비밀값(client secret)은 여기 저장하지 않아요. AWS 자격 보관소에 넣고 그 위치만 기록해요."
+  },
+  "repo": {
+    "title": "저장소 연결",
+    "description": "플러그인을 배포할 Git 저장소를 연결해요. 배포는 이 저장소에 커밋으로 기록돼요.",
+    "status": {
+      "connected": "연결됨",
+      "verified": "검증됨",
+      "error": "오류"
+    },
+    "emptyTitle": "연결된 저장소가 없어요",
+    "emptyDescription": "아래에서 GitHub 저장소를 연결하면 배포를 시작할 수 있어요.",
+    "current": "현재 연결",
+    "provider": "제공자",
+    "repository": "저장소",
+    "connectedAt": "연결 시각",
+    "verify": "연결 확인",
+    "verifying": "확인 중…",
+    "verifyOk": "접근 정상",
+    "verifyFailed": "검증 실패",
+    "change": "연결 변경",
+    "form": {
+      "titleNew": "저장소 연결 (GitHub)",
+      "titleAgain": "저장소 다시 연결 (GitHub)",
+      "repoUrl": "저장소 URL",
+      "token": "액세스 토큰",
+      "tokenHint": "Contents 쓰기 권한이 있는 fine-grained PAT 가 필요해요. 토큰은 저장 후 다시 표시되지 않아요.",
+      "connect": "연결",
+      "connecting": "연결 중…",
+      "reconnect": "다시 연결",
+      "cancel": "취소",
+      "connectFailed": "연결 실패"
+    }
+  }
+}

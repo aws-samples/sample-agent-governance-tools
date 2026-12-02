@@ -1,0 +1,4 @@
+# Internal release checklist; git push still includes this file and its history.
+/docs/BACKLOG.md export-ignore
+/security/scan-reports/** export-ignore
+/security/release-review-brief.md export-ignore

@@ -1,0 +1,28 @@
+{
+  "portal": {
+    "catalog": {
+      "label": "카탈로그",
+      "browse": "둘러보기",
+      "publish": "등록",
+      "requests": "나의 요청",
+      "bundles": "플러그인"
+    },
+    "playground": {
+      "label": "에이전트 관리",
+      "initializrStrands": "Agent Initializr",
+      "console": "Playground"
+    },
+    "admin": {
+      "label": "관리자 콘솔"
+    }
+  },
+  "sidebar": {
+    "openMenu": "메뉴 열기",
+    "soonBadge": "예정"
+  },
+  "comingSoon": {
+    "badge": "확장 예정",
+    "plannedTitle": "예정 기능",
+    "reference": "레퍼런스: AgentOps Kit · <src>{source}</src>"
+  }
+}

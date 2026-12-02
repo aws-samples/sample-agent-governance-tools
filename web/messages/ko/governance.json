@@ -1,0 +1,218 @@
+{
+  "portal": {
+    "adminConsole": "관리자 콘솔"
+  },
+  "readiness": {
+    "title": "사전 준비 현황",
+    "description": "호환용 placeholder예요. 현행 도구 호출 인가는 ④와 ⑦ 두 층으로 판정해요.",
+    "planned": {
+      "deprecated": "폐기(ADR-0099) — capability·connection 기반 준비도 설계 (새 구현 근거 아님)",
+      "toolBinding": "현행 ④ — agent tool binding 승인·자산 버전 대조 상태",
+      "grant": "현행 ⑦ — 사람·그룹의 (asset, operation) grant 상태"
+    }
+  },
+  "policyInventory": {
+    "header": {
+      "title": "Cedar 정책",
+      "subtitle": "Gateway 공유 정책의 원장 기록과 live read-back을 대조합니다.",
+      "polling": "전환 상태를 5초마다 확인 중",
+      "refresh": "정책 인벤토리 새로고침"
+    },
+    "loading": "정책 인벤토리 불러오는 중",
+    "error": {
+      "title": "정책 인벤토리를 불러오지 못했습니다",
+      "body": "live 상태를 확인하지 못했으므로 정상으로 간주하지 않습니다.",
+      "retry": "다시 시도"
+    },
+    "empty": {
+      "title": "공유 정책 전환 기록이 없습니다",
+      "body": "아직 관측된 Gateway 공유 정책 원장 revision이 없습니다."
+    },
+    "unobserved": {
+      "title": "정책 원장과 live 상태를 확인하지 못했습니다",
+      "body": "관측 가능한 공유 정책 정보가 없습니다."
+    },
+    "phase": {
+      "CREATING": "정책 생성 중",
+      "AWAITING_ACTIVE": "ACTIVE 확인 중",
+      "DELETING_LEGACY": "이전 정책 정리 중",
+      "VERIFYING_CALL": "실제 호출 검증 중",
+      "COMPLETED": "완료",
+      "FAILED": "실패",
+      "UNKNOWN": "관측 불가"
+    },
+    "tone": {
+      "pass": "live 일치",
+      "progress": "전환 진행 중",
+      "warning": "확인 필요",
+      "unknown": "관측 불가"
+    },
+    "summary": {
+      "heading": "현재 컷오버",
+      "gateway": "Gateway",
+      "sharedPolicies": "공유 정책",
+      "sharedPolicyCount": "{count}장 / 기대 1장",
+      "liveMissing": "live 누락",
+      "unmanaged": "원장 밖 live 정책",
+      "count": "{count}건",
+      "unobservable": "확인 불가"
+    },
+    "callVerification": {
+      "heading": "독립 호출 검증",
+      "body": "실제 Gateway 허용 호출과 음성 대조 거부 호출을 각각 관측해야 합니다. 거부를 만드는 지점은 REQUEST interceptor 한 곳입니다.",
+      "positive": "허용 호출",
+      "negative": "거부 음성 대조",
+      "evidenceSource": "증거 출처:",
+      "observed": "관측",
+      "notObserved": "미관측"
+    },
+    "evidence": {
+      "positiveCallId": "허용 호출 ID",
+      "negativeCallId": "거부 호출 ID",
+      "positiveTargetEvent": "허용 target event",
+      "negativeDecisionEvent": "거부 decision event",
+      "observationWindow": "관측 window",
+      "negativeControlKind": "음성 대조 종류",
+      "unobserved": "미관측"
+    },
+    "negativeControl": {
+      "toolBindingAbsent": "④ 봇에게 승인되지 않은 도구를 불러 거부되는지 확인한 대조예요",
+      "humanGrantAbsent": "④ 는 있고 ⑦ 사람·그룹 권한이 없어 거부되는지 확인한 대조예요",
+      "unknownKind": "알 수 없는 음성 대조 종류라 확인으로 인정하지 않아요: {kind}",
+      "notRecorded": "음성 대조 종류가 기록되지 않았어요"
+    },
+    "findings": {
+      "heading": "확인 필요 사유",
+      "notSingleCoarseGate": "공유 정책 세트가 굵은 문 한 장이 아니에요: {keys}. Cedar danger 백스톱은 ADR-0099 결정 8로 없앴어요.",
+      "noPolicies": "정책 없음",
+      "coarseGateHasTargets": "굵은 문은 Target 을 갖지 않아요: {policyKey} 가 Target {count}개를 들고 있어요."
+    },
+    "policyTable": {
+      "heading": "공유 정책 대조",
+      "subtitle": "왼쪽은 원장 checkpoint, 오른쪽은 독립 live read-back입니다.",
+      "count": "{count}개 정책",
+      "columnPolicy": "정책",
+      "columnLedger": "원장 checkpoint",
+      "columnLive": "live read-back",
+      "columnSize": "규모",
+      "policyIdMissing": "policyId 미기록",
+      "ledgerStatus": "원장 기록 {status}",
+      "expectedHash": "기대 hash",
+      "deployedHash": "배포 시 hash",
+      "notRecorded": "미기록",
+      "targetsOnCoarseGate": "Target {count}개 — 굵은 문은 Target 을 갖지 않아요",
+      "cedarToggle": "원장 기대 Cedar 보기 (live 문장 아님)"
+    },
+    "live": {
+      "in_sync": "일치",
+      "drift": "불일치",
+      "missing": "누락",
+      "unknown": "확인 불가"
+    },
+    "additional": {
+      "heading": "추가 live 정책",
+      "subtitle": "최신 공유 revision 밖의 정책입니다. 컷오버 원장에 보존 ID로 기록된 정책만 예외입니다.",
+      "columnPolicyId": "policyId",
+      "columnClassification": "분류",
+      "columnLiveStatus": "live 상태",
+      "columnLedgerRevision": "원장 revision",
+      "columnReason": "분류 사유",
+      "preserved": "보존 대상",
+      "notRecorded": "미기록"
+    },
+    "history": {
+      "heading": "컷오버 원장 이력",
+      "columnRevision": "revision",
+      "columnPhase": "phase",
+      "columnPolicyCount": "정책 수",
+      "columnDeleteConfirmed": "삭제 확인",
+      "columnUpdatedAt": "갱신 시각"
+    },
+    "timestampMissing": "시각 미기록"
+  },
+  "purge": {
+    "preserved": {
+      "title": "삭제하지 못했어요 — 자산이 남아 있어요",
+      "description": "정리하지 못한 항목이 있어서 자산 레코드를 보존했어요. 아래를 확인한 뒤 다시 삭제해 주세요 — 앞 단계는 다시 눌러도 안전해요."
+    },
+    "deletedWithLeftovers": {
+      "title": "삭제했어요 — 일부 리소스 확인 필요",
+      "description": "자산은 삭제됐지만, 아래 리소스는 지금 정리하지 못했어요 (권한·보존 정책 등)."
+    },
+    "success": {
+      "title": "삭제했어요.",
+      "detail": "{assetName} 의 모든 버전과 카탈로그 데이터를 지웠어요."
+    }
+  },
+  "tool": {
+    "area": {
+      "secret": "시크릿 스캔",
+      "sast": "SAST/악성패턴",
+      "mcp_poison": "MCP tool poisoning",
+      "sbom_cve": "SBOM+CVE",
+      "signing": "코드서명",
+      "pii": "PII 정적스캔",
+      "llm_redteam": "LLM 레드팀",
+      "license": "라이선스 검사",
+      "iac": "IaC 보안",
+      "container": "컨테이너 스캔",
+      "dependency": "의존성 감사",
+      "custom": "커스텀"
+    },
+    "execKind": {
+      "offline": "오프라인 바이너리",
+      "cli": "CLI",
+      "service": "서비스(REST)"
+    },
+    "assetType": {
+      "mcp": "MCP",
+      "agent": "agent",
+      "skill": "skill"
+    },
+    "tier": {
+      "minimal": "최소",
+      "standard": "표준",
+      "strong": "강화"
+    },
+    "enforcement": {
+      "off": "—",
+      "warn": "경고",
+      "required": "필수"
+    },
+    "status": {
+      "active": "활성",
+      "staged": "준비"
+    },
+    "gateState": {
+      "pending": "대기중",
+      "running": "진행중",
+      "pass": "PASS",
+      "fail": "FAIL",
+      "not_run": "미실행",
+      "not_applicable": "해당 없음",
+      "unknown": "미해석"
+    },
+    "verdict": {
+      "unscanned": "미스캔",
+      "none": "미설정",
+      "pending": "검토중",
+      "auto-approve": "자동 APPROVE",
+      "auto-reject": "자동 REJECT",
+      "approved": "승인",
+      "approved-override": "승인됨 (override)",
+      "rejected": "반려",
+      "deprecated": "폐기"
+    },
+    "compute": {
+      "lambda": "Lambda",
+      "fargate": "Fargate"
+    },
+    "registryStatus": {
+      "DRAFT": "초안",
+      "PENDING_APPROVAL": "심사중",
+      "APPROVED": "승인",
+      "REJECTED": "반려",
+      "DEPRECATED": "폐기"
+    }
+  }
+}

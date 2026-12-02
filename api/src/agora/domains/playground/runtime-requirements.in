@@ -1,0 +1,10 @@
+# Update deliberately, then compile the hashed runtime-requirements.txt.
+strands-agents==1.51.0
+bedrock-agentcore==1.22.0
+opentelemetry-api==1.45.2
+opentelemetry-sdk==1.45.2
+boto3==1.43.120
+starlette==1.10.0
+uvicorn==0.54.0
+mcp==1.30.0
+httpx==0.28.1

@@ -1,0 +1,295 @@
+{
+  "nav": {
+    "section": {
+      "identity": "Users and authorization",
+      "governance": "Governance",
+      "ops": "Operations"
+    },
+    "item": {
+      "users": "User management",
+      "toolAuthorization": "Tool authorization",
+      "toolAccess": "Tool callers",
+      "gatewayPolicies": "Gateway policies",
+      "connectors": "Outbound connectors",
+      "queue": "Review queue",
+      "dashboard": "Dashboard",
+      "inventory": "Asset inventory",
+      "tools": "Governance tools",
+      "bundles": "Plugins",
+      "monitoring": "Deployment status",
+      "auditCalls": "Call audit log",
+      "categories": "Categories",
+      "connection": "Repository connection",
+      "settings": "Settings",
+      "ontology": "Data Tool Ontology",
+      "policyDecisions": "Policy decision log",
+      "pricing": "Rate card",
+      "agents": "Agent × Tool",
+      "agentAccess": "Agent access",
+      "executionProfiles": "Execution profiles",
+      "mcpTools": "MCP tools and sensitivity"
+    }
+  },
+  "sidebar": {
+    "title": "Admin console",
+    "openMenu": "Open menu",
+    "pendingBackend": "Backend not ready yet",
+    "scanMode": "Scan mode",
+    "scanner": {
+      "static": "Local process (not real AWS)",
+      "noop": "No checks",
+      "stepfn": "Isolated scan on real AWS",
+      "fargate": "Isolated scan on real AWS"
+    },
+    "serverEnvNote": "· From server env · local development",
+    "comingSoon": "Coming soon"
+  },
+  "guard": {
+    "checking": "Checking your permissions",
+    "error": "Could not verify your permissions.",
+    "deniedTitle": "Admin access required",
+    "deniedDescription": "This account is signed in with the user role.",
+    "goToCatalog": "Go to catalog"
+  },
+  "placeholder": {
+    "badge": "Planned",
+    "plannedTitle": "Features planned for this screen",
+    "designSource": "Screen design: wiki",
+    "designTitle": "Agora Governance Admin — UI & Core Feature Design (v0)"
+  },
+  "home": {
+    "title": "Admin console",
+    "subtitle": "See requests awaiting approval and the current status of your assets.",
+    "nowSection": "Awaiting approval",
+    "allScreens": "All screens",
+    "pendingBadge": "In progress",
+    "card": {
+      "pendingReview": {
+        "label": "Assets awaiting review",
+        "value": "{count, plural, =0 {none} =1 {1 asset} other {# assets}}",
+        "valueError": "Lookup failed",
+        "hint": "Review assets to approve or reject them.",
+        "hintError": "Could not load the review queue.",
+        "empty": "No assets are awaiting review.",
+        "action": "Open review queue"
+      },
+      "ungroupedUsers": {
+        "label": "Users without a group",
+        "value": "In progress",
+        "hint": "Needs the Cognito users API (S6)."
+      },
+      "unsetTools": {
+        "label": "Unconfigured tools",
+        "value": "Check per agent",
+        "hint": "Pick an agent to see the allow state of the tools connected to it."
+      },
+      "recentDeny": {
+        "label": "DENY in the last 24h",
+        "value": "In progress",
+        "hint": "Needs the audit query GSI (S7)."
+      },
+      "toolAuthorization": {
+        "label": "Tool authorization requests",
+        "hint": "Review approval requests for tool use.",
+        "empty": "No tool authorization requests are awaiting approval.",
+        "action": "Open authorization requests"
+      }
+    },
+    "loading": "Loading the current snapshot.",
+    "unavailable": "Unavailable",
+    "catalogError": "Could not load the asset summary. Please try again.",
+    "authorizationError": "Could not load tool authorization requests. Please try again.",
+    "refresh": "Refresh",
+    "refreshing": "Loading",
+    "retry": "Try again",
+    "refreshLabel": "Refresh: {section}",
+    "retryLabel": "Try again: {section}",
+    "observedAt": "As of",
+    "snapshotNote": "A snapshot of current assets and registration requests, not lifetime event counts.",
+    "assets": {
+      "title": "Asset status",
+      "description": "Requests in progress and published assets across MCP, Skill and Agent.",
+      "caption": "In progress and published counts by asset type",
+      "type": "Asset type",
+      "requested": "In progress",
+      "published": "Published",
+      "empty": "No MCP, Skill or Agent assets are in progress or published.",
+      "unresolved": "{count, plural, one {# registration request refers to a missing deployment job. It needs review and is excluded from the counts below.} other {# registration requests refer to missing deployment jobs. They need review and are excluded from the counts below.}}"
+    },
+    "comingSoonBadge": "Coming soon"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "loadError": "Could not load the dashboard.",
+    "kpi": {
+      "automationRate": "Automation rate"
+    },
+    "sla": {
+      "title": "SLA · open",
+      "unscanned": "Unscanned (waiting)",
+      "total": "All assets",
+      "decided": "Decided",
+      "queueLink": "→ Handle it in the review queue"
+    },
+    "unscanned": {
+      "title": "Unscanned (waiting) assets",
+      "empty": "No unscanned assets",
+      "badge": "Unscanned",
+      "rest": "{count, plural, =1 {1 more} other {# more}}"
+    },
+    "gate": {
+      "title": "Gate pass rate",
+      "emptyScanned": "No scanned assets",
+      "emptyBlocked": "No blocked gates",
+      "groupLabel": "{area} blocked"
+    },
+    "risk": {
+      "title": "Risk distribution",
+      "unscanned": "Unscanned"
+    },
+    "tier": {
+      "title": "Tier distribution"
+    },
+    "status": {
+      "title": "Status distribution"
+    },
+    "blockers": {
+      "title": "Blocks contributed per tool",
+      "count": "{count, plural, =1 {1 block} other {# blocks}}"
+    },
+    "groups": {
+      "empty": "No assets"
+    }
+  },
+  "donut": {
+    "empty": "No data",
+    "ariaLabel": "Distribution donut chart"
+  },
+  "settings": {
+    "title": "Settings",
+    "loadError": "Could not load settings. Check that the API server (:9100) is running.",
+    "saveError": "Something went wrong while saving.",
+    "saving": "Saving…",
+    "rate": {
+      "daily": "Daily",
+      "weekly": "1 week (default)",
+      "biweekly": "2 weeks",
+      "monthly": "1 month"
+    },
+    "autoScan": {
+      "title": "Scan on registration",
+      "description": "Off by default — when on, a background scan runs right after an asset is registered. When off, an admin scans manually from the review queue.",
+      "confirmTitle": "Turn on automatic scanning",
+      "confirmDescription": "With automatic scanning on, a background scan runs every time an asset is registered. Turn it on?",
+      "confirmLabel": "Turn on"
+    },
+    "autoDetect": {
+      "title": "Release auto-detection interval",
+      "description": "How often to check registered tools for a new upstream version."
+    },
+    "tierMap": {
+      "title": "Scan tier per asset type",
+      "description": "Choose the scan tier applied to each asset type. The tier decides the gate pipeline when a scan runs."
+    },
+    "judgeModel": {
+      "title": "LLM-judge model (per tier)",
+      "description": "Pick the Bedrock LLM-judge model used at each scan tier. Haiku → fast and cheap, Sonnet 5 → higher accuracy."
+    },
+    "audit": {
+      "lastChanged": "Last change: <strong>{name}</strong> · {at}",
+      "noHistory": "No change history yet.",
+      "readOnly": "Read only (not admin)",
+      "applied": "Changes applied"
+    },
+    "overlap": {
+      "title": "Automatic duplicate review",
+      "description": "Review newly registered assets for similar existing assets. This does not change their approval status.",
+      "confirmTitle": "Enable automatic duplicate review?",
+      "confirmDescription": "Run duplicate review for assets registered from now on.",
+      "confirmLabel": "Enable"
+    },
+    "description": "Manage review preferences and asset categories in one place.",
+    "reviewHeading": "Review preferences",
+    "retry": "Check again",
+    "mcpApproval": {
+      "title": "Automatically approve new MCP registrations",
+      "description": "Off by default. New MCP/tool registrations are approved after the required owner contact check. Existing pending assets still need review; Initializr Agents have a separate setting. This does not grant anyone tool access.",
+      "confirmTitle": "Enable automatic MCP approval?",
+      "confirmDescription": "New MCP registrations will be approved without a separate reviewer after the owner contact check. Failed or unconfirmed approvals stay for manual review. Existing pending assets and tool access permissions are unchanged.",
+      "confirmLabel": "Enable automatic approval"
+    },
+    "initializrApproval": {
+      "title": "Automatically approve Initializr Agents",
+      "description": "On by default. New Agents matching the original Initializr output are approved after deployment verification and the owner contact check. Edited source, redeployments and existing pending Agents need manual review. Tool-call permissions still require separate approval.",
+      "confirmTitle": "Enable automatic approval for Initializr Agents?",
+      "confirmDescription": "New, unmodified Initializr Agents that pass deployment verification will be approved automatically. This does not approve tool-call permissions or change existing pending Agents.",
+      "confirmLabel": "Enable automatic approval"
+    }
+  },
+  "categories": {
+    "title": "Categories",
+    "loadError": "Could not load categories.",
+    "saveError": "Something went wrong while saving.",
+    "namePlaceholder": "Category name",
+    "add": "Add",
+    "empty": "No categories yet",
+    "moveUp": "Move {name} up",
+    "moveDown": "Move {name} down",
+    "remove": "Remove {name}",
+    "saving": "Saving...",
+    "save": "Save",
+    "saved": "Saved",
+    "inUseUnlisted": {
+      "title": "Unlisted values in use",
+      "empty": "No unlisted values",
+      "addToList": "Add to the list",
+      "description": "These values are used by existing assets. Select one to add it to the category list."
+    },
+    "unsaved": "You have unsaved changes.",
+    "discard": "Discard changes",
+    "description": "Manage the categories available when registering assets. Save after adding or reordering categories."
+  },
+  "form": {
+    "save": "Save",
+    "saving": "Saving…",
+    "cancel": "Cancel"
+  },
+  "minimal": {
+    "queue": "Asset approvals",
+    "review": "Manual approval",
+    "note": "An administrator reviews and approves registered assets.",
+    "inventory": "Asset inventory",
+    "monitoring": "Deployment status",
+    "settings": "Review settings",
+    "overlap": "Check for duplicate assets on registration",
+    "save": "Save",
+    "saved": "Saved.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "reason": "Decision reason",
+    "back": "Approval list",
+    "refresh": "Refresh",
+    "loading": "Loading…",
+    "empty": "No assets.",
+    "error": "Could not load data. Please retry.",
+    "decisionError": "Decision could not be confirmed. Refresh the current status before proceeding.",
+    "name": "Name",
+    "type": "Type",
+    "version": "Version",
+    "status": "Status",
+    "owner": "Owner",
+    "phase": "Deployment phase",
+    "reconciliation": "Tool reconciliation",
+    "unknown": "Unknown",
+    "pending": "Pending approval",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "deprecated": "Deprecated",
+    "history": "Decision history",
+    "truncated": "Only part of the population was returned.",
+    "coherent": "Coherent",
+    "diverged": "Diverged",
+    "observedNote": "These are stored deployment verification results, not a live runtime health check.",
+    "duplicates": "Duplicate asset review"
+  }
+}
